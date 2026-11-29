@@ -1,0 +1,563 @@
+Linear part:
+exp(exp(G,x),y) = exp(exp(G,y),x)
+Completing equations...
+Completed equations:
+exp(exp(G,x),y) = exp(exp(G,y),x)
+Convergent part: No equation.
+Process 0 (that is, the initial process):
+{1}new skE: scalar;
+{2}let pkE: bitstring = exp(G,skE) in
+{3}new skGW: scalar;
+{4}let pkGW: bitstring = exp(G,skGW) in
+{5}new dk: kemsk;
+{6}let ek: bitstring = kempk(dk) in
+{7}out(c, (pkE,pkGW,ek));
+(
+    {8}!
+    {9}let skE_1: scalar = skE in
+    {10}new sc: scalar;
+    {11}let Sc: bitstring = exp(G,sc) in
+    {12}new nonce: bitstring;
+    {13}new ss: bitstring;
+    {14}let ct: bitstring = kemenc(ek,ss) in
+    {15}new r: scalar;
+    {16}let prf: bitstring = zkp(skE_1,(mode2,pkE,pkGW,Sc,nonce,h(ct)),r) in
+    {17}let psk: bitstring = h((tagPsk,ss)) in
+    {18}out(c, (nonce,ct));
+    {19}new e: scalar;
+    {20}let E: bitstring = exp(G,e) in
+    {21}let k1: bitstring = kdf(E,exp(pkGW,e)) in
+    {22}let encS: bitstring = aenc(k1,E,Sc) in
+    {23}let k2: bitstring = kdf(k1,exp(pkGW,sc)) in
+    {24}new ts: bitstring;
+    {25}let encT: bitstring = aenc(k2,encS,ts) in
+    {26}event Prove(Sc,pkGW,nonce,h(ct));
+    {27}out(c, (E,encS,encT,prf,nonce));
+    {28}in(c, (Er: bitstring,encEmpty: bitstring));
+    {29}let k3: bitstring = kdf(kdf(k2,exp(Er,e)),exp(Er,sc)) in
+    {30}let k4: bitstring = kdf(k3,psk) in
+    {31}let =empty = adec(k4,Er,encEmpty) in
+    {32}event ClientDone(Sc);
+    {33}out(c, aenc(kdf(k4,tagT),empty,secretmsg))
+) | (
+    {34}!
+    {35}let skGW_1: scalar = skGW in
+    {36}let dk_1: kemsk = dk in
+    {37}let pkGW_1: bitstring = exp(G,skGW_1) in
+    {38}in(c, (n: bitstring,ct_1: bitstring));
+    {39}in(c, (E_1: bitstring,encS_1: bitstring,encT_1: bitstring,prf_1: bitstring,=n));
+    {40}let k1_1: bitstring = kdf(E_1,exp(E_1,skGW_1)) in
+    {41}let Sc_1: bitstring = adec(k1_1,E_1,encS_1) in
+    {42}let k2_1: bitstring = kdf(k1_1,exp(Sc_1,skGW_1)) in
+    {43}let ts_1: bitstring = adec(k2_1,encS_1,encT_1) in
+    {56}get replay(=n) in
+        0
+    else
+        {44}if (zkverify(prf_1,pkE,(mode2,pkE,pkGW_1,Sc_1,n,h(ct_1))) = true) then
+        {45}let ss_1: bitstring = kemdec(ct_1,dk_1) in
+        {46}let psk_1: bitstring = h((tagPsk,ss_1)) in
+        {47}new slot: bitstring;
+        {48}event CacheInsert(n,slot);
+        {49}insert replay(n);
+        {50}event Accept(Sc_1,pkGW_1,n,h(ct_1));
+        {51}new er: scalar;
+        {52}let Er_1: bitstring = exp(G,er) in
+        {53}let k3_1: bitstring = kdf(kdf(k2_1,exp(E_1,er)),exp(Sc_1,er)) in
+        {54}let k4_1: bitstring = kdf(k3_1,psk_1) in
+        {55}out(c, (Er_1,aenc(k4_1,Er_1,empty)))
+) | (
+    {57}phase 1;
+    {58}!
+    {59}in(c, x: bitstring);
+    {60}out(c, dlog(x))
+)
+
+--  Process 1 (that is, process 0, with let moved downwards):
+{1}new skE: scalar;
+{3}new skGW: scalar;
+{5}new dk: kemsk;
+{6}let ek: bitstring = kempk(dk) in
+{4}let pkGW: bitstring = exp(G,skGW) in
+{2}let pkE: bitstring = exp(G,skE) in
+{7}out(c, (pkE,pkGW,ek));
+(
+    {8}!
+    {10}new sc: scalar;
+    {12}new nonce: bitstring;
+    {13}new ss: bitstring;
+    {15}new r: scalar;
+    {14}let ct: bitstring = kemenc(ek,ss) in
+    {18}out(c, (nonce,ct));
+    {19}new e: scalar;
+    {24}new ts: bitstring;
+    {11}let Sc: bitstring = exp(G,sc) in
+    {26}event Prove(Sc,pkGW,nonce,h(ct));
+    {20}let E: bitstring = exp(G,e) in
+    {21}let k1: bitstring = kdf(E,exp(pkGW,e)) in
+    {23}let k2: bitstring = kdf(k1,exp(pkGW,sc)) in
+    {22}let encS: bitstring = aenc(k1,E,Sc) in
+    {25}let encT: bitstring = aenc(k2,encS,ts) in
+    {9}let skE_1: scalar = skE in
+    {16}let prf: bitstring = zkp(skE_1,(mode2,pkE,pkGW,Sc,nonce,h(ct)),r) in
+    {27}out(c, (E,encS,encT,prf,nonce));
+    {28}in(c, (Er: bitstring,encEmpty: bitstring));
+    {29}let k3: bitstring = kdf(kdf(k2,exp(Er,e)),exp(Er,sc)) in
+    {17}let psk: bitstring = h((tagPsk,ss)) in
+    {30}let k4: bitstring = kdf(k3,psk) in
+    {31}let =empty = adec(k4,Er,encEmpty) in
+    {32}event ClientDone(Sc);
+    {33}out(c, aenc(kdf(k4,tagT),empty,secretmsg))
+) | (
+    {34}!
+    {38}in(c, (n: bitstring,ct_1: bitstring));
+    {39}in(c, (E_1: bitstring,encS_1: bitstring,encT_1: bitstring,prf_1: bitstring,=n));
+    {35}let skGW_1: scalar = skGW in
+    {40}let k1_1: bitstring = kdf(E_1,exp(E_1,skGW_1)) in
+    {41}let Sc_1: bitstring = adec(k1_1,E_1,encS_1) in
+    {42}let k2_1: bitstring = kdf(k1_1,exp(Sc_1,skGW_1)) in
+    {43}let ts_1: bitstring = adec(k2_1,encS_1,encT_1) in
+    {56}get replay(=n) in
+        0
+    else
+        {37}let pkGW_1: bitstring = exp(G,skGW_1) in
+        {44}if (zkverify(prf_1,pkE,(mode2,pkE,pkGW_1,Sc_1,n,h(ct_1))) = true) then
+        {36}let dk_1: kemsk = dk in
+        {45}let ss_1: bitstring = kemdec(ct_1,dk_1) in
+        {47}new slot: bitstring;
+        {48}event CacheInsert(n,slot);
+        {49}insert replay(n);
+        {50}event Accept(Sc_1,pkGW_1,n,h(ct_1));
+        {51}new er: scalar;
+        {53}let k3_1: bitstring = kdf(kdf(k2_1,exp(E_1,er)),exp(Sc_1,er)) in
+        {46}let psk_1: bitstring = h((tagPsk,ss_1)) in
+        {54}let k4_1: bitstring = kdf(k3_1,psk_1) in
+        {52}let Er_1: bitstring = exp(G,er) in
+        {55}out(c, (Er_1,aenc(k4_1,Er_1,empty)))
+) | (
+    {57}phase 1;
+    {58}!
+    {59}in(c, x: bitstring);
+    {60}out(c, dlog(x))
+)
+
+-- Restriction event(CacheInsert(n_1,s1)) && event(CacheInsert(n_1,s2)) ==> s1 = s2 in process 1.
+-- Query event(Accept(sc_1,g,n_1,hc)) ==> event(Prove(sc_1,g,n_1,hc)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 194 rules (70 with conclusion selected). Queue: 102 rules.
+400 rules inserted. Base: 335 rules (77 with conclusion selected). Queue: 147 rules.
+600 rules inserted. Base: 421 rules (77 with conclusion selected). Queue: 184 rules.
+800 rules inserted. Base: 531 rules (77 with conclusion selected). Queue: 239 rules.
+1000 rules inserted. Base: 642 rules (82 with conclusion selected). Queue: 363 rules.
+1200 rules inserted. Base: 782 rules (105 with conclusion selected). Queue: 454 rules.
+1400 rules inserted. Base: 855 rules (110 with conclusion selected). Queue: 523 rules.
+1600 rules inserted. Base: 879 rules (116 with conclusion selected). Queue: 641 rules.
+1800 rules inserted. Base: 951 rules (119 with conclusion selected). Queue: 789 rules.
+2000 rules inserted. Base: 964 rules (124 with conclusion selected). Queue: 802 rules.
+2200 rules inserted. Base: 977 rules (129 with conclusion selected). Queue: 815 rules.
+2400 rules inserted. Base: 1007 rules (135 with conclusion selected). Queue: 828 rules.
+2600 rules inserted. Base: 1047 rules (135 with conclusion selected). Queue: 882 rules.
+2800 rules inserted. Base: 1095 rules (135 with conclusion selected). Queue: 925 rules.
+3000 rules inserted. Base: 1160 rules (135 with conclusion selected). Queue: 978 rules.
+3200 rules inserted. Base: 1182 rules (135 with conclusion selected). Queue: 1077 rules.
+3400 rules inserted. Base: 1280 rules (135 with conclusion selected). Queue: 1074 rules.
+3600 rules inserted. Base: 1343 rules (135 with conclusion selected). Queue: 1097 rules.
+3800 rules inserted. Base: 1411 rules (135 with conclusion selected). Queue: 1114 rules.
+4000 rules inserted. Base: 1494 rules (135 with conclusion selected). Queue: 1127 rules.
+4200 rules inserted. Base: 1580 rules (135 with conclusion selected). Queue: 1122 rules.
+4400 rules inserted. Base: 1662 rules (136 with conclusion selected). Queue: 1110 rules.
+4600 rules inserted. Base: 1727 rules (136 with conclusion selected). Queue: 1093 rules.
+4800 rules inserted. Base: 1812 rules (136 with conclusion selected). Queue: 1096 rules.
+5000 rules inserted. Base: 1859 rules (136 with conclusion selected). Queue: 1140 rules.
+5200 rules inserted. Base: 1919 rules (136 with conclusion selected). Queue: 1189 rules.
+5400 rules inserted. Base: 1960 rules (136 with conclusion selected). Queue: 1236 rules.
+5600 rules inserted. Base: 1981 rules (136 with conclusion selected). Queue: 1223 rules.
+5800 rules inserted. Base: 2056 rules (136 with conclusion selected). Queue: 1208 rules.
+6000 rules inserted. Base: 2133 rules (136 with conclusion selected). Queue: 1219 rules.
+6200 rules inserted. Base: 2218 rules (136 with conclusion selected). Queue: 1223 rules.
+6400 rules inserted. Base: 2293 rules (136 with conclusion selected). Queue: 1222 rules.
+6600 rules inserted. Base: 2387 rules (136 with conclusion selected). Queue: 1304 rules.
+6800 rules inserted. Base: 2454 rules (136 with conclusion selected). Queue: 1210 rules.
+7000 rules inserted. Base: 2543 rules (136 with conclusion selected). Queue: 1219 rules.
+7200 rules inserted. Base: 2644 rules (136 with conclusion selected). Queue: 1179 rules.
+7400 rules inserted. Base: 2769 rules (136 with conclusion selected). Queue: 1116 rules.
+7600 rules inserted. Base: 2875 rules (136 with conclusion selected). Queue: 1118 rules.
+7800 rules inserted. Base: 2993 rules (136 with conclusion selected). Queue: 1059 rules.
+8000 rules inserted. Base: 3114 rules (136 with conclusion selected). Queue: 995 rules.
+8200 rules inserted. Base: 3245 rules (136 with conclusion selected). Queue: 983 rules.
+8400 rules inserted. Base: 3396 rules (136 with conclusion selected). Queue: 936 rules.
+8600 rules inserted. Base: 3548 rules (136 with conclusion selected). Queue: 842 rules.
+8800 rules inserted. Base: 3707 rules (136 with conclusion selected). Queue: 812 rules.
+9000 rules inserted. Base: 3838 rules (136 with conclusion selected). Queue: 783 rules.
+9200 rules inserted. Base: 3971 rules (136 with conclusion selected). Queue: 675 rules.
+9400 rules inserted. Base: 4105 rules (136 with conclusion selected). Queue: 565 rules.
+9600 rules inserted. Base: 4240 rules (136 with conclusion selected). Queue: 451 rules.
+9800 rules inserted. Base: 4378 rules (136 with conclusion selected). Queue: 319 rules.
+10000 rules inserted. Base: 4569 rules (136 with conclusion selected). Queue: 121 rules.
+10200 rules inserted. Base: 4744 rules (136 with conclusion selected). Queue: 89 rules.
+10400 rules inserted. Base: 4873 rules (136 with conclusion selected). Queue: 128 rules.
+10600 rules inserted. Base: 4965 rules (136 with conclusion selected). Queue: 95 rules.
+Starting query event(Accept(sc_1,g,n_1,hc)) ==> event(Prove(sc_1,g,n_1,hc))
+goal reachable: b-event(CacheInsert(nonce_1,slot_1)) && b-event(Prove(exp(G,sc_1),exp(G,skGW[]),nonce_1,h(kemenc(kempk(dk[]),ss_2)))) -> event(Accept(exp(G,sc_1),exp(G,skGW[]),nonce_1,h(kemenc(kempk(dk[]),ss_2))))
+Abbreviations:
+sc_1 = sc[!1 = @sid]
+nonce_1 = nonce[!1 = @sid]
+ss_2 = ss[!1 = @sid]
+r_1 = r[!1 = @sid]
+e_1 = e[!1 = @sid]
+ts_2 = ts[!1 = @sid]
+slot_1 = slot[prf_1 = zkp(skE[],(mode2,exp(G,skE[]),exp(G,skGW[]),exp(G,sc_1),nonce_1,h(kemenc(kempk(dk[]),ss_2))),r_1),encT_1 = aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),ts_2),encS_1 = aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),E_1 = exp(G,e_1),ct_1 = kemenc(kempk(dk[]),ss_2),n = nonce_1,!1 = @sid_1]
+RESULT event(Accept(sc_1,g,n_1,hc)) ==> event(Prove(sc_1,g,n_1,hc)) is true.
+-- Query inj-event(Accept(sc_1,g,n_1,hc)) ==> inj-event(Prove(sc_1,g,n_1,hc)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 194 rules (70 with conclusion selected). Queue: 102 rules.
+400 rules inserted. Base: 335 rules (77 with conclusion selected). Queue: 147 rules.
+600 rules inserted. Base: 421 rules (77 with conclusion selected). Queue: 184 rules.
+800 rules inserted. Base: 531 rules (77 with conclusion selected). Queue: 239 rules.
+1000 rules inserted. Base: 642 rules (82 with conclusion selected). Queue: 363 rules.
+1200 rules inserted. Base: 782 rules (105 with conclusion selected). Queue: 454 rules.
+1400 rules inserted. Base: 855 rules (110 with conclusion selected). Queue: 523 rules.
+1600 rules inserted. Base: 879 rules (116 with conclusion selected). Queue: 641 rules.
+1800 rules inserted. Base: 951 rules (119 with conclusion selected). Queue: 789 rules.
+2000 rules inserted. Base: 964 rules (124 with conclusion selected). Queue: 802 rules.
+2200 rules inserted. Base: 977 rules (129 with conclusion selected). Queue: 815 rules.
+2400 rules inserted. Base: 1007 rules (135 with conclusion selected). Queue: 828 rules.
+2600 rules inserted. Base: 1047 rules (135 with conclusion selected). Queue: 882 rules.
+2800 rules inserted. Base: 1095 rules (135 with conclusion selected). Queue: 925 rules.
+3000 rules inserted. Base: 1160 rules (135 with conclusion selected). Queue: 978 rules.
+3200 rules inserted. Base: 1182 rules (135 with conclusion selected). Queue: 1077 rules.
+3400 rules inserted. Base: 1280 rules (135 with conclusion selected). Queue: 1074 rules.
+3600 rules inserted. Base: 1343 rules (135 with conclusion selected). Queue: 1097 rules.
+3800 rules inserted. Base: 1411 rules (135 with conclusion selected). Queue: 1114 rules.
+4000 rules inserted. Base: 1494 rules (135 with conclusion selected). Queue: 1127 rules.
+4200 rules inserted. Base: 1580 rules (135 with conclusion selected). Queue: 1122 rules.
+4400 rules inserted. Base: 1662 rules (136 with conclusion selected). Queue: 1110 rules.
+4600 rules inserted. Base: 1727 rules (136 with conclusion selected). Queue: 1093 rules.
+4800 rules inserted. Base: 1812 rules (136 with conclusion selected). Queue: 1096 rules.
+5000 rules inserted. Base: 1859 rules (136 with conclusion selected). Queue: 1140 rules.
+5200 rules inserted. Base: 1919 rules (136 with conclusion selected). Queue: 1189 rules.
+5400 rules inserted. Base: 1960 rules (136 with conclusion selected). Queue: 1236 rules.
+5600 rules inserted. Base: 1981 rules (136 with conclusion selected). Queue: 1223 rules.
+5800 rules inserted. Base: 2056 rules (136 with conclusion selected). Queue: 1208 rules.
+6000 rules inserted. Base: 2133 rules (136 with conclusion selected). Queue: 1219 rules.
+6200 rules inserted. Base: 2218 rules (136 with conclusion selected). Queue: 1223 rules.
+6400 rules inserted. Base: 2293 rules (136 with conclusion selected). Queue: 1222 rules.
+6600 rules inserted. Base: 2387 rules (136 with conclusion selected). Queue: 1304 rules.
+6800 rules inserted. Base: 2454 rules (136 with conclusion selected). Queue: 1210 rules.
+7000 rules inserted. Base: 2543 rules (136 with conclusion selected). Queue: 1220 rules.
+7200 rules inserted. Base: 2644 rules (136 with conclusion selected). Queue: 1185 rules.
+7400 rules inserted. Base: 2769 rules (136 with conclusion selected). Queue: 1128 rules.
+7600 rules inserted. Base: 2875 rules (136 with conclusion selected). Queue: 1136 rules.
+7800 rules inserted. Base: 2993 rules (136 with conclusion selected). Queue: 1080 rules.
+8000 rules inserted. Base: 3114 rules (136 with conclusion selected). Queue: 1019 rules.
+8200 rules inserted. Base: 3245 rules (136 with conclusion selected). Queue: 1008 rules.
+8400 rules inserted. Base: 3398 rules (136 with conclusion selected). Queue: 989 rules.
+8600 rules inserted. Base: 3553 rules (136 with conclusion selected). Queue: 945 rules.
+8800 rules inserted. Base: 3707 rules (136 with conclusion selected). Queue: 942 rules.
+9000 rules inserted. Base: 3838 rules (136 with conclusion selected). Queue: 953 rules.
+9200 rules inserted. Base: 3974 rules (136 with conclusion selected). Queue: 837 rules.
+9400 rules inserted. Base: 4114 rules (136 with conclusion selected). Queue: 765 rules.
+9600 rules inserted. Base: 4259 rules (136 with conclusion selected). Queue: 700 rules.
+9800 rules inserted. Base: 4402 rules (136 with conclusion selected). Queue: 640 rules.
+10000 rules inserted. Base: 4538 rules (136 with conclusion selected). Queue: 527 rules.
+10200 rules inserted. Base: 4692 rules (136 with conclusion selected). Queue: 392 rules.
+10400 rules inserted. Base: 4842 rules (136 with conclusion selected). Queue: 266 rules.
+10600 rules inserted. Base: 4996 rules (136 with conclusion selected). Queue: 171 rules.
+10800 rules inserted. Base: 5170 rules (136 with conclusion selected). Queue: 193 rules.
+11000 rules inserted. Base: 5331 rules (136 with conclusion selected). Queue: 286 rules.
+11200 rules inserted. Base: 5476 rules (136 with conclusion selected). Queue: 360 rules.
+11400 rules inserted. Base: 5591 rules (136 with conclusion selected). Queue: 428 rules.
+11600 rules inserted. Base: 5698 rules (136 with conclusion selected). Queue: 490 rules.
+11800 rules inserted. Base: 5783 rules (136 with conclusion selected). Queue: 522 rules.
+12000 rules inserted. Base: 5852 rules (136 with conclusion selected). Queue: 528 rules.
+12200 rules inserted. Base: 5933 rules (136 with conclusion selected). Queue: 514 rules.
+12400 rules inserted. Base: 5993 rules (136 with conclusion selected). Queue: 447 rules.
+12600 rules inserted. Base: 6055 rules (136 with conclusion selected). Queue: 350 rules.
+12800 rules inserted. Base: 6070 rules (136 with conclusion selected). Queue: 223 rules.
+Starting query inj-event(Accept(sc_1,g,n_1,hc)) ==> inj-event(Prove(sc_1,g,n_1,hc))
+goal reachable: b-event(CacheInsert(nonce_1,slot_1)) && b-inj-event(Prove(exp(G,sc_1),exp(G,skGW[]),nonce_1,h(kemenc(kempk(dk[]),ss_2))),@occ26_1) -> inj-event(Accept(exp(G,sc_1),exp(G,skGW[]),nonce_1,h(kemenc(kempk(dk[]),ss_2))),@occ50_1)
+The 1st, 2nd hypotheses occur strictly before the conclusion.
+Abbreviations:
+sc_1 = sc[!1 = @sid]
+nonce_1 = nonce[!1 = @sid]
+ss_2 = ss[!1 = @sid]
+r_1 = r[!1 = @sid]
+e_1 = e[!1 = @sid]
+ts_2 = ts[!1 = @sid]
+@occ50_1 = @occ50[prf_1 = zkp(skE[],(mode2,exp(G,skE[]),exp(G,skGW[]),exp(G,sc_1),nonce_1,h(kemenc(kempk(dk[]),ss_2))),r_1),encT_1 = aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),ts_2),encS_1 = aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),E_1 = exp(G,e_1),ct_1 = kemenc(kempk(dk[]),ss_2),n = nonce_1,!1 = @sid_1]
+slot_1 = slot[prf_1 = zkp(skE[],(mode2,exp(G,skE[]),exp(G,skGW[]),exp(G,sc_1),nonce_1,h(kemenc(kempk(dk[]),ss_2))),r_1),encT_1 = aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),ts_2),encS_1 = aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),E_1 = exp(G,e_1),ct_1 = kemenc(kempk(dk[]),ss_2),n = nonce_1,!1 = @sid_1]
+@occ26_1 = @occ26[!1 = @sid]
+RESULT inj-event(Accept(sc_1,g,n_1,hc)) ==> inj-event(Prove(sc_1,g,n_1,hc)) is true.
+-- Query not attacker_p1(secretmsg[]) in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 194 rules (70 with conclusion selected). Queue: 98 rules.
+400 rules inserted. Base: 332 rules (77 with conclusion selected). Queue: 134 rules.
+600 rules inserted. Base: 424 rules (77 with conclusion selected). Queue: 167 rules.
+800 rules inserted. Base: 519 rules (77 with conclusion selected). Queue: 247 rules.
+1000 rules inserted. Base: 659 rules (92 with conclusion selected). Queue: 388 rules.
+1200 rules inserted. Base: 783 rules (106 with conclusion selected). Queue: 457 rules.
+1400 rules inserted. Base: 800 rules (110 with conclusion selected). Queue: 506 rules.
+1600 rules inserted. Base: 875 rules (115 with conclusion selected). Queue: 696 rules.
+1800 rules inserted. Base: 887 rules (120 with conclusion selected). Queue: 708 rules.
+2000 rules inserted. Base: 910 rules (128 with conclusion selected). Queue: 731 rules.
+2200 rules inserted. Base: 954 rules (131 with conclusion selected). Queue: 750 rules.
+2400 rules inserted. Base: 981 rules (131 with conclusion selected). Queue: 825 rules.
+2600 rules inserted. Base: 1046 rules (131 with conclusion selected). Queue: 869 rules.
+2800 rules inserted. Base: 1106 rules (131 with conclusion selected). Queue: 968 rules.
+3000 rules inserted. Base: 1147 rules (131 with conclusion selected). Queue: 958 rules.
+3200 rules inserted. Base: 1206 rules (131 with conclusion selected). Queue: 968 rules.
+3400 rules inserted. Base: 1277 rules (131 with conclusion selected). Queue: 988 rules.
+3600 rules inserted. Base: 1356 rules (131 with conclusion selected). Queue: 996 rules.
+3800 rules inserted. Base: 1441 rules (132 with conclusion selected). Queue: 996 rules.
+4000 rules inserted. Base: 1539 rules (132 with conclusion selected). Queue: 969 rules.
+4200 rules inserted. Base: 1605 rules (132 with conclusion selected). Queue: 963 rules.
+4400 rules inserted. Base: 1657 rules (132 with conclusion selected). Queue: 984 rules.
+4600 rules inserted. Base: 1724 rules (132 with conclusion selected). Queue: 1060 rules.
+4800 rules inserted. Base: 1768 rules (132 with conclusion selected). Queue: 1104 rules.
+5000 rules inserted. Base: 1805 rules (132 with conclusion selected). Queue: 1105 rules.
+5200 rules inserted. Base: 1870 rules (132 with conclusion selected). Queue: 1069 rules.
+5400 rules inserted. Base: 1954 rules (132 with conclusion selected). Queue: 1091 rules.
+5600 rules inserted. Base: 2027 rules (132 with conclusion selected). Queue: 1107 rules.
+5800 rules inserted. Base: 2132 rules (132 with conclusion selected). Queue: 1183 rules.
+6000 rules inserted. Base: 2197 rules (132 with conclusion selected). Queue: 1104 rules.
+6200 rules inserted. Base: 2291 rules (132 with conclusion selected). Queue: 1100 rules.
+6400 rules inserted. Base: 2383 rules (132 with conclusion selected). Queue: 1074 rules.
+6600 rules inserted. Base: 2520 rules (132 with conclusion selected). Queue: 987 rules.
+6800 rules inserted. Base: 2632 rules (132 with conclusion selected). Queue: 977 rules.
+7000 rules inserted. Base: 2725 rules (132 with conclusion selected). Queue: 971 rules.
+7200 rules inserted. Base: 2868 rules (132 with conclusion selected). Queue: 871 rules.
+7400 rules inserted. Base: 3017 rules (132 with conclusion selected). Queue: 821 rules.
+7600 rules inserted. Base: 3176 rules (132 with conclusion selected). Queue: 792 rules.
+7800 rules inserted. Base: 3318 rules (132 with conclusion selected). Queue: 756 rules.
+8000 rules inserted. Base: 3458 rules (132 with conclusion selected). Queue: 721 rules.
+8200 rules inserted. Base: 3598 rules (132 with conclusion selected). Queue: 606 rules.
+8400 rules inserted. Base: 3739 rules (132 with conclusion selected). Queue: 489 rules.
+8600 rules inserted. Base: 3876 rules (132 with conclusion selected). Queue: 377 rules.
+8800 rules inserted. Base: 4021 rules (132 with conclusion selected). Queue: 229 rules.
+9000 rules inserted. Base: 4212 rules (132 with conclusion selected). Queue: 40 rules.
+9200 rules inserted. Base: 4370 rules (132 with conclusion selected). Queue: 119 rules.
+9400 rules inserted. Base: 4476 rules (132 with conclusion selected). Queue: 127 rules.
+9600 rules inserted. Base: 4530 rules (132 with conclusion selected). Queue: 32 rules.
+Starting query not attacker_p1(secretmsg[])
+RESULT not attacker_p1(secretmsg[]) is true.
+-- Query not event(ClientDone(sc_1)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 195 rules (70 with conclusion selected). Queue: 98 rules.
+400 rules inserted. Base: 351 rules (74 with conclusion selected). Queue: 150 rules.
+600 rules inserted. Base: 451 rules (77 with conclusion selected). Queue: 181 rules.
+800 rules inserted. Base: 572 rules (77 with conclusion selected). Queue: 205 rules.
+1000 rules inserted. Base: 688 rules (80 with conclusion selected). Queue: 303 rules.
+1200 rules inserted. Base: 831 rules (103 with conclusion selected). Queue: 416 rules.
+1400 rules inserted. Base: 914 rules (106 with conclusion selected). Queue: 473 rules.
+1600 rules inserted. Base: 944 rules (114 with conclusion selected). Queue: 568 rules.
+1800 rules inserted. Base: 1017 rules (117 with conclusion selected). Queue: 726 rules.
+2000 rules inserted. Base: 1032 rules (124 with conclusion selected). Queue: 739 rules.
+2200 rules inserted. Base: 1058 rules (134 with conclusion selected). Queue: 761 rules.
+2400 rules inserted. Base: 1113 rules (135 with conclusion selected). Queue: 785 rules.
+2600 rules inserted. Base: 1135 rules (135 with conclusion selected). Queue: 839 rules.
+2800 rules inserted. Base: 1200 rules (135 with conclusion selected). Queue: 883 rules.
+3000 rules inserted. Base: 1213 rules (135 with conclusion selected). Queue: 971 rules.
+3200 rules inserted. Base: 1314 rules (135 with conclusion selected). Queue: 972 rules.
+3400 rules inserted. Base: 1377 rules (135 with conclusion selected). Queue: 991 rules.
+3600 rules inserted. Base: 1446 rules (135 with conclusion selected). Queue: 1003 rules.
+3800 rules inserted. Base: 1525 rules (135 with conclusion selected). Queue: 1009 rules.
+4000 rules inserted. Base: 1608 rules (136 with conclusion selected). Queue: 1002 rules.
+4200 rules inserted. Base: 1702 rules (136 with conclusion selected). Queue: 974 rules.
+4400 rules inserted. Base: 1769 rules (136 with conclusion selected). Queue: 965 rules.
+4600 rules inserted. Base: 1823 rules (136 with conclusion selected). Queue: 989 rules.
+4800 rules inserted. Base: 1891 rules (136 with conclusion selected). Queue: 1063 rules.
+5000 rules inserted. Base: 1932 rules (136 with conclusion selected). Queue: 1106 rules.
+5200 rules inserted. Base: 1973 rules (136 with conclusion selected). Queue: 1107 rules.
+5400 rules inserted. Base: 2037 rules (136 with conclusion selected). Queue: 1068 rules.
+5600 rules inserted. Base: 2122 rules (136 with conclusion selected). Queue: 1090 rules.
+5800 rules inserted. Base: 2193 rules (136 with conclusion selected). Queue: 1107 rules.
+6000 rules inserted. Base: 2298 rules (136 with conclusion selected). Queue: 1183 rules.
+6200 rules inserted. Base: 2363 rules (136 with conclusion selected). Queue: 1104 rules.
+6400 rules inserted. Base: 2453 rules (136 with conclusion selected). Queue: 1100 rules.
+6600 rules inserted. Base: 2549 rules (136 with conclusion selected). Queue: 1074 rules.
+6800 rules inserted. Base: 2684 rules (136 with conclusion selected). Queue: 987 rules.
+7000 rules inserted. Base: 2800 rules (136 with conclusion selected). Queue: 975 rules.
+7200 rules inserted. Base: 2891 rules (136 with conclusion selected). Queue: 971 rules.
+7400 rules inserted. Base: 3035 rules (136 with conclusion selected). Queue: 870 rules.
+7600 rules inserted. Base: 3184 rules (136 with conclusion selected). Queue: 820 rules.
+7800 rules inserted. Base: 3342 rules (136 with conclusion selected). Queue: 792 rules.
+8000 rules inserted. Base: 3486 rules (136 with conclusion selected). Queue: 754 rules.
+8200 rules inserted. Base: 3626 rules (136 with conclusion selected). Queue: 719 rules.
+8400 rules inserted. Base: 3766 rules (136 with conclusion selected). Queue: 604 rules.
+8600 rules inserted. Base: 3907 rules (136 with conclusion selected). Queue: 487 rules.
+8800 rules inserted. Base: 4042 rules (136 with conclusion selected). Queue: 377 rules.
+9000 rules inserted. Base: 4189 rules (136 with conclusion selected). Queue: 227 rules.
+9200 rules inserted. Base: 4380 rules (136 with conclusion selected). Queue: 41 rules.
+9400 rules inserted. Base: 4538 rules (136 with conclusion selected). Queue: 120 rules.
+9600 rules inserted. Base: 4642 rules (136 with conclusion selected). Queue: 126 rules.
+9800 rules inserted. Base: 4698 rules (136 with conclusion selected). Queue: 30 rules.
+Starting query not event(ClientDone(sc_1))
+goal reachable: b-event(CacheInsert(nonce_1,slot_1)) -> event(ClientDone(exp(G,sc_1)))
+Abbreviations:
+sc_1 = sc[!1 = @sid]
+nonce_1 = nonce[!1 = @sid]
+ss_2 = ss[!1 = @sid]
+r_1 = r[!1 = @sid]
+e_1 = e[!1 = @sid]
+ts_2 = ts[!1 = @sid]
+slot_1 = slot[prf_1 = zkp(skE[],(mode2,exp(G,skE[]),exp(G,skGW[]),exp(G,sc_1),nonce_1,h(kemenc(kempk(dk[]),ss_2))),r_1),encT_1 = aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),ts_2),encS_1 = aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),E_1 = exp(G,e_1),ct_1 = kemenc(kempk(dk[]),ss_2),n = nonce_1,!1 = @sid_1]
+
+Derivation:
+Abbreviations:
+sc_1 = sc[!1 = @sid]
+nonce_1 = nonce[!1 = @sid]
+ss_2 = ss[!1 = @sid]
+r_1 = r[!1 = @sid]
+e_1 = e[!1 = @sid]
+ts_2 = ts[!1 = @sid]
+er_1 = er[prf_1 = zkp(skE[],(mode2,exp(G,skE[]),exp(G,skGW[]),exp(G,sc_1),nonce_1,h(kemenc(kempk(dk[]),ss_2))),r_1),encT_1 = aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),ts_2),encS_1 = aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),E_1 = exp(G,e_1),ct_1 = kemenc(kempk(dk[]),ss_2),n = nonce_1,!1 = @sid_1]
+slot_1 = slot[prf_1 = zkp(skE[],(mode2,exp(G,skE[]),exp(G,skGW[]),exp(G,sc_1),nonce_1,h(kemenc(kempk(dk[]),ss_2))),r_1),encT_1 = aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),ts_2),encS_1 = aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),E_1 = exp(G,e_1),ct_1 = kemenc(kempk(dk[]),ss_2),n = nonce_1,!1 = @sid_1]
+
+1. The message (nonce_1,kemenc(kempk(dk[]),ss_2)) may be sent to the attacker at output {18}.
+attacker((nonce_1,kemenc(kempk(dk[]),ss_2))).
+
+2. By 1, the attacker may know (nonce_1,kemenc(kempk(dk[]),ss_2)).
+Using the function 2-proj-2-tuple the attacker may obtain kemenc(kempk(dk[]),ss_2).
+attacker(kemenc(kempk(dk[]),ss_2)).
+
+3. By 1, the attacker may know (nonce_1,kemenc(kempk(dk[]),ss_2)).
+Using the function 1-proj-2-tuple the attacker may obtain nonce_1.
+attacker(nonce_1).
+
+4. By 3, the attacker may know nonce_1.
+By 2, the attacker may know kemenc(kempk(dk[]),ss_2).
+Using the function 2-tuple the attacker may obtain (nonce_1,kemenc(kempk(dk[]),ss_2)).
+attacker((nonce_1,kemenc(kempk(dk[]),ss_2))).
+
+5. The message (exp(G,e_1),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),ts_2),zkp(skE[],(mode2,exp(G,skE[]),exp(G,skGW[]),exp(G,sc_1),nonce_1,h(kemenc(kempk(dk[]),ss_2))),r_1),nonce_1) may be sent to the attacker at output {27}.
+attacker((exp(G,e_1),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),ts_2),zkp(skE[],(mode2,exp(G,skE[]),exp(G,skGW[]),exp(G,sc_1),nonce_1,h(kemenc(kempk(dk[]),ss_2))),r_1),nonce_1)).
+
+6. By 5, the attacker may know (exp(G,e_1),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),ts_2),zkp(skE[],(mode2,exp(G,skE[]),exp(G,skGW[]),exp(G,sc_1),nonce_1,h(kemenc(kempk(dk[]),ss_2))),r_1),nonce_1).
+Using the function 4-proj-5-tuple the attacker may obtain zkp(skE[],(mode2,exp(G,skE[]),exp(G,skGW[]),exp(G,sc_1),nonce_1,h(kemenc(kempk(dk[]),ss_2))),r_1).
+attacker(zkp(skE[],(mode2,exp(G,skE[]),exp(G,skGW[]),exp(G,sc_1),nonce_1,h(kemenc(kempk(dk[]),ss_2))),r_1)).
+
+7. By 5, the attacker may know (exp(G,e_1),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),ts_2),zkp(skE[],(mode2,exp(G,skE[]),exp(G,skGW[]),exp(G,sc_1),nonce_1,h(kemenc(kempk(dk[]),ss_2))),r_1),nonce_1).
+Using the function 3-proj-5-tuple the attacker may obtain aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),ts_2).
+attacker(aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),ts_2)).
+
+8. By 5, the attacker may know (exp(G,e_1),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),ts_2),zkp(skE[],(mode2,exp(G,skE[]),exp(G,skGW[]),exp(G,sc_1),nonce_1,h(kemenc(kempk(dk[]),ss_2))),r_1),nonce_1).
+Using the function 2-proj-5-tuple the attacker may obtain aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)).
+attacker(aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1))).
+
+9. By 5, the attacker may know (exp(G,e_1),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),ts_2),zkp(skE[],(mode2,exp(G,skE[]),exp(G,skGW[]),exp(G,sc_1),nonce_1,h(kemenc(kempk(dk[]),ss_2))),r_1),nonce_1).
+Using the function 1-proj-5-tuple the attacker may obtain exp(G,e_1).
+attacker(exp(G,e_1)).
+
+10. By 9, the attacker may know exp(G,e_1).
+By 8, the attacker may know aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)).
+By 7, the attacker may know aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),ts_2).
+By 6, the attacker may know zkp(skE[],(mode2,exp(G,skE[]),exp(G,skGW[]),exp(G,sc_1),nonce_1,h(kemenc(kempk(dk[]),ss_2))),r_1).
+By 3, the attacker may know nonce_1.
+Using the function 5-tuple the attacker may obtain (exp(G,e_1),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),ts_2),zkp(skE[],(mode2,exp(G,skE[]),exp(G,skGW[]),exp(G,sc_1),nonce_1,h(kemenc(kempk(dk[]),ss_2))),r_1),nonce_1).
+attacker((exp(G,e_1),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),ts_2),zkp(skE[],(mode2,exp(G,skE[]),exp(G,skGW[]),exp(G,sc_1),nonce_1,h(kemenc(kempk(dk[]),ss_2))),r_1),nonce_1)).
+
+11. The message (nonce_1,kemenc(kempk(dk[]),ss_2)) that the attacker may have by 4 may be received at input {38}.
+The message (exp(G,e_1),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),ts_2),zkp(skE[],(mode2,exp(G,skE[]),exp(G,skGW[]),exp(G,sc_1),nonce_1,h(kemenc(kempk(dk[]),ss_2))),r_1),nonce_1) that the attacker may have by 10 may be received at input {39}.
+The event CacheInsert(nonce_1,slot_1) may be executed at {48}.
+So the message (exp(G,er_1),aenc(kdf(kdf(kdf(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),exp(exp(G,er_1),e_1)),exp(exp(G,er_1),sc_1)),h((tagPsk,ss_2))),exp(G,er_1),empty)) may be sent to the attacker at output {55}.
+attacker((exp(G,er_1),aenc(kdf(kdf(kdf(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),exp(exp(G,er_1),e_1)),exp(exp(G,er_1),sc_1)),h((tagPsk,ss_2))),exp(G,er_1),empty))).
+
+12. By 11, the attacker may know (exp(G,er_1),aenc(kdf(kdf(kdf(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),exp(exp(G,er_1),e_1)),exp(exp(G,er_1),sc_1)),h((tagPsk,ss_2))),exp(G,er_1),empty)).
+Using the function 2-proj-2-tuple the attacker may obtain aenc(kdf(kdf(kdf(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),exp(exp(G,er_1),e_1)),exp(exp(G,er_1),sc_1)),h((tagPsk,ss_2))),exp(G,er_1),empty).
+attacker(aenc(kdf(kdf(kdf(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),exp(exp(G,er_1),e_1)),exp(exp(G,er_1),sc_1)),h((tagPsk,ss_2))),exp(G,er_1),empty)).
+
+13. The message (nonce_1,kemenc(kempk(dk[]),ss_2)) that the attacker may have by 4 may be received at input {38}.
+The message (exp(G,e_1),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),ts_2),zkp(skE[],(mode2,exp(G,skE[]),exp(G,skGW[]),exp(G,sc_1),nonce_1,h(kemenc(kempk(dk[]),ss_2))),r_1),nonce_1) that the attacker may have by 10 may be received at input {39}.
+The event CacheInsert(nonce_1,slot_1) may be executed at {48}.
+So the message (exp(G,er_1),aenc(kdf(kdf(kdf(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),exp(exp(G,e_1),er_1)),exp(exp(G,sc_1),er_1)),h((tagPsk,ss_2))),exp(G,er_1),empty)) may be sent to the attacker at output {55}.
+attacker((exp(G,er_1),aenc(kdf(kdf(kdf(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),exp(exp(G,e_1),er_1)),exp(exp(G,sc_1),er_1)),h((tagPsk,ss_2))),exp(G,er_1),empty))).
+
+14. By 13, the attacker may know (exp(G,er_1),aenc(kdf(kdf(kdf(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),exp(exp(G,e_1),er_1)),exp(exp(G,sc_1),er_1)),h((tagPsk,ss_2))),exp(G,er_1),empty)).
+Using the function 1-proj-2-tuple the attacker may obtain exp(G,er_1).
+attacker(exp(G,er_1)).
+
+15. By 14, the attacker may know exp(G,er_1).
+By 12, the attacker may know aenc(kdf(kdf(kdf(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),exp(exp(G,er_1),e_1)),exp(exp(G,er_1),sc_1)),h((tagPsk,ss_2))),exp(G,er_1),empty).
+Using the function 2-tuple the attacker may obtain (exp(G,er_1),aenc(kdf(kdf(kdf(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),exp(exp(G,er_1),e_1)),exp(exp(G,er_1),sc_1)),h((tagPsk,ss_2))),exp(G,er_1),empty)).
+attacker((exp(G,er_1),aenc(kdf(kdf(kdf(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),exp(exp(G,er_1),e_1)),exp(exp(G,er_1),sc_1)),h((tagPsk,ss_2))),exp(G,er_1),empty))).
+
+16. The message (exp(G,er_1),aenc(kdf(kdf(kdf(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),exp(exp(G,er_1),e_1)),exp(exp(G,er_1),sc_1)),h((tagPsk,ss_2))),exp(G,er_1),empty)) that the attacker may have by 15 may be received at input {28}.
+So event ClientDone(exp(G,sc_1)) may be executed at {32}.
+event(ClientDone(exp(G,sc_1))).
+
+17. By 16, event(ClientDone(exp(G,sc_1))).
+The goal is reached, represented in the following fact:
+event(ClientDone(exp(G,sc_1))).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new skE: scalar creating skE_2 at {1}
+
+new skGW: scalar creating skGW_2 at {3}
+
+new dk: kemsk creating dk_2 at {5}
+
+out(c, (~M,~M_1,~M_2)) with ~M = exp(G,skE_2), ~M_1 = exp(G,skGW_2), ~M_2 = kempk(dk_2) at {7}
+
+new sc: scalar creating sc_2 at {10} in copy a
+
+new nonce: bitstring creating nonce_2 at {12} in copy a
+
+new ss: bitstring creating ss_3 at {13} in copy a
+
+new r: scalar creating r_2 at {15} in copy a
+
+out(c, (~M_3,~M_4)) with ~M_3 = nonce_2, ~M_4 = kemenc(kempk(dk_2),ss_3) at {18} in copy a
+
+new e: scalar creating e_2 at {19} in copy a
+
+new ts: bitstring creating ts_3 at {24} in copy a
+
+event Prove(exp(G,sc_2),exp(G,skGW_2),nonce_2,h(kemenc(kempk(dk_2),ss_3))) at {26} in copy a
+
+out(c, (~M_5,~M_6,~M_7,~M_8,~M_9)) with ~M_5 = exp(G,e_2), ~M_6 = aenc(kdf(exp(G,e_2),exp(exp(G,skGW_2),e_2)),exp(G,e_2),exp(G,sc_2)), ~M_7 = aenc(kdf(kdf(exp(G,e_2),exp(exp(G,skGW_2),e_2)),exp(exp(G,skGW_2),sc_2)),aenc(kdf(exp(G,e_2),exp(exp(G,skGW_2),e_2)),exp(G,e_2),exp(G,sc_2)),ts_3), ~M_8 = zkp(skE_2,(mode2,exp(G,skE_2),exp(G,skGW_2),exp(G,sc_2),nonce_2,h(kemenc(kempk(dk_2),ss_3))),r_2), ~M_9 = nonce_2 at {27} in copy a
+
+in(c, (~M_3,~M_4)) with ~M_3 = nonce_2, ~M_4 = kemenc(kempk(dk_2),ss_3) at {38} in copy a_1
+
+in(c, (~M_5,~M_6,~M_7,~M_8,~M_3)) with ~M_5 = exp(G,e_2), ~M_6 = aenc(kdf(exp(G,e_2),exp(exp(G,e_2),skGW_2)),exp(G,e_2),exp(G,sc_2)), ~M_7 = aenc(kdf(kdf(exp(G,e_2),exp(exp(G,e_2),skGW_2)),exp(exp(G,sc_2),skGW_2)),aenc(kdf(exp(G,e_2),exp(exp(G,e_2),skGW_2)),exp(G,e_2),exp(G,sc_2)),ts_3), ~M_8 = zkp(skE_2,(mode2,exp(G,skE_2),exp(G,skGW_2),exp(G,sc_2),nonce_2,h(kemenc(kempk(dk_2),ss_3))),r_2), ~M_3 = nonce_2 at {39} in copy a_1
+
+get replay(=nonce_2): else branch taken at {56} in copy a_1
+
+new slot: bitstring creating slot_2 at {47} in copy a_1
+
+event CacheInsert(nonce_2,slot_2) at {48} in copy a_1
+
+insert replay(nonce_2) at {49} in copy a_1
+
+event Accept(exp(G,sc_2),exp(G,skGW_2),nonce_2,h(kemenc(kempk(dk_2),ss_3))) at {50} in copy a_1
+
+new er: scalar creating er_2 at {51} in copy a_1
+
+out(c, (~M_10,~M_11)) with ~M_10 = exp(G,er_2), ~M_11 = aenc(kdf(kdf(kdf(kdf(kdf(exp(G,e_2),exp(exp(G,e_2),skGW_2)),exp(exp(G,sc_2),skGW_2)),exp(exp(G,e_2),er_2)),exp(exp(G,sc_2),er_2)),h((tagPsk,ss_3))),exp(G,er_2),empty) at {55} in copy a_1
+
+in(c, (~M_10,~M_11)) with ~M_10 = exp(G,er_2), ~M_11 = aenc(kdf(kdf(kdf(kdf(kdf(exp(G,e_2),exp(exp(G,e_2),skGW_2)),exp(exp(G,sc_2),skGW_2)),exp(exp(G,er_2),e_2)),exp(exp(G,er_2),sc_2)),h((tagPsk,ss_3))),exp(G,er_2),empty) at {28} in copy a
+
+event ClientDone(exp(G,sc_2)) at {32} in copy a (goal)
+
+The event ClientDone(exp(G,sc_2)) is executed at {32} in copy a.
+A trace has been found.
+RESULT not event(ClientDone(sc_1)) is false.
+
+--------------------------------------------------------------
+Verification summary:
+
+Query(ies):
+ - Query event(Accept(sc_1,g,n_1,hc)) ==> event(Prove(sc_1,g,n_1,hc)) is true.
+ - Query inj-event(Accept(sc_1,g,n_1,hc)) ==> inj-event(Prove(sc_1,g,n_1,hc)) is true.
+ - Query not attacker_p1(secretmsg[]) is true.
+ - Query not event(ClientDone(sc_1)) is false.
+Associated restriction(s):
+ - Restriction event(CacheInsert(n_1,s1)) && event(CacheInsert(n_1,s2)) ==> s1 = s2 in process 1.
+
+--------------------------------------------------------------
+

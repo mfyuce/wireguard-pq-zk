@@ -1,0 +1,47 @@
+(* Shared primitives for the wgzk models (ProVerif library, use: proverif -lib primitives X.pv).
+   Source of the protocol: code repository, docs/protocol-r1.md at 54b12a5 (Sections 3.1 to 3.5, 5, 6).
+   Symbolic (Dolev-Yao) abstractions; what each one assumes is stated next to it. *)
+
+free c: channel.
+
+type scalar.
+
+(* Diffie-Hellman over X25519 / Ristretto255: one group, one generator. *)
+const G: bitstring.
+fun exp(bitstring, scalar): bitstring.
+equation forall x: scalar, y: scalar; exp(exp(G, x), y) = exp(exp(G, y), x).
+
+(* A large quantum computer computes discrete logarithms. Private: only the phase-1 oracle
+   process QuantumOracle uses it, so the attacker gains it only in phase 1 ("record now,
+   break later"). *)
+reduc forall x: scalar; dlog(exp(G, x)) = x [private].
+
+(* ML-KEM-768: IND-CCA KEM, not broken by the quantum oracle (no dlog relation). *)
+type kemsk.
+fun kempk(kemsk): bitstring.
+fun kemenc(bitstring, bitstring): bitstring.             (* kemenc(ek, ss) = ct *)
+reduc forall dk: kemsk, ss: bitstring; kemdec(kemenc(kempk(dk), ss), dk) = ss.
+
+(* Hashes and key derivation (SHA-256, SHA-512, BLAKE2s/HKDF of Noise): random oracles. *)
+fun h(bitstring): bitstring.
+fun kdf(bitstring, bitstring): bitstring.
+
+(* AEAD (ChaCha20-Poly1305 of Noise): key, associated data, plaintext. *)
+fun aenc(bitstring, bitstring, bitstring): bitstring.
+reduc forall k: bitstring, ad: bitstring, m: bitstring; adec(k, ad, aenc(k, ad, m)) = m.
+
+(* Schnorr++ proof of knowledge of sk_e with pk_e = exp(G, sk_e), Fiat-Shamir challenge over
+   the statement m (protocol 3.3). Abstraction: sound (only a holder of sk_e makes one for a
+   given m), zero-knowledge (sk_e cannot be read from it), randomized by r. *)
+fun zkp(scalar, bitstring, scalar): bitstring.
+reduc forall sk: scalar, m: bitstring, r: scalar; zkverify(zkp(sk, m, r), exp(G, sk), m) = true.
+
+const tagPsk: bitstring.
+const tagT: bitstring.
+const empty: bitstring.
+const mode1: bitstring.   (* 0x01 ZK only *)
+const mode2: bitstring.   (* 0x02 ZK + ML-KEM *)
+const zero32: bitstring.  (* h_ct in mode 0x01 *)
+
+(* Phase 1: the quantum adversary returns the discrete logarithm of any group element. *)
+let QuantumOracle = phase 1; ! in(c, x: bitstring); out(c, dlog(x)).

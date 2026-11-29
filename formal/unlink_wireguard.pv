@@ -1,0 +1,32 @@
+(* Unlinkability across connections, stock WireGuard (Noise IKpsk2 with a per-peer psk left out): long-term static key. Expected: NOT equivalent.
+   Diff-equivalence (proverif -lib primitives unlink_wireguard.pv): left, every identity makes many
+   connections; right, every connection comes from a new identity. Equivalent = an observer
+   cannot tell whether two connections came from one client.
+   Adversary: the gateway itself (its WireGuard key skGW and its ML-KEM key dk are public)
+   plus the network, and in phase 1 a quantum computer (discrete logarithms). One handshake
+   per connection: re-keys of one connection are linkable by design (protocol-r1.md, 1). *)
+
+let Client(id: scalar, skE: scalar, pkE: bitstring, pkGW: bitstring, ek: bitstring) =
+  let sc = id in let Sc = exp(G, sc) in   (* long-term static key *)
+  new nonce: bitstring; new ss: bitstring;
+  let ct = kemenc(ek, ss) in
+  out(c, (nonce, ct));
+  new e: scalar; let E = exp(G, e) in
+  let k1 = kdf(E, exp(pkGW, e)) in
+  let encS = aenc(k1, E, Sc) in
+  let k2 = kdf(k1, exp(pkGW, sc)) in
+  new ts: bitstring;
+  let encT = aenc(k2, encS, ts) in
+  out(c, (E, encS, encT));
+  in(c, (Er: bitstring, encEmpty: bitstring));
+  let k4 = kdf(kdf(kdf(k2, exp(Er, e)), exp(Er, sc)), h((tagPsk, ss))) in
+  let (=empty) = adec(k4, Er, encEmpty) in
+  out(c, aenc(kdf(k4, tagT), empty, empty)).
+
+process
+  new skE: scalar; let pkE = exp(G, skE) in
+  new skGW: scalar; let pkGW = exp(G, skGW) in
+  new dk: kemsk; let ek = kempk(dk) in
+  out(c, (skGW, dk, pkE, ek));
+  ( (! new id1: scalar; ! new id2: scalar; Client(choice[id1, id2], skE, pkE, pkGW, ek))
+  | QuantumOracle )

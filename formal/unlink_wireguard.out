@@ -1,0 +1,593 @@
+Linear part:
+exp(exp(G,x),y) = exp(exp(G,y),x)
+Completing equations...
+Completed equations:
+exp(exp(G,x),y) = exp(exp(G,y),x)
+Convergent part: No equation.
+Biprocess 0 (that is, the initial process):
+{1}new skE: scalar;
+{2}let pkE: bitstring = exp(G,skE) in
+{3}new skGW: scalar;
+{4}let pkGW: bitstring = exp(G,skGW) in
+{5}new dk: kemsk;
+{6}let ek: bitstring = kempk(dk) in
+{7}out(c, (skGW,dk,pkE,ek));
+(
+    {8}!
+    {9}new id1: scalar;
+    {10}!
+    {11}new id2: scalar;
+    {12}let id: scalar = choice[id1,id2] in
+    {13}let skE_1: scalar = skE in
+    {14}let sc: scalar = id in
+    {15}let Sc: bitstring = exp(G,sc) in
+    {16}new nonce: bitstring;
+    {17}new ss: bitstring;
+    {18}let ct: bitstring = kemenc(ek,ss) in
+    {19}out(c, (nonce,ct));
+    {20}new e: scalar;
+    {21}let E: bitstring = exp(G,e) in
+    {22}let k1: bitstring = kdf(E,exp(pkGW,e)) in
+    {23}let encS: bitstring = aenc(k1,E,Sc) in
+    {24}let k2: bitstring = kdf(k1,exp(pkGW,sc)) in
+    {25}new ts: bitstring;
+    {26}let encT: bitstring = aenc(k2,encS,ts) in
+    {27}out(c, (E,encS,encT));
+    {28}in(c, (Er: bitstring,encEmpty: bitstring));
+    {29}let k4: bitstring = kdf(kdf(kdf(k2,exp(Er,e)),exp(Er,sc)),h((tagPsk,ss))) in
+    {30}let =empty = adec(k4,Er,encEmpty) in
+    {31}out(c, aenc(kdf(k4,tagT),empty,empty))
+) | (
+    {32}phase 1;
+    {33}!
+    {34}in(c, x: bitstring);
+    {35}out(c, dlog(x))
+)
+
+-- Observational equivalence in biprocess 1 (that is, biprocess 0, with let moved downwards):
+{1}new skE: scalar;
+{3}new skGW: scalar;
+{5}new dk: kemsk;
+{6}let ek: bitstring = kempk(dk) in
+{2}let pkE: bitstring = exp(G,skE) in
+{7}out(c, (skGW,dk,pkE,ek));
+(
+    {8}!
+    {9}new id1: scalar;
+    {10}!
+    {11}new id2: scalar;
+    {16}new nonce: bitstring;
+    {17}new ss: bitstring;
+    {18}let ct: bitstring = kemenc(ek,ss) in
+    {19}out(c, (nonce,ct));
+    {20}new e: scalar;
+    {25}new ts: bitstring;
+    {21}let E: bitstring = exp(G,e) in
+    {4}let pkGW: bitstring = exp(G,skGW) in
+    {22}let k1: bitstring = kdf(E,exp(pkGW,e)) in
+    {12}let id: scalar = choice[id1,id2] in
+    {14}let sc: scalar = id in
+    {24}let k2: bitstring = kdf(k1,exp(pkGW,sc)) in
+    {15}let Sc: bitstring = exp(G,sc) in
+    {23}let encS: bitstring = aenc(k1,E,Sc) in
+    {26}let encT: bitstring = aenc(k2,encS,ts) in
+    {27}out(c, (E,encS,encT));
+    {28}in(c, (Er: bitstring,encEmpty: bitstring));
+    {29}let k4: bitstring = kdf(kdf(kdf(k2,exp(Er,e)),exp(Er,sc)),h((tagPsk,ss))) in
+    {30}let =empty = adec(k4,Er,encEmpty) in
+    {31}out(c, aenc(kdf(k4,tagT),empty,empty))
+) | (
+    {32}phase 1;
+    {33}!
+    {34}in(c, x: bitstring);
+    {35}out(c, dlog(x))
+)
+
+Translating the process into Horn clauses...
+Termination warning: v ≠ v_1 && attacker2_p1(v_2,v) && attacker2_p1(v_2,v_1) -> bad
+Selecting 0
+Termination warning: v ≠ v_1 && attacker2_p1(v,v_2) && attacker2_p1(v_1,v_2) -> bad
+Selecting 0
+Completing...
+Termination warning: v ≠ v_1 && attacker2_p1(v_2,v) && attacker2_p1(v_2,v_1) -> bad
+Selecting 0
+Termination warning: v ≠ v_1 && attacker2_p1(v,v_2) && attacker2_p1(v_1,v_2) -> bad
+Selecting 0
+200 rules inserted. Base: 200 rules (56 with conclusion selected). Queue: 1324 rules.
+400 rules inserted. Base: 400 rules (61 with conclusion selected). Queue: 1258 rules.
+600 rules inserted. Base: 600 rules (64 with conclusion selected). Queue: 1185 rules.
+800 rules inserted. Base: 800 rules (67 with conclusion selected). Queue: 1113 rules.
+1000 rules inserted. Base: 1000 rules (70 with conclusion selected). Queue: 1039 rules.
+1200 rules inserted. Base: 1200 rules (74 with conclusion selected). Queue: 969 rules.
+1400 rules inserted. Base: 1400 rules (76 with conclusion selected). Queue: 894 rules.
+Termination warning: v ≠ v_1 && attacker2(v_2,v) && attacker2_p1(v_2,v_1) -> bad
+Selecting 0
+Termination warning: v ≠ v_1 && attacker2(v,v_2) && attacker2_p1(v_1,v_2) -> bad
+Selecting 0
+1600 rules inserted. Base: 1597 rules (89 with conclusion selected). Queue: 1025 rules.
+1800 rules inserted. Base: 1793 rules (89 with conclusion selected). Queue: 1032 rules.
+2000 rules inserted. Base: 1990 rules (89 with conclusion selected). Queue: 1039 rules.
+2200 rules inserted. Base: 2186 rules (89 with conclusion selected). Queue: 1047 rules.
+Termination warning: v ≠ v_1 && attacker2(v_2,v) && attacker2(v_2,v_1) -> bad
+Selecting 0
+Termination warning: v ≠ v_1 && attacker2(v,v_2) && attacker2(v_1,v_2) -> bad
+Selecting 0
+2400 rules inserted. Base: 2382 rules (101 with conclusion selected). Queue: 1200 rules.
+2600 rules inserted. Base: 2582 rules (101 with conclusion selected). Queue: 1212 rules.
+2800 rules inserted. Base: 2782 rules (101 with conclusion selected). Queue: 1211 rules.
+3000 rules inserted. Base: 2982 rules (101 with conclusion selected). Queue: 1210 rules.
+3200 rules inserted. Base: 3182 rules (101 with conclusion selected). Queue: 1210 rules.
+3400 rules inserted. Base: 3382 rules (104 with conclusion selected). Queue: 1222 rules.
+3600 rules inserted. Base: 3580 rules (104 with conclusion selected). Queue: 1260 rules.
+3800 rules inserted. Base: 3731 rules (104 with conclusion selected). Queue: 1296 rules.
+4000 rules inserted. Base: 3931 rules (104 with conclusion selected). Queue: 1294 rules.
+4200 rules inserted. Base: 4131 rules (104 with conclusion selected). Queue: 1292 rules.
+4400 rules inserted. Base: 4331 rules (104 with conclusion selected). Queue: 1292 rules.
+4600 rules inserted. Base: 4531 rules (104 with conclusion selected). Queue: 1269 rules.
+4800 rules inserted. Base: 4730 rules (104 with conclusion selected). Queue: 1283 rules.
+5000 rules inserted. Base: 4898 rules (104 with conclusion selected). Queue: 1387 rules.
+5200 rules inserted. Base: 5088 rules (104 with conclusion selected). Queue: 1384 rules.
+5400 rules inserted. Base: 5288 rules (104 with conclusion selected). Queue: 1383 rules.
+5600 rules inserted. Base: 5488 rules (104 with conclusion selected). Queue: 1379 rules.
+5800 rules inserted. Base: 5688 rules (104 with conclusion selected). Queue: 1379 rules.
+6000 rules inserted. Base: 5880 rules (104 with conclusion selected). Queue: 1379 rules.
+6200 rules inserted. Base: 6026 rules (104 with conclusion selected). Queue: 1427 rules.
+6400 rules inserted. Base: 6205 rules (104 with conclusion selected). Queue: 1526 rules.
+6600 rules inserted. Base: 6405 rules (105 with conclusion selected). Queue: 1599 rules.
+6800 rules inserted. Base: 6605 rules (105 with conclusion selected). Queue: 1596 rules.
+7000 rules inserted. Base: 6805 rules (105 with conclusion selected). Queue: 1589 rules.
+7200 rules inserted. Base: 7005 rules (105 with conclusion selected). Queue: 1577 rules.
+7400 rules inserted. Base: 7194 rules (105 with conclusion selected). Queue: 1612 rules.
+7600 rules inserted. Base: 7374 rules (105 with conclusion selected). Queue: 1648 rules.
+7800 rules inserted. Base: 7547 rules (105 with conclusion selected). Queue: 1679 rules.
+goal reachable: any_val ≠ any_val_1 -> bad
+
+Derivation:
+Abbreviations:
+id1_1 = id1[!1 = @sid]
+id2_1 = id2[!2 = @sid_1,!1 = @sid]
+e_1 = e[!2 = @sid_1,!1 = @sid]
+ts_1 = ts[!2 = @sid_1,!1 = @sid]
+id2_2 = id2[!2 = @sid_2,!1 = @sid]
+e_2 = e[!2 = @sid_2,!1 = @sid]
+ts_2 = ts[!2 = @sid_2,!1 = @sid]
+
+1. The attacker has some term x_1 (resp. v).
+attacker2(x_1,v).
+
+2. The message (exp(G,e_2),aenc(kdf(exp(G,e_2),exp(exp(G,e_2),skGW[])),exp(G,e_2),exp(G,id1_1)),aenc(kdf(kdf(exp(G,e_2),exp(exp(G,e_2),skGW[])),exp(exp(G,id1_1),skGW[])),aenc(kdf(exp(G,e_2),exp(exp(G,e_2),skGW[])),exp(G,e_2),exp(G,id1_1)),ts_2)) (resp. (exp(G,e_2),aenc(kdf(exp(G,e_2),exp(exp(G,e_2),skGW[])),exp(G,e_2),exp(G,id2_2)),aenc(kdf(kdf(exp(G,e_2),exp(exp(G,e_2),skGW[])),exp(exp(G,id2_2),skGW[])),aenc(kdf(exp(G,e_2),exp(exp(G,e_2),skGW[])),exp(G,e_2),exp(G,id2_2)),ts_2))) may be sent to the attacker at output {27}.
+attacker2((exp(G,e_2),aenc(kdf(exp(G,e_2),exp(exp(G,e_2),skGW[])),exp(G,e_2),exp(G,id1_1)),aenc(kdf(kdf(exp(G,e_2),exp(exp(G,e_2),skGW[])),exp(exp(G,id1_1),skGW[])),aenc(kdf(exp(G,e_2),exp(exp(G,e_2),skGW[])),exp(G,e_2),exp(G,id1_1)),ts_2)),(exp(G,e_2),aenc(kdf(exp(G,e_2),exp(exp(G,e_2),skGW[])),exp(G,e_2),exp(G,id2_2)),aenc(kdf(kdf(exp(G,e_2),exp(exp(G,e_2),skGW[])),exp(exp(G,id2_2),skGW[])),aenc(kdf(exp(G,e_2),exp(exp(G,e_2),skGW[])),exp(G,e_2),exp(G,id2_2)),ts_2))).
+
+3. By 2, the attacker may know (exp(G,e_2),aenc(kdf(exp(G,e_2),exp(exp(G,e_2),skGW[])),exp(G,e_2),exp(G,id1_1)),aenc(kdf(kdf(exp(G,e_2),exp(exp(G,e_2),skGW[])),exp(exp(G,id1_1),skGW[])),aenc(kdf(exp(G,e_2),exp(exp(G,e_2),skGW[])),exp(G,e_2),exp(G,id1_1)),ts_2)) (resp. (exp(G,e_2),aenc(kdf(exp(G,e_2),exp(exp(G,e_2),skGW[])),exp(G,e_2),exp(G,id2_2)),aenc(kdf(kdf(exp(G,e_2),exp(exp(G,e_2),skGW[])),exp(exp(G,id2_2),skGW[])),aenc(kdf(exp(G,e_2),exp(exp(G,e_2),skGW[])),exp(G,e_2),exp(G,id2_2)),ts_2))).
+Using the function 2-proj-3-tuple the attacker may obtain aenc(kdf(exp(G,e_2),exp(exp(G,e_2),skGW[])),exp(G,e_2),exp(G,id1_1)) (resp. aenc(kdf(exp(G,e_2),exp(exp(G,e_2),skGW[])),exp(G,e_2),exp(G,id2_2))).
+attacker2(aenc(kdf(exp(G,e_2),exp(exp(G,e_2),skGW[])),exp(G,e_2),exp(G,id1_1)),aenc(kdf(exp(G,e_2),exp(exp(G,e_2),skGW[])),exp(G,e_2),exp(G,id2_2))).
+
+4. By 2, the attacker may know (exp(G,e_2),aenc(kdf(exp(G,e_2),exp(exp(G,e_2),skGW[])),exp(G,e_2),exp(G,id1_1)),aenc(kdf(kdf(exp(G,e_2),exp(exp(G,e_2),skGW[])),exp(exp(G,id1_1),skGW[])),aenc(kdf(exp(G,e_2),exp(exp(G,e_2),skGW[])),exp(G,e_2),exp(G,id1_1)),ts_2)) (resp. (exp(G,e_2),aenc(kdf(exp(G,e_2),exp(exp(G,e_2),skGW[])),exp(G,e_2),exp(G,id2_2)),aenc(kdf(kdf(exp(G,e_2),exp(exp(G,e_2),skGW[])),exp(exp(G,id2_2),skGW[])),aenc(kdf(exp(G,e_2),exp(exp(G,e_2),skGW[])),exp(G,e_2),exp(G,id2_2)),ts_2))).
+Using the function 1-proj-3-tuple the attacker may obtain exp(G,e_2) (resp. exp(G,e_2)).
+attacker2(exp(G,e_2),exp(G,e_2)).
+
+5. The message (skGW[],dk[],exp(G,skE[]),kempk(dk[])) (resp. (skGW[],dk[],exp(G,skE[]),kempk(dk[]))) may be sent to the attacker at output {7}.
+attacker2((skGW[],dk[],exp(G,skE[]),kempk(dk[])),(skGW[],dk[],exp(G,skE[]),kempk(dk[]))).
+
+6. By 5, the attacker may know (skGW[],dk[],exp(G,skE[]),kempk(dk[])) (resp. (skGW[],dk[],exp(G,skE[]),kempk(dk[]))).
+Using the function 1-proj-4-tuple the attacker may obtain skGW[] (resp. skGW[]).
+attacker2(skGW[],skGW[]).
+
+7. By 4, the attacker may know exp(G,e_2) (resp. exp(G,e_2)).
+By 6, the attacker may know skGW[] (resp. skGW[]).
+Using the function exp the attacker may obtain exp(exp(G,e_2),skGW[]) (resp. exp(exp(G,e_2),skGW[])).
+attacker2(exp(exp(G,e_2),skGW[]),exp(exp(G,e_2),skGW[])).
+
+8. By 4, the attacker may know exp(G,e_2) (resp. exp(G,e_2)).
+By 7, the attacker may know exp(exp(G,e_2),skGW[]) (resp. exp(exp(G,e_2),skGW[])).
+Using the function kdf the attacker may obtain kdf(exp(G,e_2),exp(exp(G,e_2),skGW[])) (resp. kdf(exp(G,e_2),exp(exp(G,e_2),skGW[]))).
+attacker2(kdf(exp(G,e_2),exp(exp(G,e_2),skGW[])),kdf(exp(G,e_2),exp(exp(G,e_2),skGW[]))).
+
+9. By 8, the attacker may know kdf(exp(G,e_2),exp(exp(G,e_2),skGW[])) (resp. kdf(exp(G,e_2),exp(exp(G,e_2),skGW[]))).
+By 4, the attacker may know exp(G,e_2) (resp. exp(G,e_2)).
+By 3, the attacker may know aenc(kdf(exp(G,e_2),exp(exp(G,e_2),skGW[])),exp(G,e_2),exp(G,id1_1)) (resp. aenc(kdf(exp(G,e_2),exp(exp(G,e_2),skGW[])),exp(G,e_2),exp(G,id2_2))).
+Using the function adec the attacker may obtain exp(G,id1_1) (resp. exp(G,id2_2)).
+attacker2(exp(G,id1_1),exp(G,id2_2)).
+
+10. By 9, the attacker may know exp(G,id1_1) (resp. exp(G,id2_2)).
+By 1, the attacker may know x_1 (resp. v).
+Using the function exp the attacker may obtain exp(exp(G,id1_1),x_1) (resp. exp(exp(G,id2_2),v)).
+attacker2(exp(exp(G,id1_1),x_1),exp(exp(G,id2_2),v)).
+
+11. By 10, the attacker may know exp(exp(G,id1_1),x_1) (resp. exp(exp(G,id2_2),v)).
+So the attacker may know exp(exp(G,id1_1),x_1) (resp. exp(exp(G,id2_2),v)) in phase 1.
+attacker2_p1(exp(exp(G,id1_1),x_1),exp(exp(G,id2_2),v)).
+
+12. The message (exp(G,e_1),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,id1_1)),aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,id1_1),skGW[])),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,id1_1)),ts_1)) (resp. (exp(G,e_1),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,id2_1)),aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,id2_1),skGW[])),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,id2_1)),ts_1))) may be sent to the attacker at output {27}.
+attacker2((exp(G,e_1),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,id1_1)),aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,id1_1),skGW[])),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,id1_1)),ts_1)),(exp(G,e_1),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,id2_1)),aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,id2_1),skGW[])),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,id2_1)),ts_1))).
+
+13. By 12, the attacker may know (exp(G,e_1),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,id1_1)),aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,id1_1),skGW[])),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,id1_1)),ts_1)) (resp. (exp(G,e_1),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,id2_1)),aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,id2_1),skGW[])),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,id2_1)),ts_1))).
+Using the function 2-proj-3-tuple the attacker may obtain aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,id1_1)) (resp. aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,id2_1))).
+attacker2(aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,id1_1)),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,id2_1))).
+
+14. By 12, the attacker may know (exp(G,e_1),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,id1_1)),aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,id1_1),skGW[])),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,id1_1)),ts_1)) (resp. (exp(G,e_1),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,id2_1)),aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,id2_1),skGW[])),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,id2_1)),ts_1))).
+Using the function 1-proj-3-tuple the attacker may obtain exp(G,e_1) (resp. exp(G,e_1)).
+attacker2(exp(G,e_1),exp(G,e_1)).
+
+15. By 14, the attacker may know exp(G,e_1) (resp. exp(G,e_1)).
+By 6, the attacker may know skGW[] (resp. skGW[]).
+Using the function exp the attacker may obtain exp(exp(G,e_1),skGW[]) (resp. exp(exp(G,e_1),skGW[])).
+attacker2(exp(exp(G,e_1),skGW[]),exp(exp(G,e_1),skGW[])).
+
+16. By 14, the attacker may know exp(G,e_1) (resp. exp(G,e_1)).
+By 15, the attacker may know exp(exp(G,e_1),skGW[]) (resp. exp(exp(G,e_1),skGW[])).
+Using the function kdf the attacker may obtain kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])) (resp. kdf(exp(G,e_1),exp(exp(G,e_1),skGW[]))).
+attacker2(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),kdf(exp(G,e_1),exp(exp(G,e_1),skGW[]))).
+
+17. By 16, the attacker may know kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])) (resp. kdf(exp(G,e_1),exp(exp(G,e_1),skGW[]))).
+By 14, the attacker may know exp(G,e_1) (resp. exp(G,e_1)).
+By 13, the attacker may know aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,id1_1)) (resp. aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,id2_1))).
+Using the function adec the attacker may obtain exp(G,id1_1) (resp. exp(G,id2_1)).
+attacker2(exp(G,id1_1),exp(G,id2_1)).
+
+18. By 17, the attacker may know exp(G,id1_1) (resp. exp(G,id2_1)).
+So the attacker may know exp(G,id1_1) (resp. exp(G,id2_1)) in phase 1.
+attacker2_p1(exp(G,id1_1),exp(G,id2_1)).
+
+19. The message exp(G,id1_1) (resp. exp(G,id2_1)) that the attacker may have in phase 1 by 18 may be received at input {34}.
+So the message id1_1 (resp. id2_1) may be sent to the attacker in phase 1 at output {35}.
+attacker2_p1(id1_1,id2_1).
+
+20. Using the function G the attacker may obtain G (resp. G).
+attacker2(G,G).
+
+21. By 20, the attacker may know G (resp. G).
+By 1, the attacker may know x_1 (resp. v).
+Using the function exp the attacker may obtain exp(G,x_1) (resp. exp(G,v)).
+attacker2(exp(G,x_1),exp(G,v)).
+
+22. By 21, the attacker may know exp(G,x_1) (resp. exp(G,v)).
+So the attacker may know exp(G,x_1) (resp. exp(G,v)) in phase 1.
+attacker2_p1(exp(G,x_1),exp(G,v)).
+
+23. By 22, the attacker may know exp(G,x_1) (resp. exp(G,v)) in phase 1.
+By 19, the attacker may know id1_1 (resp. id2_1) in phase 1.
+Using the function exp the attacker may obtain exp(exp(G,id1_1),x_1) (resp. exp(exp(G,v),id2_1)) in phase 1.
+attacker2_p1(exp(exp(G,id1_1),x_1),exp(exp(G,v),id2_1)).
+
+24. By 23, the attacker may know exp(exp(G,id1_1),x_1) (resp. exp(exp(G,v),id2_1)) in phase 1.
+By 11, the attacker may know exp(exp(G,id1_1),x_1) (resp. exp(exp(G,id2_2),v)) in phase 1.
+We have exp(exp(G,v),id2_1) ≠ exp(exp(G,id2_2),v).
+The attacker tests equality between the two terms he knows, which may allow it to distinguish cases.
+bad.
+
+
+Unified x_1 with v
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new skE: scalar creating skE_2 at {1}
+
+new skGW: scalar creating skGW_1 at {3}
+
+new dk: kemsk creating dk_1 at {5}
+
+out(c, (~M,~M_1,~M_2,~M_3)) with ~M = skGW_1, ~M_1 = dk_1, ~M_2 = exp(G,skE_2), ~M_3 = kempk(dk_1) at {7}
+
+new id1: scalar creating id1_2 at {9} in copy a
+
+new id2: scalar creating id2_3 at {11} in copy a, a_1
+
+new nonce: bitstring creating nonce_1 at {16} in copy a, a_1
+
+new ss: bitstring creating ss_1 at {17} in copy a, a_1
+
+out(c, (~M_4,~M_5)) with ~M_4 = nonce_1, ~M_5 = kemenc(kempk(dk_1),ss_1) at {19} in copy a, a_1
+
+new e: scalar creating e_3 at {20} in copy a, a_1
+
+new ts: bitstring creating ts_3 at {25} in copy a, a_1
+
+out(c, (~M_6,~M_7,~M_8)) with (~M_6,~M_7,~M_8) = choice[(exp(G,e_3),aenc(kdf(exp(G,e_3),exp(exp(G,skGW_1),e_3)),exp(G,e_3),exp(G,id1_2)),aenc(kdf(kdf(exp(G,e_3),exp(exp(G,skGW_1),e_3)),exp(exp(G,skGW_1),id1_2)),aenc(kdf(exp(G,e_3),exp(exp(G,skGW_1),e_3)),exp(G,e_3),exp(G,id1_2)),ts_3)),(exp(G,e_3),aenc(kdf(exp(G,e_3),exp(exp(G,skGW_1),e_3)),exp(G,e_3),exp(G,id2_3)),aenc(kdf(kdf(exp(G,e_3),exp(exp(G,skGW_1),e_3)),exp(exp(G,skGW_1),id2_3)),aenc(kdf(exp(G,e_3),exp(exp(G,skGW_1),e_3)),exp(G,e_3),exp(G,id2_3)),ts_3))] at {27} in copy a, a_1
+
+new id2: scalar creating id2_4 at {11} in copy a, a_2
+
+new nonce: bitstring creating nonce_2 at {16} in copy a, a_2
+
+new ss: bitstring creating ss_2 at {17} in copy a, a_2
+
+out(c, (~M_9,~M_10)) with ~M_9 = nonce_2, ~M_10 = kemenc(kempk(dk_1),ss_2) at {19} in copy a, a_2
+
+new e: scalar creating e_4 at {20} in copy a, a_2
+
+new ts: bitstring creating ts_4 at {25} in copy a, a_2
+
+out(c, (~M_11,~M_12,~M_13)) with (~M_11,~M_12,~M_13) = choice[(exp(G,e_4),aenc(kdf(exp(G,e_4),exp(exp(G,skGW_1),e_4)),exp(G,e_4),exp(G,id1_2)),aenc(kdf(kdf(exp(G,e_4),exp(exp(G,skGW_1),e_4)),exp(exp(G,skGW_1),id1_2)),aenc(kdf(exp(G,e_4),exp(exp(G,skGW_1),e_4)),exp(G,e_4),exp(G,id1_2)),ts_4)),(exp(G,e_4),aenc(kdf(exp(G,e_4),exp(exp(G,skGW_1),e_4)),exp(G,e_4),exp(G,id2_4)),aenc(kdf(kdf(exp(G,e_4),exp(exp(G,skGW_1),e_4)),exp(exp(G,skGW_1),id2_4)),aenc(kdf(exp(G,e_4),exp(exp(G,skGW_1),e_4)),exp(G,e_4),exp(G,id2_4)),ts_4))] at {27} in copy a, a_2
+
+in(c, adec(kdf(~M_11,exp(~M_11,~M)),~M_11,~M_12)) with adec(kdf(~M_11,exp(~M_11,~M)),~M_11,~M_12) = exp(G,choice[id1_2,id2_4]) at {34} in copy a_3
+
+out(c, ~M_14) with ~M_14 = choice[id1_2,id2_4] at {35} in copy a_3
+
+The attacker tests whether
+exp(exp(G,a_4),~M_14) = choice[exp(exp(G,id1_2),a_4),exp(exp(G,a_4),id2_4)]
+is equal to
+exp(adec(kdf(~M_6,exp(~M_6,~M)),~M_6,~M_7),a_4) = exp(exp(G,choice[id1_2,id2_3]),a_4).
+The result in the left-hand side is different from the result in the right-hand side.
+A trace has been found.
+RESULT Observational equivalence cannot be proved.
+Looking for simplified processes ...
+-- Observational equivalence in biprocess 2 (that is, biprocess 1, simplified):
+{1}new skE_2: scalar;
+{2}new skGW_1: scalar;
+{3}new dk_1: kemsk;
+{4}let ek_1: bitstring = kempk(dk_1) in
+{5}let pkE_1: bitstring = exp(G,skE_2) in
+{6}let pkGW_1: bitstring = exp(G,skGW_1) in
+{7}out(c, (skGW_1,dk_1,pkE_1,ek_1));
+{8}!
+{9}new id1_1: scalar;
+(
+    {10}phase 1;
+    {11}in(c, x_1: bitstring);
+    {12}let v: scalar = catch-fail(dlog(x_1)) in
+    {13}if not-caught-fail(v) then
+    {14}out(c, v)
+) | (
+    {15}!
+    {16}new id2_1: scalar;
+    {17}new nonce_1: bitstring;
+    {18}new ss_1: bitstring;
+    {19}new e_1: scalar;
+    {20}new ts_1: bitstring;
+    {21}let ct_1: bitstring = kemenc(ek_1,ss_1) in
+    {22}let E_1: bitstring = exp(G,e_1) in
+    {23}let k1_1: bitstring = kdf(E_1,exp(pkGW_1,e_1)) in
+    {24}let id_1: scalar = choice[id1_1,id2_1] in
+    {25}let sc_1: scalar = id_1 in
+    {26}let k2_1: bitstring = kdf(k1_1,exp(pkGW_1,sc_1)) in
+    {27}let Sc_1: bitstring = exp(G,sc_1) in
+    {28}let encS_1: bitstring = aenc(k1_1,E_1,Sc_1) in
+    {29}let encT_1: bitstring = aenc(k2_1,encS_1,ts_1) in
+    {30}out(c, (nonce_1,ct_1));
+    {31}out(c, (E_1,encS_1,encT_1));
+    {32}in(c, v_1: bitstring);
+    {33}let v_2: bool = success?(1-proj-2-tuple(v_1)) in
+    {34}let k4_1: bitstring = (if v_2 then catch-fail(kdf(kdf(kdf(k2_1,exp(1-proj-2-tuple(v_1),e_1)),exp(1-proj-2-tuple(v_1),sc_1)),h((tagPsk,ss_1)))) else caught-fail) in
+    {35}let v_3: bool = (if v_2 then not-caught-fail(k4_1) else caught-fail) in
+    {36}let v_4: bitstring = (if v_2 then (if v_3 then catch-fail(adec(k4_1,1-proj-2-tuple(v_1),2-proj-2-tuple(v_1))) else caught-fail) else caught-fail) in
+    {37}if (v_2 && (not-caught-fail(v_4) && (empty =nf v_4))) then
+    {38}out(c, aenc(kdf(k4_1,tagT),empty,empty))
+)
+
+Translating the process into Horn clauses...
+Termination warning: v_5 ≠ v_6 && attacker2_p1(v_7,v_5) && attacker2_p1(v_7,v_6) -> bad
+Selecting 0
+Termination warning: v_5 ≠ v_6 && attacker2_p1(v_5,v_7) && attacker2_p1(v_6,v_7) -> bad
+Selecting 0
+Completing...
+Termination warning: v_5 ≠ v_6 && attacker2_p1(v_7,v_5) && attacker2_p1(v_7,v_6) -> bad
+Selecting 0
+Termination warning: v_5 ≠ v_6 && attacker2_p1(v_5,v_7) && attacker2_p1(v_6,v_7) -> bad
+Selecting 0
+200 rules inserted. Base: 200 rules (56 with conclusion selected). Queue: 1325 rules.
+400 rules inserted. Base: 400 rules (63 with conclusion selected). Queue: 1260 rules.
+600 rules inserted. Base: 600 rules (66 with conclusion selected). Queue: 1188 rules.
+800 rules inserted. Base: 800 rules (69 with conclusion selected). Queue: 1115 rules.
+1000 rules inserted. Base: 1000 rules (72 with conclusion selected). Queue: 1042 rules.
+1200 rules inserted. Base: 1200 rules (76 with conclusion selected). Queue: 972 rules.
+1400 rules inserted. Base: 1400 rules (78 with conclusion selected). Queue: 896 rules.
+Termination warning: v_5 ≠ v_6 && attacker2(v_7,v_5) && attacker2_p1(v_7,v_6) -> bad
+Selecting 0
+Termination warning: v_5 ≠ v_6 && attacker2(v_5,v_7) && attacker2_p1(v_6,v_7) -> bad
+Selecting 0
+1600 rules inserted. Base: 1596 rules (89 with conclusion selected). Queue: 1022 rules.
+1800 rules inserted. Base: 1793 rules (89 with conclusion selected). Queue: 1028 rules.
+2000 rules inserted. Base: 1989 rules (89 with conclusion selected). Queue: 1036 rules.
+2200 rules inserted. Base: 2185 rules (89 with conclusion selected). Queue: 1044 rules.
+Termination warning: v_5 ≠ v_6 && attacker2(v_7,v_5) && attacker2(v_7,v_6) -> bad
+Selecting 0
+Termination warning: v_5 ≠ v_6 && attacker2(v_5,v_7) && attacker2(v_6,v_7) -> bad
+Selecting 0
+2400 rules inserted. Base: 2382 rules (101 with conclusion selected). Queue: 1200 rules.
+2600 rules inserted. Base: 2582 rules (104 with conclusion selected). Queue: 1213 rules.
+2800 rules inserted. Base: 2782 rules (104 with conclusion selected). Queue: 1212 rules.
+3000 rules inserted. Base: 2982 rules (104 with conclusion selected). Queue: 1211 rules.
+3200 rules inserted. Base: 3182 rules (104 with conclusion selected). Queue: 1211 rules.
+3400 rules inserted. Base: 3382 rules (104 with conclusion selected). Queue: 1222 rules.
+3600 rules inserted. Base: 3580 rules (104 with conclusion selected). Queue: 1260 rules.
+3800 rules inserted. Base: 3731 rules (104 with conclusion selected). Queue: 1292 rules.
+4000 rules inserted. Base: 3931 rules (104 with conclusion selected). Queue: 1290 rules.
+4200 rules inserted. Base: 4131 rules (104 with conclusion selected). Queue: 1288 rules.
+4400 rules inserted. Base: 4331 rules (104 with conclusion selected). Queue: 1288 rules.
+4600 rules inserted. Base: 4531 rules (104 with conclusion selected). Queue: 1269 rules.
+4800 rules inserted. Base: 4730 rules (104 with conclusion selected). Queue: 1283 rules.
+5000 rules inserted. Base: 4898 rules (104 with conclusion selected). Queue: 1387 rules.
+5200 rules inserted. Base: 5088 rules (104 with conclusion selected). Queue: 1384 rules.
+5400 rules inserted. Base: 5288 rules (104 with conclusion selected). Queue: 1383 rules.
+5600 rules inserted. Base: 5488 rules (104 with conclusion selected). Queue: 1379 rules.
+5800 rules inserted. Base: 5688 rules (104 with conclusion selected). Queue: 1379 rules.
+6000 rules inserted. Base: 5880 rules (104 with conclusion selected). Queue: 1379 rules.
+6200 rules inserted. Base: 6026 rules (104 with conclusion selected). Queue: 1427 rules.
+6400 rules inserted. Base: 6205 rules (104 with conclusion selected). Queue: 1526 rules.
+6600 rules inserted. Base: 6405 rules (105 with conclusion selected). Queue: 1599 rules.
+6800 rules inserted. Base: 6605 rules (105 with conclusion selected). Queue: 1596 rules.
+7000 rules inserted. Base: 6805 rules (105 with conclusion selected). Queue: 1589 rules.
+7200 rules inserted. Base: 7005 rules (105 with conclusion selected). Queue: 1577 rules.
+7400 rules inserted. Base: 7194 rules (105 with conclusion selected). Queue: 1612 rules.
+7600 rules inserted. Base: 7374 rules (105 with conclusion selected). Queue: 1648 rules.
+7800 rules inserted. Base: 7547 rules (105 with conclusion selected). Queue: 1679 rules.
+goal reachable: any_val ≠ any_val_1 -> bad
+
+Derivation:
+Abbreviations:
+id1_2 = id1_1[!1 = @sid]
+id2_2 = id2_1[!2 = @sid_1,!1 = @sid]
+e_2 = e_1[!2 = @sid_1,!1 = @sid]
+ts_2 = ts_1[!2 = @sid_1,!1 = @sid]
+id2_3 = id2_1[!2 = @sid_2,!1 = @sid]
+e_3 = e_1[!2 = @sid_2,!1 = @sid]
+ts_3 = ts_1[!2 = @sid_2,!1 = @sid]
+
+1. The attacker has some term x_2 (resp. v_5).
+attacker2(x_2,v_5).
+
+2. The message (exp(G,e_3),aenc(kdf(exp(G,e_3),exp(exp(G,e_3),skGW_1[])),exp(G,e_3),exp(G,id1_2)),aenc(kdf(kdf(exp(G,e_3),exp(exp(G,e_3),skGW_1[])),exp(exp(G,id1_2),skGW_1[])),aenc(kdf(exp(G,e_3),exp(exp(G,e_3),skGW_1[])),exp(G,e_3),exp(G,id1_2)),ts_3)) (resp. (exp(G,e_3),aenc(kdf(exp(G,e_3),exp(exp(G,e_3),skGW_1[])),exp(G,e_3),exp(G,id2_3)),aenc(kdf(kdf(exp(G,e_3),exp(exp(G,e_3),skGW_1[])),exp(exp(G,id2_3),skGW_1[])),aenc(kdf(exp(G,e_3),exp(exp(G,e_3),skGW_1[])),exp(G,e_3),exp(G,id2_3)),ts_3))) may be sent to the attacker at output {31}.
+attacker2((exp(G,e_3),aenc(kdf(exp(G,e_3),exp(exp(G,e_3),skGW_1[])),exp(G,e_3),exp(G,id1_2)),aenc(kdf(kdf(exp(G,e_3),exp(exp(G,e_3),skGW_1[])),exp(exp(G,id1_2),skGW_1[])),aenc(kdf(exp(G,e_3),exp(exp(G,e_3),skGW_1[])),exp(G,e_3),exp(G,id1_2)),ts_3)),(exp(G,e_3),aenc(kdf(exp(G,e_3),exp(exp(G,e_3),skGW_1[])),exp(G,e_3),exp(G,id2_3)),aenc(kdf(kdf(exp(G,e_3),exp(exp(G,e_3),skGW_1[])),exp(exp(G,id2_3),skGW_1[])),aenc(kdf(exp(G,e_3),exp(exp(G,e_3),skGW_1[])),exp(G,e_3),exp(G,id2_3)),ts_3))).
+
+3. By 2, the attacker may know (exp(G,e_3),aenc(kdf(exp(G,e_3),exp(exp(G,e_3),skGW_1[])),exp(G,e_3),exp(G,id1_2)),aenc(kdf(kdf(exp(G,e_3),exp(exp(G,e_3),skGW_1[])),exp(exp(G,id1_2),skGW_1[])),aenc(kdf(exp(G,e_3),exp(exp(G,e_3),skGW_1[])),exp(G,e_3),exp(G,id1_2)),ts_3)) (resp. (exp(G,e_3),aenc(kdf(exp(G,e_3),exp(exp(G,e_3),skGW_1[])),exp(G,e_3),exp(G,id2_3)),aenc(kdf(kdf(exp(G,e_3),exp(exp(G,e_3),skGW_1[])),exp(exp(G,id2_3),skGW_1[])),aenc(kdf(exp(G,e_3),exp(exp(G,e_3),skGW_1[])),exp(G,e_3),exp(G,id2_3)),ts_3))).
+Using the function 2-proj-3-tuple the attacker may obtain aenc(kdf(exp(G,e_3),exp(exp(G,e_3),skGW_1[])),exp(G,e_3),exp(G,id1_2)) (resp. aenc(kdf(exp(G,e_3),exp(exp(G,e_3),skGW_1[])),exp(G,e_3),exp(G,id2_3))).
+attacker2(aenc(kdf(exp(G,e_3),exp(exp(G,e_3),skGW_1[])),exp(G,e_3),exp(G,id1_2)),aenc(kdf(exp(G,e_3),exp(exp(G,e_3),skGW_1[])),exp(G,e_3),exp(G,id2_3))).
+
+4. By 2, the attacker may know (exp(G,e_3),aenc(kdf(exp(G,e_3),exp(exp(G,e_3),skGW_1[])),exp(G,e_3),exp(G,id1_2)),aenc(kdf(kdf(exp(G,e_3),exp(exp(G,e_3),skGW_1[])),exp(exp(G,id1_2),skGW_1[])),aenc(kdf(exp(G,e_3),exp(exp(G,e_3),skGW_1[])),exp(G,e_3),exp(G,id1_2)),ts_3)) (resp. (exp(G,e_3),aenc(kdf(exp(G,e_3),exp(exp(G,e_3),skGW_1[])),exp(G,e_3),exp(G,id2_3)),aenc(kdf(kdf(exp(G,e_3),exp(exp(G,e_3),skGW_1[])),exp(exp(G,id2_3),skGW_1[])),aenc(kdf(exp(G,e_3),exp(exp(G,e_3),skGW_1[])),exp(G,e_3),exp(G,id2_3)),ts_3))).
+Using the function 1-proj-3-tuple the attacker may obtain exp(G,e_3) (resp. exp(G,e_3)).
+attacker2(exp(G,e_3),exp(G,e_3)).
+
+5. The message (skGW_1[],dk_1[],exp(G,skE_2[]),kempk(dk_1[])) (resp. (skGW_1[],dk_1[],exp(G,skE_2[]),kempk(dk_1[]))) may be sent to the attacker at output {7}.
+attacker2((skGW_1[],dk_1[],exp(G,skE_2[]),kempk(dk_1[])),(skGW_1[],dk_1[],exp(G,skE_2[]),kempk(dk_1[]))).
+
+6. By 5, the attacker may know (skGW_1[],dk_1[],exp(G,skE_2[]),kempk(dk_1[])) (resp. (skGW_1[],dk_1[],exp(G,skE_2[]),kempk(dk_1[]))).
+Using the function 1-proj-4-tuple the attacker may obtain skGW_1[] (resp. skGW_1[]).
+attacker2(skGW_1[],skGW_1[]).
+
+7. By 4, the attacker may know exp(G,e_3) (resp. exp(G,e_3)).
+By 6, the attacker may know skGW_1[] (resp. skGW_1[]).
+Using the function exp the attacker may obtain exp(exp(G,e_3),skGW_1[]) (resp. exp(exp(G,e_3),skGW_1[])).
+attacker2(exp(exp(G,e_3),skGW_1[]),exp(exp(G,e_3),skGW_1[])).
+
+8. By 4, the attacker may know exp(G,e_3) (resp. exp(G,e_3)).
+By 7, the attacker may know exp(exp(G,e_3),skGW_1[]) (resp. exp(exp(G,e_3),skGW_1[])).
+Using the function kdf the attacker may obtain kdf(exp(G,e_3),exp(exp(G,e_3),skGW_1[])) (resp. kdf(exp(G,e_3),exp(exp(G,e_3),skGW_1[]))).
+attacker2(kdf(exp(G,e_3),exp(exp(G,e_3),skGW_1[])),kdf(exp(G,e_3),exp(exp(G,e_3),skGW_1[]))).
+
+9. By 8, the attacker may know kdf(exp(G,e_3),exp(exp(G,e_3),skGW_1[])) (resp. kdf(exp(G,e_3),exp(exp(G,e_3),skGW_1[]))).
+By 4, the attacker may know exp(G,e_3) (resp. exp(G,e_3)).
+By 3, the attacker may know aenc(kdf(exp(G,e_3),exp(exp(G,e_3),skGW_1[])),exp(G,e_3),exp(G,id1_2)) (resp. aenc(kdf(exp(G,e_3),exp(exp(G,e_3),skGW_1[])),exp(G,e_3),exp(G,id2_3))).
+Using the function adec the attacker may obtain exp(G,id1_2) (resp. exp(G,id2_3)).
+attacker2(exp(G,id1_2),exp(G,id2_3)).
+
+10. By 9, the attacker may know exp(G,id1_2) (resp. exp(G,id2_3)).
+By 1, the attacker may know x_2 (resp. v_5).
+Using the function exp the attacker may obtain exp(exp(G,id1_2),x_2) (resp. exp(exp(G,id2_3),v_5)).
+attacker2(exp(exp(G,id1_2),x_2),exp(exp(G,id2_3),v_5)).
+
+11. By 10, the attacker may know exp(exp(G,id1_2),x_2) (resp. exp(exp(G,id2_3),v_5)).
+So the attacker may know exp(exp(G,id1_2),x_2) (resp. exp(exp(G,id2_3),v_5)) in phase 1.
+attacker2_p1(exp(exp(G,id1_2),x_2),exp(exp(G,id2_3),v_5)).
+
+12. The message (exp(G,e_2),aenc(kdf(exp(G,e_2),exp(exp(G,e_2),skGW_1[])),exp(G,e_2),exp(G,id1_2)),aenc(kdf(kdf(exp(G,e_2),exp(exp(G,e_2),skGW_1[])),exp(exp(G,id1_2),skGW_1[])),aenc(kdf(exp(G,e_2),exp(exp(G,e_2),skGW_1[])),exp(G,e_2),exp(G,id1_2)),ts_2)) (resp. (exp(G,e_2),aenc(kdf(exp(G,e_2),exp(exp(G,e_2),skGW_1[])),exp(G,e_2),exp(G,id2_2)),aenc(kdf(kdf(exp(G,e_2),exp(exp(G,e_2),skGW_1[])),exp(exp(G,id2_2),skGW_1[])),aenc(kdf(exp(G,e_2),exp(exp(G,e_2),skGW_1[])),exp(G,e_2),exp(G,id2_2)),ts_2))) may be sent to the attacker at output {31}.
+attacker2((exp(G,e_2),aenc(kdf(exp(G,e_2),exp(exp(G,e_2),skGW_1[])),exp(G,e_2),exp(G,id1_2)),aenc(kdf(kdf(exp(G,e_2),exp(exp(G,e_2),skGW_1[])),exp(exp(G,id1_2),skGW_1[])),aenc(kdf(exp(G,e_2),exp(exp(G,e_2),skGW_1[])),exp(G,e_2),exp(G,id1_2)),ts_2)),(exp(G,e_2),aenc(kdf(exp(G,e_2),exp(exp(G,e_2),skGW_1[])),exp(G,e_2),exp(G,id2_2)),aenc(kdf(kdf(exp(G,e_2),exp(exp(G,e_2),skGW_1[])),exp(exp(G,id2_2),skGW_1[])),aenc(kdf(exp(G,e_2),exp(exp(G,e_2),skGW_1[])),exp(G,e_2),exp(G,id2_2)),ts_2))).
+
+13. By 12, the attacker may know (exp(G,e_2),aenc(kdf(exp(G,e_2),exp(exp(G,e_2),skGW_1[])),exp(G,e_2),exp(G,id1_2)),aenc(kdf(kdf(exp(G,e_2),exp(exp(G,e_2),skGW_1[])),exp(exp(G,id1_2),skGW_1[])),aenc(kdf(exp(G,e_2),exp(exp(G,e_2),skGW_1[])),exp(G,e_2),exp(G,id1_2)),ts_2)) (resp. (exp(G,e_2),aenc(kdf(exp(G,e_2),exp(exp(G,e_2),skGW_1[])),exp(G,e_2),exp(G,id2_2)),aenc(kdf(kdf(exp(G,e_2),exp(exp(G,e_2),skGW_1[])),exp(exp(G,id2_2),skGW_1[])),aenc(kdf(exp(G,e_2),exp(exp(G,e_2),skGW_1[])),exp(G,e_2),exp(G,id2_2)),ts_2))).
+Using the function 2-proj-3-tuple the attacker may obtain aenc(kdf(exp(G,e_2),exp(exp(G,e_2),skGW_1[])),exp(G,e_2),exp(G,id1_2)) (resp. aenc(kdf(exp(G,e_2),exp(exp(G,e_2),skGW_1[])),exp(G,e_2),exp(G,id2_2))).
+attacker2(aenc(kdf(exp(G,e_2),exp(exp(G,e_2),skGW_1[])),exp(G,e_2),exp(G,id1_2)),aenc(kdf(exp(G,e_2),exp(exp(G,e_2),skGW_1[])),exp(G,e_2),exp(G,id2_2))).
+
+14. By 12, the attacker may know (exp(G,e_2),aenc(kdf(exp(G,e_2),exp(exp(G,e_2),skGW_1[])),exp(G,e_2),exp(G,id1_2)),aenc(kdf(kdf(exp(G,e_2),exp(exp(G,e_2),skGW_1[])),exp(exp(G,id1_2),skGW_1[])),aenc(kdf(exp(G,e_2),exp(exp(G,e_2),skGW_1[])),exp(G,e_2),exp(G,id1_2)),ts_2)) (resp. (exp(G,e_2),aenc(kdf(exp(G,e_2),exp(exp(G,e_2),skGW_1[])),exp(G,e_2),exp(G,id2_2)),aenc(kdf(kdf(exp(G,e_2),exp(exp(G,e_2),skGW_1[])),exp(exp(G,id2_2),skGW_1[])),aenc(kdf(exp(G,e_2),exp(exp(G,e_2),skGW_1[])),exp(G,e_2),exp(G,id2_2)),ts_2))).
+Using the function 1-proj-3-tuple the attacker may obtain exp(G,e_2) (resp. exp(G,e_2)).
+attacker2(exp(G,e_2),exp(G,e_2)).
+
+15. By 14, the attacker may know exp(G,e_2) (resp. exp(G,e_2)).
+By 6, the attacker may know skGW_1[] (resp. skGW_1[]).
+Using the function exp the attacker may obtain exp(exp(G,e_2),skGW_1[]) (resp. exp(exp(G,e_2),skGW_1[])).
+attacker2(exp(exp(G,e_2),skGW_1[]),exp(exp(G,e_2),skGW_1[])).
+
+16. By 14, the attacker may know exp(G,e_2) (resp. exp(G,e_2)).
+By 15, the attacker may know exp(exp(G,e_2),skGW_1[]) (resp. exp(exp(G,e_2),skGW_1[])).
+Using the function kdf the attacker may obtain kdf(exp(G,e_2),exp(exp(G,e_2),skGW_1[])) (resp. kdf(exp(G,e_2),exp(exp(G,e_2),skGW_1[]))).
+attacker2(kdf(exp(G,e_2),exp(exp(G,e_2),skGW_1[])),kdf(exp(G,e_2),exp(exp(G,e_2),skGW_1[]))).
+
+17. By 16, the attacker may know kdf(exp(G,e_2),exp(exp(G,e_2),skGW_1[])) (resp. kdf(exp(G,e_2),exp(exp(G,e_2),skGW_1[]))).
+By 14, the attacker may know exp(G,e_2) (resp. exp(G,e_2)).
+By 13, the attacker may know aenc(kdf(exp(G,e_2),exp(exp(G,e_2),skGW_1[])),exp(G,e_2),exp(G,id1_2)) (resp. aenc(kdf(exp(G,e_2),exp(exp(G,e_2),skGW_1[])),exp(G,e_2),exp(G,id2_2))).
+Using the function adec the attacker may obtain exp(G,id1_2) (resp. exp(G,id2_2)).
+attacker2(exp(G,id1_2),exp(G,id2_2)).
+
+18. By 17, the attacker may know exp(G,id1_2) (resp. exp(G,id2_2)).
+So the attacker may know exp(G,id1_2) (resp. exp(G,id2_2)) in phase 1.
+attacker2_p1(exp(G,id1_2),exp(G,id2_2)).
+
+19. The message exp(G,id1_2) (resp. exp(G,id2_2)) that the attacker may have in phase 1 by 18 may be received at input {11}.
+So the message id1_2 (resp. id2_2) may be sent to the attacker in phase 1 at output {14}.
+attacker2_p1(id1_2,id2_2).
+
+20. Using the function G the attacker may obtain G (resp. G).
+attacker2(G,G).
+
+21. By 20, the attacker may know G (resp. G).
+By 1, the attacker may know x_2 (resp. v_5).
+Using the function exp the attacker may obtain exp(G,x_2) (resp. exp(G,v_5)).
+attacker2(exp(G,x_2),exp(G,v_5)).
+
+22. By 21, the attacker may know exp(G,x_2) (resp. exp(G,v_5)).
+So the attacker may know exp(G,x_2) (resp. exp(G,v_5)) in phase 1.
+attacker2_p1(exp(G,x_2),exp(G,v_5)).
+
+23. By 22, the attacker may know exp(G,x_2) (resp. exp(G,v_5)) in phase 1.
+By 19, the attacker may know id1_2 (resp. id2_2) in phase 1.
+Using the function exp the attacker may obtain exp(exp(G,id1_2),x_2) (resp. exp(exp(G,v_5),id2_2)) in phase 1.
+attacker2_p1(exp(exp(G,id1_2),x_2),exp(exp(G,v_5),id2_2)).
+
+24. By 23, the attacker may know exp(exp(G,id1_2),x_2) (resp. exp(exp(G,v_5),id2_2)) in phase 1.
+By 11, the attacker may know exp(exp(G,id1_2),x_2) (resp. exp(exp(G,id2_3),v_5)) in phase 1.
+We have exp(exp(G,v_5),id2_2) ≠ exp(exp(G,id2_3),v_5).
+The attacker tests equality between the two terms he knows, which may allow it to distinguish cases.
+bad.
+
+
+Unified x_2 with v_5
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new skE_2: scalar creating skE_3 at {1}
+
+new skGW_1: scalar creating skGW_2 at {2}
+
+new dk_1: kemsk creating dk_2 at {3}
+
+out(c, (~M,~M_1,~M_2,~M_3)) with ~M = skGW_2, ~M_1 = dk_2, ~M_2 = exp(G,skE_3), ~M_3 = kempk(dk_2) at {7}
+
+new id1_1: scalar creating id1_3 at {9} in copy a
+
+new id2_1: scalar creating id2_4 at {16} in copy a, a_1
+
+new nonce_1: bitstring creating nonce_2 at {17} in copy a, a_1
+
+new ss_1: bitstring creating ss_2 at {18} in copy a, a_1
+
+new e_1: scalar creating e_4 at {19} in copy a, a_1
+
+new ts_1: bitstring creating ts_4 at {20} in copy a, a_1
+
+out(c, (~M_4,~M_5)) with ~M_4 = nonce_2, ~M_5 = kemenc(kempk(dk_2),ss_2) at {30} in copy a, a_1
+
+out(c, (~M_6,~M_7,~M_8)) with (~M_6,~M_7,~M_8) = choice[(exp(G,e_4),aenc(kdf(exp(G,e_4),exp(exp(G,skGW_2),e_4)),exp(G,e_4),exp(G,id1_3)),aenc(kdf(kdf(exp(G,e_4),exp(exp(G,skGW_2),e_4)),exp(exp(G,skGW_2),id1_3)),aenc(kdf(exp(G,e_4),exp(exp(G,skGW_2),e_4)),exp(G,e_4),exp(G,id1_3)),ts_4)),(exp(G,e_4),aenc(kdf(exp(G,e_4),exp(exp(G,skGW_2),e_4)),exp(G,e_4),exp(G,id2_4)),aenc(kdf(kdf(exp(G,e_4),exp(exp(G,skGW_2),e_4)),exp(exp(G,skGW_2),id2_4)),aenc(kdf(exp(G,e_4),exp(exp(G,skGW_2),e_4)),exp(G,e_4),exp(G,id2_4)),ts_4))] at {31} in copy a, a_1
+
+new id2_1: scalar creating id2_5 at {16} in copy a, a_2
+
+new nonce_1: bitstring creating nonce_3 at {17} in copy a, a_2
+
+new ss_1: bitstring creating ss_3 at {18} in copy a, a_2
+
+new e_1: scalar creating e_5 at {19} in copy a, a_2
+
+new ts_1: bitstring creating ts_5 at {20} in copy a, a_2
+
+out(c, (~M_9,~M_10)) with ~M_9 = nonce_3, ~M_10 = kemenc(kempk(dk_2),ss_3) at {30} in copy a, a_2
+
+out(c, (~M_11,~M_12,~M_13)) with (~M_11,~M_12,~M_13) = choice[(exp(G,e_5),aenc(kdf(exp(G,e_5),exp(exp(G,skGW_2),e_5)),exp(G,e_5),exp(G,id1_3)),aenc(kdf(kdf(exp(G,e_5),exp(exp(G,skGW_2),e_5)),exp(exp(G,skGW_2),id1_3)),aenc(kdf(exp(G,e_5),exp(exp(G,skGW_2),e_5)),exp(G,e_5),exp(G,id1_3)),ts_5)),(exp(G,e_5),aenc(kdf(exp(G,e_5),exp(exp(G,skGW_2),e_5)),exp(G,e_5),exp(G,id2_5)),aenc(kdf(kdf(exp(G,e_5),exp(exp(G,skGW_2),e_5)),exp(exp(G,skGW_2),id2_5)),aenc(kdf(exp(G,e_5),exp(exp(G,skGW_2),e_5)),exp(G,e_5),exp(G,id2_5)),ts_5))] at {31} in copy a, a_2
+
+new id1_1: scalar creating id1_4 at {9} in copy a_3
+
+in(c, adec(kdf(~M_11,exp(~M_11,~M)),~M_11,~M_12)) with adec(kdf(~M_11,exp(~M_11,~M)),~M_11,~M_12) = exp(G,choice[id1_3,id2_5]) at {11} in copy a_3
+
+out(c, ~M_14) with ~M_14 = choice[id1_3,id2_5] at {14} in copy a_3
+
+The attacker tests whether
+exp(exp(G,a_4),~M_14) = choice[exp(exp(G,id1_3),a_4),exp(exp(G,a_4),id2_5)]
+is equal to
+exp(adec(kdf(~M_6,exp(~M_6,~M)),~M_6,~M_7),a_4) = exp(exp(G,choice[id1_3,id2_4]),a_4).
+The result in the left-hand side is different from the result in the right-hand side.
+A trace has been found.
+RESULT Observational equivalence cannot be proved.
+
+--------------------------------------------------------------
+Verification summary:
+
+Observational equivalence cannot be proved.
+
+--------------------------------------------------------------
+

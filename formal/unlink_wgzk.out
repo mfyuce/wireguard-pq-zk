@@ -1,0 +1,104 @@
+Linear part:
+exp(exp(G,x),y) = exp(exp(G,y),x)
+Completing equations...
+Completed equations:
+exp(exp(G,x),y) = exp(exp(G,y),x)
+Convergent part: No equation.
+Biprocess 0 (that is, the initial process):
+{1}new skE: scalar;
+{2}let pkE: bitstring = exp(G,skE) in
+{3}new skGW: scalar;
+{4}let pkGW: bitstring = exp(G,skGW) in
+{5}new dk: kemsk;
+{6}let ek: bitstring = kempk(dk) in
+{7}out(c, (skGW,dk,pkE,ek));
+(
+    {8}!
+    {9}new id1: scalar;
+    {10}!
+    {11}new id2: scalar;
+    {12}let id: scalar = choice[id1,id2] in
+    {13}let skE_1: scalar = skE in
+    {14}new sc: scalar;
+    {15}let Sc: bitstring = exp(G,sc) in
+    {16}new nonce: bitstring;
+    {17}new ss: bitstring;
+    {18}let ct: bitstring = kemenc(ek,ss) in
+    {19}out(c, (nonce,ct));
+    {20}new e: scalar;
+    {21}let E: bitstring = exp(G,e) in
+    {22}let k1: bitstring = kdf(E,exp(pkGW,e)) in
+    {23}let encS: bitstring = aenc(k1,E,Sc) in
+    {24}let k2: bitstring = kdf(k1,exp(pkGW,sc)) in
+    {25}new ts: bitstring;
+    {26}let encT: bitstring = aenc(k2,encS,ts) in
+    {27}new r: scalar;
+    {28}let prf: bitstring = zkp(skE_1,(mode2,pkE,pkGW,Sc,nonce,h(ct)),r) in
+    {29}out(c, (E,encS,encT,prf,nonce));
+    {30}in(c, (Er: bitstring,encEmpty: bitstring));
+    {31}let k4: bitstring = kdf(kdf(kdf(k2,exp(Er,e)),exp(Er,sc)),h((tagPsk,ss))) in
+    {32}let =empty = adec(k4,Er,encEmpty) in
+    {33}out(c, aenc(kdf(k4,tagT),empty,empty))
+) | (
+    {34}phase 1;
+    {35}!
+    {36}in(c, x: bitstring);
+    {37}out(c, dlog(x))
+)
+
+-- Observational equivalence in biprocess 1 (that is, biprocess 0, with let moved downwards):
+{1}new skE: scalar;
+{3}new skGW: scalar;
+{5}new dk: kemsk;
+{6}let ek: bitstring = kempk(dk) in
+{2}let pkE: bitstring = exp(G,skE) in
+{7}out(c, (skGW,dk,pkE,ek));
+(
+    {8}!
+    {9}new id1: scalar;
+    {10}!
+    {11}new id2: scalar;
+    {14}new sc: scalar;
+    {16}new nonce: bitstring;
+    {17}new ss: bitstring;
+    {18}let ct: bitstring = kemenc(ek,ss) in
+    {19}out(c, (nonce,ct));
+    {20}new e: scalar;
+    {25}new ts: bitstring;
+    {27}new r: scalar;
+    {15}let Sc: bitstring = exp(G,sc) in
+    {13}let skE_1: scalar = skE in
+    {4}let pkGW: bitstring = exp(G,skGW) in
+    {28}let prf: bitstring = zkp(skE_1,(mode2,pkE,pkGW,Sc,nonce,h(ct)),r) in
+    {21}let E: bitstring = exp(G,e) in
+    {22}let k1: bitstring = kdf(E,exp(pkGW,e)) in
+    {24}let k2: bitstring = kdf(k1,exp(pkGW,sc)) in
+    {23}let encS: bitstring = aenc(k1,E,Sc) in
+    {26}let encT: bitstring = aenc(k2,encS,ts) in
+    {29}out(c, (E,encS,encT,prf,nonce));
+    {30}in(c, (Er: bitstring,encEmpty: bitstring));
+    {31}let k4: bitstring = kdf(kdf(kdf(k2,exp(Er,e)),exp(Er,sc)),h((tagPsk,ss))) in
+    {32}let =empty = adec(k4,Er,encEmpty) in
+    {33}out(c, aenc(kdf(k4,tagT),empty,empty))
+) | (
+    {34}phase 1;
+    {35}!
+    {36}in(c, x: bitstring);
+    {37}out(c, dlog(x))
+)
+
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 192 rules (74 with conclusion selected). Queue: 38 rules.
+400 rules inserted. Base: 319 rules (80 with conclusion selected). Queue: 58 rules.
+600 rules inserted. Base: 366 rules (81 with conclusion selected). Queue: 80 rules.
+800 rules inserted. Base: 412 rules (81 with conclusion selected). Queue: 72 rules.
+RESULT Observational equivalence is true.
+
+--------------------------------------------------------------
+Verification summary:
+
+Observational equivalence is true.
+
+--------------------------------------------------------------
+

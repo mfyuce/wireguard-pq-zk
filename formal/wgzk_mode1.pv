@@ -1,0 +1,69 @@
+(* wgzk, mode 0x01 (ZK only): same model as wgzk_mode2.pv without the side channel:
+   h_ct is zero bytes and no psk is mixed. Expected: authorization holds; post-quantum
+   secrecy FAILS (the attack is the point: mode 0x01 gives no post-quantum confidentiality).
+   Run: proverif -lib primitives wgzk_mode1.pv *)
+
+free secretmsg: bitstring [private].
+event Prove(bitstring, bitstring, bitstring, bitstring).
+event Accept(bitstring, bitstring, bitstring, bitstring).
+event ClientDone(bitstring).
+table replay(bitstring).
+
+(* The daemon decides one nonce at a time: gateway.rs (54b12a5) l.170-174 takes a per-nonce
+   lock (try_lock_nonce, else "busy") before the replay check and holds it through the
+   insertion of step 3.6. ProVerif cannot make get/insert atomic, so two gateway copies could
+   both pass the check. The lock's guarantee is stated here instead: the cache insertion of
+   step 3.6 happens at most once per nonce. ProVerif 2.05 refuses time variables in
+   restrictions, so every gateway copy names its decision with a fresh slot, and two
+   insertions of one nonce must carry the same slot, that is, come from the same decision. *)
+event CacheInsert(bitstring, bitstring).
+restriction n: bitstring, s1: bitstring, s2: bitstring;
+  event(CacheInsert(n, s1)) && event(CacheInsert(n, s2)) ==> s1 = s2.
+
+query sc: bitstring, g: bitstring, n: bitstring, hc: bitstring;
+  event(Accept(sc, g, n, hc)) ==> event(Prove(sc, g, n, hc)).
+query sc: bitstring, g: bitstring, n: bitstring, hc: bitstring;
+  inj-event(Accept(sc, g, n, hc)) ==> inj-event(Prove(sc, g, n, hc)).
+query attacker(secretmsg) phase 1.
+query sc: bitstring; event(ClientDone(sc)).
+
+let Client(skE: scalar, pkE: bitstring, pkGW: bitstring) =
+  new sc: scalar; let Sc = exp(G, sc) in
+  new nonce: bitstring; new r: scalar;
+  let prf = zkp(skE, (mode1, pkE, pkGW, Sc, nonce, zero32), r) in
+  new e: scalar; let E = exp(G, e) in
+  let k1 = kdf(E, exp(pkGW, e)) in
+  let encS = aenc(k1, E, Sc) in
+  let k2 = kdf(k1, exp(pkGW, sc)) in
+  new ts: bitstring;
+  let encT = aenc(k2, encS, ts) in
+  event Prove(Sc, pkGW, nonce, zero32);
+  out(c, (E, encS, encT, prf, nonce));
+  in(c, (Er: bitstring, encEmpty: bitstring));
+  let k4 = kdf(kdf(k2, exp(Er, e)), exp(Er, sc)) in
+  let (=empty) = adec(k4, Er, encEmpty) in
+  event ClientDone(Sc);
+  out(c, aenc(kdf(k4, tagT), empty, secretmsg)).
+
+let Gateway(skGW: scalar, pkE: bitstring) =
+  let pkGW = exp(G, skGW) in
+  in(c, (E: bitstring, encS: bitstring, encT: bitstring, prf: bitstring, n: bitstring));
+  let k1 = kdf(E, exp(E, skGW)) in
+  let Sc = adec(k1, E, encS) in
+  let k2 = kdf(k1, exp(Sc, skGW)) in
+  let ts = adec(k2, encS, encT) in
+  get replay(=n) in 0 else
+  if zkverify(prf, pkE, (mode1, pkE, pkGW, Sc, n, zero32)) = true then
+  new slot: bitstring;
+  event CacheInsert(n, slot);
+  insert replay(n);
+  event Accept(Sc, pkGW, n, zero32);
+  new er: scalar; let Er = exp(G, er) in
+  let k4 = kdf(kdf(k2, exp(E, er)), exp(Sc, er)) in
+  out(c, (Er, aenc(k4, Er, empty))).
+
+process
+  new skE: scalar; let pkE = exp(G, skE) in
+  new skGW: scalar; let pkGW = exp(G, skGW) in
+  out(c, (pkE, pkGW));
+  ( (! Client(skE, pkE, pkGW)) | (! Gateway(skGW, pkE)) | QuantumOracle )

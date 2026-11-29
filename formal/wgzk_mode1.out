@@ -1,0 +1,686 @@
+Linear part:
+exp(exp(G,x),y) = exp(exp(G,y),x)
+Completing equations...
+Completed equations:
+exp(exp(G,x),y) = exp(exp(G,y),x)
+Convergent part: No equation.
+Process 0 (that is, the initial process):
+{1}new skE: scalar;
+{2}let pkE: bitstring = exp(G,skE) in
+{3}new skGW: scalar;
+{4}let pkGW: bitstring = exp(G,skGW) in
+{5}out(c, (pkE,pkGW));
+(
+    {6}!
+    {7}let skE_1: scalar = skE in
+    {8}new sc: scalar;
+    {9}let Sc: bitstring = exp(G,sc) in
+    {10}new nonce: bitstring;
+    {11}new r: scalar;
+    {12}let prf: bitstring = zkp(skE_1,(mode1,pkE,pkGW,Sc,nonce,zero32),r) in
+    {13}new e: scalar;
+    {14}let E: bitstring = exp(G,e) in
+    {15}let k1: bitstring = kdf(E,exp(pkGW,e)) in
+    {16}let encS: bitstring = aenc(k1,E,Sc) in
+    {17}let k2: bitstring = kdf(k1,exp(pkGW,sc)) in
+    {18}new ts: bitstring;
+    {19}let encT: bitstring = aenc(k2,encS,ts) in
+    {20}event Prove(Sc,pkGW,nonce,zero32);
+    {21}out(c, (E,encS,encT,prf,nonce));
+    {22}in(c, (Er: bitstring,encEmpty: bitstring));
+    {23}let k4: bitstring = kdf(kdf(k2,exp(Er,e)),exp(Er,sc)) in
+    {24}let =empty = adec(k4,Er,encEmpty) in
+    {25}event ClientDone(Sc);
+    {26}out(c, aenc(kdf(k4,tagT),empty,secretmsg))
+) | (
+    {27}!
+    {28}let skGW_1: scalar = skGW in
+    {29}let pkGW_1: bitstring = exp(G,skGW_1) in
+    {30}in(c, (E_1: bitstring,encS_1: bitstring,encT_1: bitstring,prf_1: bitstring,n: bitstring));
+    {31}let k1_1: bitstring = kdf(E_1,exp(E_1,skGW_1)) in
+    {32}let Sc_1: bitstring = adec(k1_1,E_1,encS_1) in
+    {33}let k2_1: bitstring = kdf(k1_1,exp(Sc_1,skGW_1)) in
+    {34}let ts_1: bitstring = adec(k2_1,encS_1,encT_1) in
+    {44}get replay(=n) in
+        0
+    else
+        {35}if (zkverify(prf_1,pkE,(mode1,pkE,pkGW_1,Sc_1,n,zero32)) = true) then
+        {36}new slot: bitstring;
+        {37}event CacheInsert(n,slot);
+        {38}insert replay(n);
+        {39}event Accept(Sc_1,pkGW_1,n,zero32);
+        {40}new er: scalar;
+        {41}let Er_1: bitstring = exp(G,er) in
+        {42}let k4_1: bitstring = kdf(kdf(k2_1,exp(E_1,er)),exp(Sc_1,er)) in
+        {43}out(c, (Er_1,aenc(k4_1,Er_1,empty)))
+) | (
+    {45}phase 1;
+    {46}!
+    {47}in(c, x: bitstring);
+    {48}out(c, dlog(x))
+)
+
+--  Process 1 (that is, process 0, with let moved downwards):
+{1}new skE: scalar;
+{3}new skGW: scalar;
+{4}let pkGW: bitstring = exp(G,skGW) in
+{2}let pkE: bitstring = exp(G,skE) in
+{5}out(c, (pkE,pkGW));
+(
+    {6}!
+    {8}new sc: scalar;
+    {10}new nonce: bitstring;
+    {11}new r: scalar;
+    {13}new e: scalar;
+    {18}new ts: bitstring;
+    {9}let Sc: bitstring = exp(G,sc) in
+    {20}event Prove(Sc,pkGW,nonce,zero32);
+    {14}let E: bitstring = exp(G,e) in
+    {15}let k1: bitstring = kdf(E,exp(pkGW,e)) in
+    {17}let k2: bitstring = kdf(k1,exp(pkGW,sc)) in
+    {16}let encS: bitstring = aenc(k1,E,Sc) in
+    {19}let encT: bitstring = aenc(k2,encS,ts) in
+    {7}let skE_1: scalar = skE in
+    {12}let prf: bitstring = zkp(skE_1,(mode1,pkE,pkGW,Sc,nonce,zero32),r) in
+    {21}out(c, (E,encS,encT,prf,nonce));
+    {22}in(c, (Er: bitstring,encEmpty: bitstring));
+    {23}let k4: bitstring = kdf(kdf(k2,exp(Er,e)),exp(Er,sc)) in
+    {24}let =empty = adec(k4,Er,encEmpty) in
+    {25}event ClientDone(Sc);
+    {26}out(c, aenc(kdf(k4,tagT),empty,secretmsg))
+) | (
+    {27}!
+    {30}in(c, (E_1: bitstring,encS_1: bitstring,encT_1: bitstring,prf_1: bitstring,n: bitstring));
+    {28}let skGW_1: scalar = skGW in
+    {31}let k1_1: bitstring = kdf(E_1,exp(E_1,skGW_1)) in
+    {32}let Sc_1: bitstring = adec(k1_1,E_1,encS_1) in
+    {33}let k2_1: bitstring = kdf(k1_1,exp(Sc_1,skGW_1)) in
+    {34}let ts_1: bitstring = adec(k2_1,encS_1,encT_1) in
+    {44}get replay(=n) in
+        0
+    else
+        {29}let pkGW_1: bitstring = exp(G,skGW_1) in
+        {35}if (zkverify(prf_1,pkE,(mode1,pkE,pkGW_1,Sc_1,n,zero32)) = true) then
+        {36}new slot: bitstring;
+        {37}event CacheInsert(n,slot);
+        {38}insert replay(n);
+        {39}event Accept(Sc_1,pkGW_1,n,zero32);
+        {40}new er: scalar;
+        {42}let k4_1: bitstring = kdf(kdf(k2_1,exp(E_1,er)),exp(Sc_1,er)) in
+        {41}let Er_1: bitstring = exp(G,er) in
+        {43}out(c, (Er_1,aenc(k4_1,Er_1,empty)))
+) | (
+    {45}phase 1;
+    {46}!
+    {47}in(c, x: bitstring);
+    {48}out(c, dlog(x))
+)
+
+-- Restriction event(CacheInsert(n_1,s1)) && event(CacheInsert(n_1,s2)) ==> s1 = s2 in process 1.
+-- Query event(Accept(sc_1,g,n_1,hc)) ==> event(Prove(sc_1,g,n_1,hc)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 186 rules (68 with conclusion selected). Queue: 96 rules.
+400 rules inserted. Base: 348 rules (75 with conclusion selected). Queue: 151 rules.
+600 rules inserted. Base: 437 rules (75 with conclusion selected). Queue: 184 rules.
+800 rules inserted. Base: 564 rules (90 with conclusion selected). Queue: 286 rules.
+1000 rules inserted. Base: 730 rules (107 with conclusion selected). Queue: 440 rules.
+1200 rules inserted. Base: 851 rules (117 with conclusion selected). Queue: 695 rules.
+1400 rules inserted. Base: 908 rules (119 with conclusion selected). Queue: 791 rules.
+1600 rules inserted. Base: 917 rules (122 with conclusion selected). Queue: 788 rules.
+1800 rules inserted. Base: 945 rules (131 with conclusion selected). Queue: 791 rules.
+2000 rules inserted. Base: 1005 rules (133 with conclusion selected). Queue: 818 rules.
+2200 rules inserted. Base: 1040 rules (133 with conclusion selected). Queue: 900 rules.
+2400 rules inserted. Base: 1101 rules (133 with conclusion selected). Queue: 944 rules.
+2600 rules inserted. Base: 1177 rules (133 with conclusion selected). Queue: 1017 rules.
+2800 rules inserted. Base: 1207 rules (133 with conclusion selected). Queue: 1045 rules.
+3000 rules inserted. Base: 1218 rules (133 with conclusion selected). Queue: 1034 rules.
+3200 rules inserted. Base: 1279 rules (133 with conclusion selected). Queue: 986 rules.
+3400 rules inserted. Base: 1337 rules (133 with conclusion selected). Queue: 981 rules.
+3600 rules inserted. Base: 1406 rules (133 with conclusion selected). Queue: 976 rules.
+3800 rules inserted. Base: 1382 rules (133 with conclusion selected). Queue: 956 rules.
+4000 rules inserted. Base: 1418 rules (133 with conclusion selected). Queue: 909 rules.
+4200 rules inserted. Base: 1506 rules (133 with conclusion selected). Queue: 850 rules.
+4400 rules inserted. Base: 1606 rules (133 with conclusion selected). Queue: 810 rules.
+4600 rules inserted. Base: 1700 rules (133 with conclusion selected). Queue: 825 rules.
+4800 rules inserted. Base: 1745 rules (134 with conclusion selected). Queue: 752 rules.
+5000 rules inserted. Base: 1842 rules (134 with conclusion selected). Queue: 678 rules.
+5200 rules inserted. Base: 1991 rules (134 with conclusion selected). Queue: 573 rules.
+5400 rules inserted. Base: 2140 rules (134 with conclusion selected). Queue: 461 rules.
+5600 rules inserted. Base: 2255 rules (134 with conclusion selected). Queue: 337 rules.
+5800 rules inserted. Base: 2455 rules (134 with conclusion selected). Queue: 202 rules.
+6000 rules inserted. Base: 2644 rules (134 with conclusion selected). Queue: 83 rules.
+6200 rules inserted. Base: 2805 rules (134 with conclusion selected). Queue: 100 rules.
+6400 rules inserted. Base: 2822 rules (134 with conclusion selected). Queue: 20 rules.
+Starting query event(Accept(sc_1,g,n_1,hc)) ==> event(Prove(sc_1,g,n_1,hc))
+goal reachable: b-event(CacheInsert(nonce_1,slot_1)) && b-event(Prove(exp(G,sc_1),exp(G,skGW[]),nonce_1,zero32)) -> event(Accept(exp(G,sc_1),exp(G,skGW[]),nonce_1,zero32))
+Abbreviations:
+sc_1 = sc[!1 = @sid]
+nonce_1 = nonce[!1 = @sid]
+r_1 = r[!1 = @sid]
+e_1 = e[!1 = @sid]
+ts_2 = ts[!1 = @sid]
+slot_1 = slot[n = nonce_1,prf_1 = zkp(skE[],(mode1,exp(G,skE[]),exp(G,skGW[]),exp(G,sc_1),nonce_1,zero32),r_1),encT_1 = aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),ts_2),encS_1 = aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),E_1 = exp(G,e_1),!1 = @sid_1]
+RESULT event(Accept(sc_1,g,n_1,hc)) ==> event(Prove(sc_1,g,n_1,hc)) is true.
+-- Query inj-event(Accept(sc_1,g,n_1,hc)) ==> inj-event(Prove(sc_1,g,n_1,hc)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 186 rules (68 with conclusion selected). Queue: 96 rules.
+400 rules inserted. Base: 348 rules (75 with conclusion selected). Queue: 151 rules.
+600 rules inserted. Base: 437 rules (75 with conclusion selected). Queue: 184 rules.
+800 rules inserted. Base: 564 rules (90 with conclusion selected). Queue: 286 rules.
+1000 rules inserted. Base: 730 rules (107 with conclusion selected). Queue: 440 rules.
+1200 rules inserted. Base: 851 rules (117 with conclusion selected). Queue: 695 rules.
+1400 rules inserted. Base: 908 rules (119 with conclusion selected). Queue: 791 rules.
+1600 rules inserted. Base: 917 rules (122 with conclusion selected). Queue: 788 rules.
+1800 rules inserted. Base: 945 rules (131 with conclusion selected). Queue: 791 rules.
+2000 rules inserted. Base: 1005 rules (133 with conclusion selected). Queue: 818 rules.
+2200 rules inserted. Base: 1040 rules (133 with conclusion selected). Queue: 900 rules.
+2400 rules inserted. Base: 1101 rules (133 with conclusion selected). Queue: 944 rules.
+2600 rules inserted. Base: 1177 rules (133 with conclusion selected). Queue: 1017 rules.
+2800 rules inserted. Base: 1207 rules (133 with conclusion selected). Queue: 1045 rules.
+3000 rules inserted. Base: 1218 rules (133 with conclusion selected). Queue: 1034 rules.
+3200 rules inserted. Base: 1279 rules (133 with conclusion selected). Queue: 986 rules.
+3400 rules inserted. Base: 1337 rules (133 with conclusion selected). Queue: 981 rules.
+3600 rules inserted. Base: 1406 rules (133 with conclusion selected). Queue: 976 rules.
+3800 rules inserted. Base: 1382 rules (133 with conclusion selected). Queue: 956 rules.
+4000 rules inserted. Base: 1418 rules (133 with conclusion selected). Queue: 909 rules.
+4200 rules inserted. Base: 1506 rules (133 with conclusion selected). Queue: 850 rules.
+4400 rules inserted. Base: 1606 rules (133 with conclusion selected). Queue: 810 rules.
+4600 rules inserted. Base: 1700 rules (133 with conclusion selected). Queue: 825 rules.
+4800 rules inserted. Base: 1745 rules (134 with conclusion selected). Queue: 752 rules.
+5000 rules inserted. Base: 1842 rules (134 with conclusion selected). Queue: 684 rules.
+5200 rules inserted. Base: 1991 rules (134 with conclusion selected). Queue: 585 rules.
+5400 rules inserted. Base: 2140 rules (134 with conclusion selected). Queue: 482 rules.
+5600 rules inserted. Base: 2255 rules (134 with conclusion selected). Queue: 361 rules.
+5800 rules inserted. Base: 2455 rules (134 with conclusion selected). Queue: 302 rules.
+6000 rules inserted. Base: 2645 rules (134 with conclusion selected). Queue: 235 rules.
+6200 rules inserted. Base: 2798 rules (134 with conclusion selected). Queue: 262 rules.
+6400 rules inserted. Base: 2927 rules (134 with conclusion selected). Queue: 179 rules.
+6600 rules inserted. Base: 3065 rules (134 with conclusion selected). Queue: 153 rules.
+6800 rules inserted. Base: 3234 rules (134 with conclusion selected). Queue: 221 rules.
+7000 rules inserted. Base: 3366 rules (134 with conclusion selected). Queue: 295 rules.
+7200 rules inserted. Base: 3439 rules (134 with conclusion selected). Queue: 315 rules.
+7400 rules inserted. Base: 3449 rules (134 with conclusion selected). Queue: 268 rules.
+7600 rules inserted. Base: 3345 rules (134 with conclusion selected). Queue: 144 rules.
+Starting query inj-event(Accept(sc_1,g,n_1,hc)) ==> inj-event(Prove(sc_1,g,n_1,hc))
+goal reachable: b-event(CacheInsert(nonce_1,slot_1)) && b-inj-event(Prove(exp(G,sc_1),exp(G,skGW[]),nonce_1,zero32),@occ20_1) -> inj-event(Accept(exp(G,sc_1),exp(G,skGW[]),nonce_1,zero32),@occ39_1)
+The 1st, 2nd hypotheses occur strictly before the conclusion.
+Abbreviations:
+sc_1 = sc[!1 = @sid]
+nonce_1 = nonce[!1 = @sid]
+r_1 = r[!1 = @sid]
+e_1 = e[!1 = @sid]
+ts_2 = ts[!1 = @sid]
+@occ39_1 = @occ39[n = nonce_1,prf_1 = zkp(skE[],(mode1,exp(G,skE[]),exp(G,skGW[]),exp(G,sc_1),nonce_1,zero32),r_1),encT_1 = aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),ts_2),encS_1 = aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),E_1 = exp(G,e_1),!1 = @sid_1]
+slot_1 = slot[n = nonce_1,prf_1 = zkp(skE[],(mode1,exp(G,skE[]),exp(G,skGW[]),exp(G,sc_1),nonce_1,zero32),r_1),encT_1 = aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),ts_2),encS_1 = aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),E_1 = exp(G,e_1),!1 = @sid_1]
+@occ20_1 = @occ20[!1 = @sid]
+RESULT inj-event(Accept(sc_1,g,n_1,hc)) ==> inj-event(Prove(sc_1,g,n_1,hc)) is true.
+-- Query not attacker_p1(secretmsg[]) in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 184 rules (68 with conclusion selected). Queue: 90 rules.
+400 rules inserted. Base: 334 rules (75 with conclusion selected). Queue: 141 rules.
+600 rules inserted. Base: 437 rules (75 with conclusion selected). Queue: 177 rules.
+800 rules inserted. Base: 574 rules (99 with conclusion selected). Queue: 280 rules.
+1000 rules inserted. Base: 729 rules (107 with conclusion selected). Queue: 501 rules.
+1200 rules inserted. Base: 828 rules (113 with conclusion selected). Queue: 700 rules.
+1400 rules inserted. Base: 839 rules (118 with conclusion selected). Queue: 699 rules.
+1600 rules inserted. Base: 862 rules (126 with conclusion selected). Queue: 699 rules.
+1800 rules inserted. Base: 925 rules (129 with conclusion selected). Queue: 726 rules.
+2000 rules inserted. Base: 959 rules (129 with conclusion selected). Queue: 802 rules.
+2200 rules inserted. Base: 1021 rules (129 with conclusion selected). Queue: 851 rules.
+2400 rules inserted. Base: 1085 rules (129 with conclusion selected). Queue: 934 rules.
+2600 rules inserted. Base: 1088 rules (129 with conclusion selected). Queue: 932 rules.
+2800 rules inserted. Base: 1125 rules (129 with conclusion selected). Queue: 894 rules.
+3000 rules inserted. Base: 1184 rules (129 with conclusion selected). Queue: 877 rules.
+3200 rules inserted. Base: 1255 rules (129 with conclusion selected). Queue: 882 rules.
+3400 rules inserted. Base: 1233 rules (129 with conclusion selected). Queue: 860 rules.
+3600 rules inserted. Base: 1264 rules (129 with conclusion selected). Queue: 823 rules.
+3800 rules inserted. Base: 1355 rules (129 with conclusion selected). Queue: 757 rules.
+4000 rules inserted. Base: 1456 rules (129 with conclusion selected). Queue: 730 rules.
+4200 rules inserted. Base: 1549 rules (130 with conclusion selected). Queue: 728 rules.
+4400 rules inserted. Base: 1591 rules (130 with conclusion selected). Queue: 663 rules.
+4600 rules inserted. Base: 1737 rules (130 with conclusion selected). Queue: 565 rules.
+4800 rules inserted. Base: 1894 rules (130 with conclusion selected). Queue: 453 rules.
+5000 rules inserted. Base: 2025 rules (130 with conclusion selected). Queue: 331 rules.
+5200 rules inserted. Base: 2217 rules (130 with conclusion selected). Queue: 198 rules.
+5400 rules inserted. Base: 2406 rules (130 with conclusion selected). Queue: 82 rules.
+5600 rules inserted. Base: 2564 rules (130 with conclusion selected). Queue: 99 rules.
+5800 rules inserted. Base: 2569 rules (130 with conclusion selected). Queue: 18 rules.
+Starting query not attacker_p1(secretmsg[])
+goal reachable: b-event(CacheInsert(nonce_1,slot_1)) -> attacker_p1(secretmsg[])
+Abbreviations:
+nonce_1 = nonce[!1 = @sid]
+sc_1 = sc[!1 = @sid]
+r_1 = r[!1 = @sid]
+e_1 = e[!1 = @sid]
+ts_2 = ts[!1 = @sid]
+slot_1 = slot[n = nonce_1,prf_1 = zkp(skE[],(mode1,exp(G,skE[]),exp(G,skGW[]),exp(G,sc_1),nonce_1,zero32),r_1),encT_1 = aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,skGW[]),sc_1)),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),ts_2),encS_1 = aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),E_1 = exp(G,e_1),!1 = @sid_1]
+
+Derivation:
+Abbreviations:
+e_1 = e[!1 = @sid]
+sc_1 = sc[!1 = @sid]
+nonce_1 = nonce[!1 = @sid]
+r_1 = r[!1 = @sid]
+ts_2 = ts[!1 = @sid]
+er_1 = er[n = nonce_1,prf_1 = zkp(skE[],(mode1,exp(G,skE[]),exp(G,skGW[]),exp(G,sc_1),nonce_1,zero32),r_1),encT_1 = aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,skGW[]),sc_1)),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),ts_2),encS_1 = aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),E_1 = exp(G,e_1),!1 = @sid_1]
+slot_1 = slot[n = nonce_1,prf_1 = zkp(skE[],(mode1,exp(G,skE[]),exp(G,skGW[]),exp(G,sc_1),nonce_1,zero32),r_1),encT_1 = aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,skGW[]),sc_1)),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),ts_2),encS_1 = aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),E_1 = exp(G,e_1),!1 = @sid_1]
+
+1. The message (exp(G,e_1),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),ts_2),zkp(skE[],(mode1,exp(G,skE[]),exp(G,skGW[]),exp(G,sc_1),nonce_1,zero32),r_1),nonce_1) may be sent to the attacker at output {21}.
+attacker((exp(G,e_1),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),ts_2),zkp(skE[],(mode1,exp(G,skE[]),exp(G,skGW[]),exp(G,sc_1),nonce_1,zero32),r_1),nonce_1)).
+
+2. By 1, the attacker may know (exp(G,e_1),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),ts_2),zkp(skE[],(mode1,exp(G,skE[]),exp(G,skGW[]),exp(G,sc_1),nonce_1,zero32),r_1),nonce_1).
+Using the function 5-proj-5-tuple the attacker may obtain nonce_1.
+attacker(nonce_1).
+
+3. By 1, the attacker may know (exp(G,e_1),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),ts_2),zkp(skE[],(mode1,exp(G,skE[]),exp(G,skGW[]),exp(G,sc_1),nonce_1,zero32),r_1),nonce_1).
+Using the function 4-proj-5-tuple the attacker may obtain zkp(skE[],(mode1,exp(G,skE[]),exp(G,skGW[]),exp(G,sc_1),nonce_1,zero32),r_1).
+attacker(zkp(skE[],(mode1,exp(G,skE[]),exp(G,skGW[]),exp(G,sc_1),nonce_1,zero32),r_1)).
+
+4. The message (exp(G,e_1),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,skGW[]),sc_1)),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),ts_2),zkp(skE[],(mode1,exp(G,skE[]),exp(G,skGW[]),exp(G,sc_1),nonce_1,zero32),r_1),nonce_1) may be sent to the attacker at output {21}.
+attacker((exp(G,e_1),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,skGW[]),sc_1)),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),ts_2),zkp(skE[],(mode1,exp(G,skE[]),exp(G,skGW[]),exp(G,sc_1),nonce_1,zero32),r_1),nonce_1)).
+
+5. By 4, the attacker may know (exp(G,e_1),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,skGW[]),sc_1)),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),ts_2),zkp(skE[],(mode1,exp(G,skE[]),exp(G,skGW[]),exp(G,sc_1),nonce_1,zero32),r_1),nonce_1).
+Using the function 3-proj-5-tuple the attacker may obtain aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,skGW[]),sc_1)),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),ts_2).
+attacker(aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,skGW[]),sc_1)),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),ts_2)).
+
+6. By 1, the attacker may know (exp(G,e_1),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),ts_2),zkp(skE[],(mode1,exp(G,skE[]),exp(G,skGW[]),exp(G,sc_1),nonce_1,zero32),r_1),nonce_1).
+Using the function 2-proj-5-tuple the attacker may obtain aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)).
+attacker(aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1))).
+
+7. By 1, the attacker may know (exp(G,e_1),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),ts_2),zkp(skE[],(mode1,exp(G,skE[]),exp(G,skGW[]),exp(G,sc_1),nonce_1,zero32),r_1),nonce_1).
+Using the function 1-proj-5-tuple the attacker may obtain exp(G,e_1).
+attacker(exp(G,e_1)).
+
+8. By 7, the attacker may know exp(G,e_1).
+By 6, the attacker may know aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)).
+By 5, the attacker may know aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,skGW[]),sc_1)),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),ts_2).
+By 3, the attacker may know zkp(skE[],(mode1,exp(G,skE[]),exp(G,skGW[]),exp(G,sc_1),nonce_1,zero32),r_1).
+By 2, the attacker may know nonce_1.
+Using the function 5-tuple the attacker may obtain (exp(G,e_1),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,skGW[]),sc_1)),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),ts_2),zkp(skE[],(mode1,exp(G,skE[]),exp(G,skGW[]),exp(G,sc_1),nonce_1,zero32),r_1),nonce_1).
+attacker((exp(G,e_1),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,skGW[]),sc_1)),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),ts_2),zkp(skE[],(mode1,exp(G,skE[]),exp(G,skGW[]),exp(G,sc_1),nonce_1,zero32),r_1),nonce_1)).
+
+9. The message (exp(G,e_1),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,skGW[]),sc_1)),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),ts_2),zkp(skE[],(mode1,exp(G,skE[]),exp(G,skGW[]),exp(G,sc_1),nonce_1,zero32),r_1),nonce_1) that the attacker may have by 8 may be received at input {30}.
+The event CacheInsert(nonce_1,slot_1) may be executed at {37}.
+So the message (exp(G,er_1),aenc(kdf(kdf(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,skGW[]),sc_1)),exp(exp(G,er_1),e_1)),exp(exp(G,er_1),sc_1)),exp(G,er_1),empty)) may be sent to the attacker at output {43}.
+attacker((exp(G,er_1),aenc(kdf(kdf(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,skGW[]),sc_1)),exp(exp(G,er_1),e_1)),exp(exp(G,er_1),sc_1)),exp(G,er_1),empty))).
+
+10. By 9, the attacker may know (exp(G,er_1),aenc(kdf(kdf(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,skGW[]),sc_1)),exp(exp(G,er_1),e_1)),exp(exp(G,er_1),sc_1)),exp(G,er_1),empty)).
+Using the function 2-proj-2-tuple the attacker may obtain aenc(kdf(kdf(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,skGW[]),sc_1)),exp(exp(G,er_1),e_1)),exp(exp(G,er_1),sc_1)),exp(G,er_1),empty).
+attacker(aenc(kdf(kdf(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,skGW[]),sc_1)),exp(exp(G,er_1),e_1)),exp(exp(G,er_1),sc_1)),exp(G,er_1),empty)).
+
+11. The message (exp(G,e_1),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,skGW[]),sc_1)),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),ts_2),zkp(skE[],(mode1,exp(G,skE[]),exp(G,skGW[]),exp(G,sc_1),nonce_1,zero32),r_1),nonce_1) that the attacker may have by 8 may be received at input {30}.
+The event CacheInsert(nonce_1,slot_1) may be executed at {37}.
+So the message (exp(G,er_1),aenc(kdf(kdf(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,skGW[]),sc_1)),exp(exp(G,e_1),er_1)),exp(exp(G,er_1),sc_1)),exp(G,er_1),empty)) may be sent to the attacker at output {43}.
+attacker((exp(G,er_1),aenc(kdf(kdf(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,skGW[]),sc_1)),exp(exp(G,e_1),er_1)),exp(exp(G,er_1),sc_1)),exp(G,er_1),empty))).
+
+12. By 11, the attacker may know (exp(G,er_1),aenc(kdf(kdf(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,skGW[]),sc_1)),exp(exp(G,e_1),er_1)),exp(exp(G,er_1),sc_1)),exp(G,er_1),empty)).
+Using the function 1-proj-2-tuple the attacker may obtain exp(G,er_1).
+attacker(exp(G,er_1)).
+
+13. By 12, the attacker may know exp(G,er_1).
+By 10, the attacker may know aenc(kdf(kdf(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,skGW[]),sc_1)),exp(exp(G,er_1),e_1)),exp(exp(G,er_1),sc_1)),exp(G,er_1),empty).
+Using the function 2-tuple the attacker may obtain (exp(G,er_1),aenc(kdf(kdf(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,skGW[]),sc_1)),exp(exp(G,er_1),e_1)),exp(exp(G,er_1),sc_1)),exp(G,er_1),empty)).
+attacker((exp(G,er_1),aenc(kdf(kdf(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,skGW[]),sc_1)),exp(exp(G,er_1),e_1)),exp(exp(G,er_1),sc_1)),exp(G,er_1),empty))).
+
+14. The message (exp(G,er_1),aenc(kdf(kdf(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,skGW[]),sc_1)),exp(exp(G,er_1),e_1)),exp(exp(G,er_1),sc_1)),exp(G,er_1),empty)) that the attacker may have by 13 may be received at input {22}.
+So the message aenc(kdf(kdf(kdf(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,skGW[]),sc_1)),exp(exp(G,er_1),e_1)),exp(exp(G,er_1),sc_1)),tagT),empty,secretmsg[]) may be sent to the attacker at output {26}.
+attacker(aenc(kdf(kdf(kdf(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,skGW[]),sc_1)),exp(exp(G,er_1),e_1)),exp(exp(G,er_1),sc_1)),tagT),empty,secretmsg[])).
+
+15. By 14, the attacker may know aenc(kdf(kdf(kdf(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,skGW[]),sc_1)),exp(exp(G,er_1),e_1)),exp(exp(G,er_1),sc_1)),tagT),empty,secretmsg[]).
+So the attacker may know aenc(kdf(kdf(kdf(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,skGW[]),sc_1)),exp(exp(G,er_1),e_1)),exp(exp(G,er_1),sc_1)),tagT),empty,secretmsg[]) in phase 1.
+attacker_p1(aenc(kdf(kdf(kdf(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,skGW[]),sc_1)),exp(exp(G,er_1),e_1)),exp(exp(G,er_1),sc_1)),tagT),empty,secretmsg[])).
+
+16. Using the function empty the attacker may obtain empty in phase 1.
+attacker_p1(empty).
+
+17. Using the function tagT the attacker may obtain tagT in phase 1.
+attacker_p1(tagT).
+
+18. By 6, the attacker may know aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)).
+So the attacker may know aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)) in phase 1.
+attacker_p1(aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1))).
+
+19. By 7, the attacker may know exp(G,e_1).
+So the attacker may know exp(G,e_1) in phase 1.
+attacker_p1(exp(G,e_1)).
+
+20. The message exp(G,e_1) that the attacker may have in phase 1 by 19 may be received at input {47}.
+So the message e_1 may be sent to the attacker in phase 1 at output {48}.
+attacker_p1(e_1).
+
+21. Using the function G the attacker may obtain G in phase 1.
+attacker_p1(G).
+
+22. By 21, the attacker may know G in phase 1.
+By 20, the attacker may know e_1 in phase 1.
+Using the function exp the attacker may obtain exp(G,e_1) in phase 1.
+attacker_p1(exp(G,e_1)).
+
+23. The message (exp(G,skE[]),exp(G,skGW[])) may be sent to the attacker at output {5}.
+attacker((exp(G,skE[]),exp(G,skGW[]))).
+
+24. By 23, the attacker may know (exp(G,skE[]),exp(G,skGW[])).
+Using the function 2-proj-2-tuple the attacker may obtain exp(G,skGW[]).
+attacker(exp(G,skGW[])).
+
+25. By 24, the attacker may know exp(G,skGW[]).
+So the attacker may know exp(G,skGW[]) in phase 1.
+attacker_p1(exp(G,skGW[])).
+
+26. By 25, the attacker may know exp(G,skGW[]) in phase 1.
+By 20, the attacker may know e_1 in phase 1.
+Using the function exp the attacker may obtain exp(exp(G,e_1),skGW[]) in phase 1.
+attacker_p1(exp(exp(G,e_1),skGW[])).
+
+27. By 22, the attacker may know exp(G,e_1) in phase 1.
+By 26, the attacker may know exp(exp(G,e_1),skGW[]) in phase 1.
+Using the function kdf the attacker may obtain kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])) in phase 1.
+attacker_p1(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[]))).
+
+28. By 27, the attacker may know kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])) in phase 1.
+By 22, the attacker may know exp(G,e_1) in phase 1.
+By 18, the attacker may know aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)) in phase 1.
+Using the function adec the attacker may obtain exp(G,sc_1) in phase 1.
+attacker_p1(exp(G,sc_1)).
+
+29. The message exp(G,sc_1) that the attacker may have in phase 1 by 28 may be received at input {47}.
+So the message sc_1 may be sent to the attacker in phase 1 at output {48}.
+attacker_p1(sc_1).
+
+30. By 12, the attacker may know exp(G,er_1).
+So the attacker may know exp(G,er_1) in phase 1.
+attacker_p1(exp(G,er_1)).
+
+31. The message exp(G,er_1) that the attacker may have in phase 1 by 30 may be received at input {47}.
+So the message er_1 may be sent to the attacker in phase 1 at output {48}.
+attacker_p1(er_1).
+
+32. By 21, the attacker may know G in phase 1.
+By 31, the attacker may know er_1 in phase 1.
+Using the function exp the attacker may obtain exp(G,er_1) in phase 1.
+attacker_p1(exp(G,er_1)).
+
+33. By 32, the attacker may know exp(G,er_1) in phase 1.
+By 29, the attacker may know sc_1 in phase 1.
+Using the function exp the attacker may obtain exp(exp(G,er_1),sc_1) in phase 1.
+attacker_p1(exp(exp(G,er_1),sc_1)).
+
+34. By 22, the attacker may know exp(G,e_1) in phase 1.
+By 31, the attacker may know er_1 in phase 1.
+Using the function exp the attacker may obtain exp(exp(G,er_1),e_1) in phase 1.
+attacker_p1(exp(exp(G,er_1),e_1)).
+
+35. By 25, the attacker may know exp(G,skGW[]) in phase 1.
+By 29, the attacker may know sc_1 in phase 1.
+Using the function exp the attacker may obtain exp(exp(G,skGW[]),sc_1) in phase 1.
+attacker_p1(exp(exp(G,skGW[]),sc_1)).
+
+36. By 27, the attacker may know kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])) in phase 1.
+By 35, the attacker may know exp(exp(G,skGW[]),sc_1) in phase 1.
+Using the function kdf the attacker may obtain kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,skGW[]),sc_1)) in phase 1.
+attacker_p1(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,skGW[]),sc_1))).
+
+37. By 36, the attacker may know kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,skGW[]),sc_1)) in phase 1.
+By 34, the attacker may know exp(exp(G,er_1),e_1) in phase 1.
+Using the function kdf the attacker may obtain kdf(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,skGW[]),sc_1)),exp(exp(G,er_1),e_1)) in phase 1.
+attacker_p1(kdf(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,skGW[]),sc_1)),exp(exp(G,er_1),e_1))).
+
+38. By 37, the attacker may know kdf(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,skGW[]),sc_1)),exp(exp(G,er_1),e_1)) in phase 1.
+By 33, the attacker may know exp(exp(G,er_1),sc_1) in phase 1.
+Using the function kdf the attacker may obtain kdf(kdf(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,skGW[]),sc_1)),exp(exp(G,er_1),e_1)),exp(exp(G,er_1),sc_1)) in phase 1.
+attacker_p1(kdf(kdf(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,skGW[]),sc_1)),exp(exp(G,er_1),e_1)),exp(exp(G,er_1),sc_1))).
+
+39. By 38, the attacker may know kdf(kdf(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,skGW[]),sc_1)),exp(exp(G,er_1),e_1)),exp(exp(G,er_1),sc_1)) in phase 1.
+By 17, the attacker may know tagT in phase 1.
+Using the function kdf the attacker may obtain kdf(kdf(kdf(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,skGW[]),sc_1)),exp(exp(G,er_1),e_1)),exp(exp(G,er_1),sc_1)),tagT) in phase 1.
+attacker_p1(kdf(kdf(kdf(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,skGW[]),sc_1)),exp(exp(G,er_1),e_1)),exp(exp(G,er_1),sc_1)),tagT)).
+
+40. By 39, the attacker may know kdf(kdf(kdf(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,skGW[]),sc_1)),exp(exp(G,er_1),e_1)),exp(exp(G,er_1),sc_1)),tagT) in phase 1.
+By 16, the attacker may know empty in phase 1.
+By 15, the attacker may know aenc(kdf(kdf(kdf(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,skGW[]),sc_1)),exp(exp(G,er_1),e_1)),exp(exp(G,er_1),sc_1)),tagT),empty,secretmsg[]) in phase 1.
+Using the function adec the attacker may obtain secretmsg[] in phase 1.
+attacker_p1(secretmsg[]).
+
+41. By 40, attacker_p1(secretmsg[]).
+The goal is reached, represented in the following fact:
+attacker_p1(secretmsg[]).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new skE: scalar creating skE_2 at {1}
+
+new skGW: scalar creating skGW_2 at {3}
+
+out(c, (~M,~M_1)) with ~M = exp(G,skE_2), ~M_1 = exp(G,skGW_2) at {5}
+
+new sc: scalar creating sc_2 at {8} in copy a
+
+new nonce: bitstring creating nonce_2 at {10} in copy a
+
+new r: scalar creating r_2 at {11} in copy a
+
+new e: scalar creating e_2 at {13} in copy a
+
+new ts: bitstring creating ts_3 at {18} in copy a
+
+event Prove(exp(G,sc_2),exp(G,skGW_2),nonce_2,zero32) at {20} in copy a
+
+out(c, (~M_2,~M_3,~M_4,~M_5,~M_6)) with ~M_2 = exp(G,e_2), ~M_3 = aenc(kdf(exp(G,e_2),exp(exp(G,skGW_2),e_2)),exp(G,e_2),exp(G,sc_2)), ~M_4 = aenc(kdf(kdf(exp(G,e_2),exp(exp(G,skGW_2),e_2)),exp(exp(G,skGW_2),sc_2)),aenc(kdf(exp(G,e_2),exp(exp(G,skGW_2),e_2)),exp(G,e_2),exp(G,sc_2)),ts_3), ~M_5 = zkp(skE_2,(mode1,exp(G,skE_2),exp(G,skGW_2),exp(G,sc_2),nonce_2,zero32),r_2), ~M_6 = nonce_2 at {21} in copy a
+
+in(c, (~M_2,~M_3,~M_4,~M_5,~M_6)) with ~M_2 = exp(G,e_2), ~M_3 = aenc(kdf(exp(G,e_2),exp(exp(G,e_2),skGW_2)),exp(G,e_2),exp(G,sc_2)), ~M_4 = aenc(kdf(kdf(exp(G,e_2),exp(exp(G,e_2),skGW_2)),exp(exp(G,skGW_2),sc_2)),aenc(kdf(exp(G,e_2),exp(exp(G,e_2),skGW_2)),exp(G,e_2),exp(G,sc_2)),ts_3), ~M_5 = zkp(skE_2,(mode1,exp(G,skE_2),exp(G,skGW_2),exp(G,sc_2),nonce_2,zero32),r_2), ~M_6 = nonce_2 at {30} in copy a_1
+
+get replay(=nonce_2): else branch taken at {44} in copy a_1
+
+new slot: bitstring creating slot_2 at {36} in copy a_1
+
+event CacheInsert(nonce_2,slot_2) at {37} in copy a_1
+
+insert replay(nonce_2) at {38} in copy a_1
+
+event Accept(exp(G,sc_2),exp(G,skGW_2),nonce_2,zero32) at {39} in copy a_1
+
+new er: scalar creating er_2 at {40} in copy a_1
+
+out(c, (~M_7,~M_8)) with ~M_7 = exp(G,er_2), ~M_8 = aenc(kdf(kdf(kdf(kdf(exp(G,e_2),exp(exp(G,e_2),skGW_2)),exp(exp(G,sc_2),skGW_2)),exp(exp(G,e_2),er_2)),exp(exp(G,sc_2),er_2)),exp(G,er_2),empty) at {43} in copy a_1
+
+in(c, (~M_7,~M_8)) with ~M_7 = exp(G,er_2), ~M_8 = aenc(kdf(kdf(kdf(kdf(exp(G,e_2),exp(exp(G,e_2),skGW_2)),exp(exp(G,skGW_2),sc_2)),exp(exp(G,er_2),e_2)),exp(exp(G,er_2),sc_2)),exp(G,er_2),empty) at {22} in copy a
+
+event ClientDone(exp(G,sc_2)) at {25} in copy a
+
+out(c, ~M_9) with ~M_9 = aenc(kdf(kdf(kdf(kdf(kdf(exp(G,e_2),exp(exp(G,skGW_2),e_2)),exp(exp(G,skGW_2),sc_2)),exp(exp(G,er_2),e_2)),exp(exp(G,er_2),sc_2)),tagT),empty,secretmsg) at {26} in copy a
+
+in(c, ~M_7) with ~M_7 = exp(G,er_2) at {47} in copy a_2
+
+out(c, ~M_10) with ~M_10 = er_2 at {48} in copy a_2
+
+in(c, ~M_2) with ~M_2 = exp(G,e_2) at {47} in copy a_3
+
+out(c, ~M_11) with ~M_11 = e_2 at {48} in copy a_3
+
+in(c, adec(kdf(~M_2,exp(~M_1,~M_11)),~M_2,~M_3)) with adec(kdf(~M_2,exp(~M_1,~M_11)),~M_2,~M_3) = exp(G,sc_2) at {47} in copy a_4
+
+out(c, ~M_12) with ~M_12 = sc_2 at {48} in copy a_4
+
+The attacker has the message adec(kdf(kdf(kdf(kdf(kdf(~M_2,exp(~M_1,~M_11)),exp(~M_1,~M_12)),exp(~M_2,~M_10)),exp(~M_7,~M_12)),tagT),empty,~M_9) = secretmsg in phase 1.
+A trace has been found.
+RESULT not attacker_p1(secretmsg[]) is false.
+-- Query not event(ClientDone(sc_1)) in process 1.
+Translating the process into Horn clauses...
+Completing...
+200 rules inserted. Base: 195 rules (68 with conclusion selected). Queue: 97 rules.
+400 rules inserted. Base: 356 rules (75 with conclusion selected). Queue: 150 rules.
+600 rules inserted. Base: 469 rules (75 with conclusion selected). Queue: 180 rules.
+800 rules inserted. Base: 596 rules (83 with conclusion selected). Queue: 250 rules.
+1000 rules inserted. Base: 761 rules (103 with conclusion selected). Queue: 354 rules.
+1200 rules inserted. Base: 887 rules (113 with conclusion selected). Queue: 618 rules.
+1400 rules inserted. Base: 952 rules (116 with conclusion selected). Queue: 727 rules.
+1600 rules inserted. Base: 967 rules (123 with conclusion selected). Queue: 724 rules.
+1800 rules inserted. Base: 991 rules (132 with conclusion selected). Queue: 725 rules.
+2000 rules inserted. Base: 1074 rules (133 with conclusion selected). Queue: 757 rules.
+2200 rules inserted. Base: 1099 rules (133 with conclusion selected). Queue: 815 rules.
+2400 rules inserted. Base: 1161 rules (133 with conclusion selected). Queue: 872 rules.
+2600 rules inserted. Base: 1210 rules (133 with conclusion selected). Queue: 936 rules.
+2800 rules inserted. Base: 1212 rules (133 with conclusion selected). Queue: 929 rules.
+3000 rules inserted. Base: 1253 rules (133 with conclusion selected). Queue: 890 rules.
+3200 rules inserted. Base: 1321 rules (133 with conclusion selected). Queue: 894 rules.
+3400 rules inserted. Base: 1390 rules (133 with conclusion selected). Queue: 889 rules.
+3600 rules inserted. Base: 1365 rules (133 with conclusion selected). Queue: 851 rules.
+3800 rules inserted. Base: 1412 rules (133 with conclusion selected). Queue: 802 rules.
+4000 rules inserted. Base: 1488 rules (133 with conclusion selected). Queue: 755 rules.
+4200 rules inserted. Base: 1591 rules (133 with conclusion selected). Queue: 728 rules.
+4400 rules inserted. Base: 1681 rules (134 with conclusion selected). Queue: 711 rules.
+4600 rules inserted. Base: 1735 rules (134 with conclusion selected). Queue: 652 rules.
+4800 rules inserted. Base: 1892 rules (134 with conclusion selected). Queue: 544 rules.
+5000 rules inserted. Base: 2049 rules (134 with conclusion selected). Queue: 432 rules.
+5200 rules inserted. Base: 2172 rules (134 with conclusion selected). Queue: 301 rules.
+5400 rules inserted. Base: 2372 rules (134 with conclusion selected). Queue: 166 rules.
+5600 rules inserted. Base: 2555 rules (134 with conclusion selected). Queue: 64 rules.
+5800 rules inserted. Base: 2702 rules (134 with conclusion selected). Queue: 105 rules.
+Starting query not event(ClientDone(sc_1))
+goal reachable: b-event(CacheInsert(nonce_1,slot_1)) -> event(ClientDone(exp(G,sc_1)))
+Abbreviations:
+sc_1 = sc[!1 = @sid]
+nonce_1 = nonce[!1 = @sid]
+r_1 = r[!1 = @sid]
+e_1 = e[!1 = @sid]
+ts_2 = ts[!1 = @sid]
+slot_1 = slot[n = nonce_1,prf_1 = zkp(skE[],(mode1,exp(G,skE[]),exp(G,skGW[]),exp(G,sc_1),nonce_1,zero32),r_1),encT_1 = aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),ts_2),encS_1 = aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),E_1 = exp(G,e_1),!1 = @sid_1]
+
+Derivation:
+Abbreviations:
+sc_1 = sc[!1 = @sid]
+nonce_1 = nonce[!1 = @sid]
+r_1 = r[!1 = @sid]
+e_1 = e[!1 = @sid]
+ts_2 = ts[!1 = @sid]
+er_1 = er[n = nonce_1,prf_1 = zkp(skE[],(mode1,exp(G,skE[]),exp(G,skGW[]),exp(G,sc_1),nonce_1,zero32),r_1),encT_1 = aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),ts_2),encS_1 = aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),E_1 = exp(G,e_1),!1 = @sid_1]
+slot_1 = slot[n = nonce_1,prf_1 = zkp(skE[],(mode1,exp(G,skE[]),exp(G,skGW[]),exp(G,sc_1),nonce_1,zero32),r_1),encT_1 = aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),ts_2),encS_1 = aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),E_1 = exp(G,e_1),!1 = @sid_1]
+
+1. The message (exp(G,e_1),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),ts_2),zkp(skE[],(mode1,exp(G,skE[]),exp(G,skGW[]),exp(G,sc_1),nonce_1,zero32),r_1),nonce_1) may be sent to the attacker at output {21}.
+attacker((exp(G,e_1),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),ts_2),zkp(skE[],(mode1,exp(G,skE[]),exp(G,skGW[]),exp(G,sc_1),nonce_1,zero32),r_1),nonce_1)).
+
+2. By 1, the attacker may know (exp(G,e_1),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),ts_2),zkp(skE[],(mode1,exp(G,skE[]),exp(G,skGW[]),exp(G,sc_1),nonce_1,zero32),r_1),nonce_1).
+Using the function 5-proj-5-tuple the attacker may obtain nonce_1.
+attacker(nonce_1).
+
+3. By 1, the attacker may know (exp(G,e_1),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),ts_2),zkp(skE[],(mode1,exp(G,skE[]),exp(G,skGW[]),exp(G,sc_1),nonce_1,zero32),r_1),nonce_1).
+Using the function 4-proj-5-tuple the attacker may obtain zkp(skE[],(mode1,exp(G,skE[]),exp(G,skGW[]),exp(G,sc_1),nonce_1,zero32),r_1).
+attacker(zkp(skE[],(mode1,exp(G,skE[]),exp(G,skGW[]),exp(G,sc_1),nonce_1,zero32),r_1)).
+
+4. By 1, the attacker may know (exp(G,e_1),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),ts_2),zkp(skE[],(mode1,exp(G,skE[]),exp(G,skGW[]),exp(G,sc_1),nonce_1,zero32),r_1),nonce_1).
+Using the function 3-proj-5-tuple the attacker may obtain aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),ts_2).
+attacker(aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),ts_2)).
+
+5. By 1, the attacker may know (exp(G,e_1),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),ts_2),zkp(skE[],(mode1,exp(G,skE[]),exp(G,skGW[]),exp(G,sc_1),nonce_1,zero32),r_1),nonce_1).
+Using the function 2-proj-5-tuple the attacker may obtain aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)).
+attacker(aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1))).
+
+6. By 1, the attacker may know (exp(G,e_1),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),ts_2),zkp(skE[],(mode1,exp(G,skE[]),exp(G,skGW[]),exp(G,sc_1),nonce_1,zero32),r_1),nonce_1).
+Using the function 1-proj-5-tuple the attacker may obtain exp(G,e_1).
+attacker(exp(G,e_1)).
+
+7. By 6, the attacker may know exp(G,e_1).
+By 5, the attacker may know aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)).
+By 4, the attacker may know aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),ts_2).
+By 3, the attacker may know zkp(skE[],(mode1,exp(G,skE[]),exp(G,skGW[]),exp(G,sc_1),nonce_1,zero32),r_1).
+By 2, the attacker may know nonce_1.
+Using the function 5-tuple the attacker may obtain (exp(G,e_1),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),ts_2),zkp(skE[],(mode1,exp(G,skE[]),exp(G,skGW[]),exp(G,sc_1),nonce_1,zero32),r_1),nonce_1).
+attacker((exp(G,e_1),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),ts_2),zkp(skE[],(mode1,exp(G,skE[]),exp(G,skGW[]),exp(G,sc_1),nonce_1,zero32),r_1),nonce_1)).
+
+8. The message (exp(G,e_1),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),ts_2),zkp(skE[],(mode1,exp(G,skE[]),exp(G,skGW[]),exp(G,sc_1),nonce_1,zero32),r_1),nonce_1) that the attacker may have by 7 may be received at input {30}.
+The event CacheInsert(nonce_1,slot_1) may be executed at {37}.
+So the message (exp(G,er_1),aenc(kdf(kdf(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),exp(exp(G,er_1),e_1)),exp(exp(G,er_1),sc_1)),exp(G,er_1),empty)) may be sent to the attacker at output {43}.
+attacker((exp(G,er_1),aenc(kdf(kdf(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),exp(exp(G,er_1),e_1)),exp(exp(G,er_1),sc_1)),exp(G,er_1),empty))).
+
+9. By 8, the attacker may know (exp(G,er_1),aenc(kdf(kdf(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),exp(exp(G,er_1),e_1)),exp(exp(G,er_1),sc_1)),exp(G,er_1),empty)).
+Using the function 2-proj-2-tuple the attacker may obtain aenc(kdf(kdf(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),exp(exp(G,er_1),e_1)),exp(exp(G,er_1),sc_1)),exp(G,er_1),empty).
+attacker(aenc(kdf(kdf(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),exp(exp(G,er_1),e_1)),exp(exp(G,er_1),sc_1)),exp(G,er_1),empty)).
+
+10. The message (exp(G,e_1),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),aenc(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),aenc(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(G,e_1),exp(G,sc_1)),ts_2),zkp(skE[],(mode1,exp(G,skE[]),exp(G,skGW[]),exp(G,sc_1),nonce_1,zero32),r_1),nonce_1) that the attacker may have by 7 may be received at input {30}.
+The event CacheInsert(nonce_1,slot_1) may be executed at {37}.
+So the message (exp(G,er_1),aenc(kdf(kdf(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),exp(exp(G,e_1),er_1)),exp(exp(G,sc_1),er_1)),exp(G,er_1),empty)) may be sent to the attacker at output {43}.
+attacker((exp(G,er_1),aenc(kdf(kdf(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),exp(exp(G,e_1),er_1)),exp(exp(G,sc_1),er_1)),exp(G,er_1),empty))).
+
+11. By 10, the attacker may know (exp(G,er_1),aenc(kdf(kdf(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),exp(exp(G,e_1),er_1)),exp(exp(G,sc_1),er_1)),exp(G,er_1),empty)).
+Using the function 1-proj-2-tuple the attacker may obtain exp(G,er_1).
+attacker(exp(G,er_1)).
+
+12. By 11, the attacker may know exp(G,er_1).
+By 9, the attacker may know aenc(kdf(kdf(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),exp(exp(G,er_1),e_1)),exp(exp(G,er_1),sc_1)),exp(G,er_1),empty).
+Using the function 2-tuple the attacker may obtain (exp(G,er_1),aenc(kdf(kdf(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),exp(exp(G,er_1),e_1)),exp(exp(G,er_1),sc_1)),exp(G,er_1),empty)).
+attacker((exp(G,er_1),aenc(kdf(kdf(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),exp(exp(G,er_1),e_1)),exp(exp(G,er_1),sc_1)),exp(G,er_1),empty))).
+
+13. The message (exp(G,er_1),aenc(kdf(kdf(kdf(kdf(exp(G,e_1),exp(exp(G,e_1),skGW[])),exp(exp(G,sc_1),skGW[])),exp(exp(G,er_1),e_1)),exp(exp(G,er_1),sc_1)),exp(G,er_1),empty)) that the attacker may have by 12 may be received at input {22}.
+So event ClientDone(exp(G,sc_1)) may be executed at {25}.
+event(ClientDone(exp(G,sc_1))).
+
+14. By 13, event(ClientDone(exp(G,sc_1))).
+The goal is reached, represented in the following fact:
+event(ClientDone(exp(G,sc_1))).
+
+
+A more detailed output of the traces is available with
+  set traceDisplay = long.
+
+new skE: scalar creating skE_2 at {1}
+
+new skGW: scalar creating skGW_2 at {3}
+
+out(c, (~M,~M_1)) with ~M = exp(G,skE_2), ~M_1 = exp(G,skGW_2) at {5}
+
+new sc: scalar creating sc_2 at {8} in copy a
+
+new nonce: bitstring creating nonce_2 at {10} in copy a
+
+new r: scalar creating r_2 at {11} in copy a
+
+new e: scalar creating e_2 at {13} in copy a
+
+new ts: bitstring creating ts_3 at {18} in copy a
+
+event Prove(exp(G,sc_2),exp(G,skGW_2),nonce_2,zero32) at {20} in copy a
+
+out(c, (~M_2,~M_3,~M_4,~M_5,~M_6)) with ~M_2 = exp(G,e_2), ~M_3 = aenc(kdf(exp(G,e_2),exp(exp(G,skGW_2),e_2)),exp(G,e_2),exp(G,sc_2)), ~M_4 = aenc(kdf(kdf(exp(G,e_2),exp(exp(G,skGW_2),e_2)),exp(exp(G,skGW_2),sc_2)),aenc(kdf(exp(G,e_2),exp(exp(G,skGW_2),e_2)),exp(G,e_2),exp(G,sc_2)),ts_3), ~M_5 = zkp(skE_2,(mode1,exp(G,skE_2),exp(G,skGW_2),exp(G,sc_2),nonce_2,zero32),r_2), ~M_6 = nonce_2 at {21} in copy a
+
+in(c, (~M_2,~M_3,~M_4,~M_5,~M_6)) with ~M_2 = exp(G,e_2), ~M_3 = aenc(kdf(exp(G,e_2),exp(exp(G,e_2),skGW_2)),exp(G,e_2),exp(G,sc_2)), ~M_4 = aenc(kdf(kdf(exp(G,e_2),exp(exp(G,e_2),skGW_2)),exp(exp(G,sc_2),skGW_2)),aenc(kdf(exp(G,e_2),exp(exp(G,e_2),skGW_2)),exp(G,e_2),exp(G,sc_2)),ts_3), ~M_5 = zkp(skE_2,(mode1,exp(G,skE_2),exp(G,skGW_2),exp(G,sc_2),nonce_2,zero32),r_2), ~M_6 = nonce_2 at {30} in copy a_1
+
+get replay(=nonce_2): else branch taken at {44} in copy a_1
+
+new slot: bitstring creating slot_2 at {36} in copy a_1
+
+event CacheInsert(nonce_2,slot_2) at {37} in copy a_1
+
+insert replay(nonce_2) at {38} in copy a_1
+
+event Accept(exp(G,sc_2),exp(G,skGW_2),nonce_2,zero32) at {39} in copy a_1
+
+new er: scalar creating er_2 at {40} in copy a_1
+
+out(c, (~M_7,~M_8)) with ~M_7 = exp(G,er_2), ~M_8 = aenc(kdf(kdf(kdf(kdf(exp(G,e_2),exp(exp(G,e_2),skGW_2)),exp(exp(G,sc_2),skGW_2)),exp(exp(G,e_2),er_2)),exp(exp(G,sc_2),er_2)),exp(G,er_2),empty) at {43} in copy a_1
+
+in(c, (~M_7,~M_8)) with ~M_7 = exp(G,er_2), ~M_8 = aenc(kdf(kdf(kdf(kdf(exp(G,e_2),exp(exp(G,e_2),skGW_2)),exp(exp(G,sc_2),skGW_2)),exp(exp(G,er_2),e_2)),exp(exp(G,er_2),sc_2)),exp(G,er_2),empty) at {22} in copy a
+
+event ClientDone(exp(G,sc_2)) at {25} in copy a (goal)
+
+The event ClientDone(exp(G,sc_2)) is executed at {25} in copy a.
+A trace has been found.
+RESULT not event(ClientDone(sc_1)) is false.
+
+--------------------------------------------------------------
+Verification summary:
+
+Query(ies):
+ - Query event(Accept(sc_1,g,n_1,hc)) ==> event(Prove(sc_1,g,n_1,hc)) is true.
+ - Query inj-event(Accept(sc_1,g,n_1,hc)) ==> inj-event(Prove(sc_1,g,n_1,hc)) is true.
+ - Query not attacker_p1(secretmsg[]) is false.
+ - Query not event(ClientDone(sc_1)) is false.
+Associated restriction(s):
+ - Restriction event(CacheInsert(n_1,s1)) && event(CacheInsert(n_1,s2)) ==> s1 = s2 in process 1.
+
+--------------------------------------------------------------
+

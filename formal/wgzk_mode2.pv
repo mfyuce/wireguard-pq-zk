@@ -1,0 +1,92 @@
+(* wgzk, mode 0x02 (ZK + ML-KEM): authorization and post-quantum secrecy.
+   Run: proverif -lib primitives wgzk_mode2.pv
+   Protocol: docs/protocol-r1.md at 54b12a5. Client: Section 5 steps 1-5. Gateway: Section 6.
+   The TLS side channel is modelled as the open network (worst case: the attacker sees and
+   chooses ct and nonce); the gateway's TLS key plays no role in the properties below.
+   Noise IKpsk2 is reduced to the DH terms that key each message (es, ss of the initiation;
+   ee, se and the psk of the response); MACs, cookies, counters and timestamps are left out. *)
+
+free secretmsg: bitstring [private].   (* first transport payload of an honest client *)
+
+event Prove(bitstring, bitstring, bitstring, bitstring).   (* Sc, S_gw, nonce, h(ct) *)
+event Accept(bitstring, bitstring, bitstring, bitstring).
+
+table replay(bitstring).
+
+(* The daemon decides one nonce at a time: gateway.rs (54b12a5) l.170-174 takes a per-nonce
+   lock (try_lock_nonce, else "busy") before the replay check and holds it through the
+   insertion of step 3.6. ProVerif cannot make get/insert atomic, so two gateway copies could
+   both pass the check. The lock's guarantee is stated here instead: the cache insertion of
+   step 3.6 happens at most once per nonce. ProVerif 2.05 refuses time variables in
+   restrictions, so every gateway copy names its decision with a fresh slot, and two
+   insertions of one nonce must carry the same slot, that is, come from the same decision. *)
+event CacheInsert(bitstring, bitstring).
+restriction n: bitstring, s1: bitstring, s2: bitstring;
+  event(CacheInsert(n, s1)) && event(CacheInsert(n, s2)) ==> s1 = s2.
+
+(* Authorization: every handshake the gateway accepts was proved by a group member for the
+   same session key, gateway, nonce and ciphertext (no forgery, no transplant). *)
+query sc: bitstring, g: bitstring, n: bitstring, hc: bitstring;
+  event(Accept(sc, g, n, hc)) ==> event(Prove(sc, g, n, hc)).
+(* No replay: each proof is accepted at most once. *)
+query sc: bitstring, g: bitstring, n: bitstring, hc: bitstring;
+  inj-event(Accept(sc, g, n, hc)) ==> inj-event(Prove(sc, g, n, hc)).
+(* Post-quantum confidentiality: data sent after the handshake stays secret against an
+   adversary who records now and computes discrete logarithms later (phase 1). *)
+query attacker(secretmsg) phase 1.
+(* Sanity: the protocol can complete (expected: false, i.e. the event is reachable). *)
+event ClientDone(bitstring).
+query sc: bitstring; event(ClientDone(sc)).
+
+let Client(skE: scalar, pkE: bitstring, pkGW: bitstring, ek: bitstring) =
+  (* one connection: a fresh session key Sc (Section 5, new-connection) *)
+  new sc: scalar; let Sc = exp(G, sc) in
+  (* one handshake of that connection *)
+  new nonce: bitstring; new ss: bitstring;
+  let ct = kemenc(ek, ss) in
+  new r: scalar;
+  let prf = zkp(skE, (mode2, pkE, pkGW, Sc, nonce, h(ct)), r) in
+  let psk = h((tagPsk, ss)) in
+  out(c, (nonce, ct));                                   (* side channel, 3.2 *)
+  new e: scalar; let E = exp(G, e) in
+  let k1 = kdf(E, exp(pkGW, e)) in                       (* es *)
+  let encS = aenc(k1, E, Sc) in
+  let k2 = kdf(k1, exp(pkGW, sc)) in                     (* ss *)
+  new ts: bitstring;
+  let encT = aenc(k2, encS, ts) in
+  event Prove(Sc, pkGW, nonce, h(ct));
+  out(c, (E, encS, encT, prf, nonce));                 (* initiation 0xA1, 3.1 *)
+  in(c, (Er: bitstring, encEmpty: bitstring));
+  let k3 = kdf(kdf(k2, exp(Er, e)), exp(Er, sc)) in      (* ee, se *)
+  let k4 = kdf(k3, psk) in                               (* psk, IKpsk2 *)
+  let (=empty) = adec(k4, Er, encEmpty) in
+  event ClientDone(Sc);
+  out(c, aenc(kdf(k4, tagT), empty, secretmsg)).
+
+let Gateway(skGW: scalar, dk: kemsk, pkE: bitstring) =
+  let pkGW = exp(G, skGW) in
+  in(c, (n: bitstring, ct: bitstring));                  (* step 1: buffer nonce -> ct *)
+  in(c, (E: bitstring, encS: bitstring, encT: bitstring, prf: bitstring, =n));
+  let k1 = kdf(E, exp(E, skGW)) in
+  let Sc = adec(k1, E, encS) in                          (* step 2: decrypt Sc *)
+  let k2 = kdf(k1, exp(Sc, skGW)) in
+  let ts = adec(k2, encS, encT) in
+  get replay(=n) in 0 else                               (* 3.1 replay cache *)
+  if zkverify(prf, pkE, (mode2, pkE, pkGW, Sc, n, h(ct))) = true then   (* 3.3 *)
+  let ss = kemdec(ct, dk) in                             (* 3.4 *)
+  let psk = h((tagPsk, ss)) in
+  new slot: bitstring;
+  event CacheInsert(n, slot);
+  insert replay(n);                                      (* 3.6 *)
+  event Accept(Sc, pkGW, n, h(ct));                      (* 3.5, step 4 *)
+  new er: scalar; let Er = exp(G, er) in
+  let k3 = kdf(kdf(k2, exp(E, er)), exp(Sc, er)) in
+  let k4 = kdf(k3, psk) in
+  out(c, (Er, aenc(k4, Er, empty))).
+
+process
+  new skE: scalar; let pkE = exp(G, skE) in              (* group credential, one epoch *)
+  new skGW: scalar; let pkGW = exp(G, skGW) in
+  new dk: kemsk; let ek = kempk(dk) in
+  out(c, (pkE, pkGW, ek));
+  ( (! Client(skE, pkE, pkGW, ek)) | (! Gateway(skGW, dk, pkE)) | QuantumOracle )

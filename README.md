@@ -5,6 +5,12 @@ A modified Linux 6.8 WireGuard kernel module that adds **Schnorr zero-knowledge 
 This is the reference implementation for the paper:
 > *Privacy-Preserving and Post-Quantum VPN Handshakes with Schnorr-Based Zero-Knowledge Proofs*, Computers & Security 2026.
 
+## Symbolic model
+
+[`formal/`](formal/README.md) holds a ProVerif model of the R1 handshake (authorization,
+post-quantum secrecy, unlinkability across connections), its outputs and its limits. It was
+added after the release `r1-release`.
+
 ## Protocol revision R1
 
 This branch implements protocol revision R1. **[docs/protocol-r1.md](docs/protocol-r1.md) is
