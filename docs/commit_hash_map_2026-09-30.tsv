@@ -1,0 +1,85 @@
+# Commit hashes before and after the history rewrite of 2026-09-30 (git-filter-repo, which removed working notes and the test-bed address).
+# Result files written before that date cite the old hashes; this table gives the commit to open instead.
+# new = - : the commit held working notes only and was removed.
+old	new	subject
+428773c1249e	-	(working notes only, removed)
+69daffb1eae0	9e82fbb3ded0	M-7: real N-scale concurrency sweep on lan-ist, client at 4 vCPUs
+929333d232ff	0ceb0307b3e7	M-7: N-daemon concurrency verified and harness built, smoke-tested on lan-ist
+4d53c7c3bd3c	-	(working notes only, removed)
+423707cb6f72	7daa7bef88e7	bench/results: campaign-ist-1-cpufix, settle=60 validation, mixed result
+2bc9e9a70c21	7be015c84dfd	bench: settle before the idle window, so setup() is not read as load
+d05587994298	-	(working notes only, removed)
+0fd8460e2b30	9a8ffb0621b3	bench/results: acceptance suite on lan-ist, 30/30 pass
+b3f4b470566b	-	(working notes only, removed)
+f089072b739c	388d0aa901fb	bench/results: campaign-ist-1 complete; six systems, 1000 handshakes each, 0 failures
+88d086a81f2d	-	(working notes only, removed)
+add802564a49	-	(working notes only, removed)
+ce02b29fe332	47042db60127	bench/remote: the second pair comes up; a campaign that continues
+9037ba3de3a4	34f6bdb0d063	bench: test beds on other hosts
+fd5052f1242f	d9cf3615baf4	bench: a report checks what ran, not what the repository looked like
+2990976a0db0	2cfe39f55cab	docs: measurements and the second test bed
+b1a13e707799	d5616494eadf	bench: run a campaign while the host is quiet; leave loaded blocks out of a report
+3215282c13bd	9ae8e0a378e9	test bed: PQ-WireGuard as its authors released it
+f27dda864ac3	8697aaf90fdc	docs: README of the daemon for R1
+f453001517f4	5f8677d3b0fe	bench: campaigns in blocks that take turns; load of the host on record
+3916ba6f5980	b252f5c1a8b6	bench: CPU time per handshake, report of a campaign
+00e21cd4c3aa	8834fca9a62f	results: acceptance suite, 30 of 30, binaries of 9cb23dd
+9cb23dd03b41	16084fb7435b	docs: README and notes for R1
+193c1a07e429	6d84c2a57a8e	bench: handshake latency, one metric for every system
+5577b48d9643	07720ef32c2b	tests: acceptance suite for R1
+8377ae0598aa	75af9af12504	test bed: provisioning for R1
+6040ad5e466c	975a4a156fdb	daemon: protocol revision R1
+473e78628649	82c0aca55e74	wireguard: store initiations until the daemon has decided (R1)
+0f5aaf5bbb1d	6afa87ba3b91	docs: protocol revision R1
+0730323ccf26	-	(working notes only, removed)
+892d4c7785a9	9002b3f663df	bench: 64-concurrent scalability harness + measured data
+43a5975de2e6	d63dd02f5075	bench+daemon: reviewer-finding pass — warm-TLS, hygiene, baseline
+407d4b4aca71	-	(working notes only, removed)
+f657324bc1c7	a350591303fd	bench: harness + daemon timing instrumentation; real §6 numbers
+63ba88285f5f	-	(working notes only, removed)
+1efa5e4282a9	0907e2a0b895	pq_zk: review fixes — critical unwraps, ZK↔ML-KEM binding, cleanup
+635d615a72bf	d1e5886dbb2a	docs: expand EXPLANATIONS.md with ZK, ML-KEM, and hybrid design
+508242cd86ff	d1aa4b98bf13	docs: update CLAUDE.md and TODO.md with review findings
+54d65dfb5ab8	4ca79245cfc0	docs: update README and add TODO for pq_zk branch
+a36132ecb5ab	f7e652f3e608	pq_zk: end-to-end hybrid ZK+ML-KEM vagrant test passing
+fe1232d8b514	7d6d56ade876	pq_zk: main.rs — ML-KEM hybrid integration complete
+a183be36085a	b47020d22610	pq_zk: mlkem_channel — UDP→TCP+TLS, cert pinning, session_nonce binding
+9beff862933e	4c79818e0b01	pq_zk: add ML-KEM-768 encap/decap + UDP channel (FIPS 203, all tests pass)
+25f176527438	-	(working notes only, removed)
+d46bb37391ad	-	(working notes only, removed)
+5735e0b10e4b	5735e0b10e4b	README: add Vagrant quick start section
+ed0225d8ab6d	ed0225d8ab6d	vagrant: fix key ordering with host-side keygen trigger, fix genl check
+0adcb5ba20ae	0adcb5ba20ae	fix: remove target dirs from tracking, fix gitignore
+5e283dd875fa	5e283dd875fa	vagrant: base box = kernel only, .ko+daemon copied from host on each up
+79649fa5ddfc	79649fa5ddfc	vagrant: base-box approach — build once, run two VMs from same image, keys baked in
+dcf093c487ae	dcf093c487ae	vagrant: robust GRUB default — detect submenu position for 6.8.0-59-generic
+caccb7f8910e	caccb7f8910e	vagrant: two-VM automated setup — install 6.8.0-59-generic, load pre-built module, provision tunnel, run ping test
+8b2d182c018e	8b2d182c018e	run: fix peer endpoint IPs to match static VM addresses (10.0.2.4/5)
+11025ca6f45a	11025ca6f45a	README: update for Schnorr++ (Ristretto255, hedged nonces, session nonce, 244-byte packet)
+e019d01ac01c	e019d01ac01c	schnorr++
+87b50d86dd90	87b50d86dd90	ZK handshake: working end-to-end Schnorr proof authentication
+a6e530c702bc	a6e530c702bc	zk test 12: alhamd: it works
+e86279c54d2d	e86279c54d2d	zk test 12: Client works
+90e93badbecd	90e93badbecd	zk test 11: Client works
+b9fc52f572e9	b9fc52f572e9	zk test 11: Client works
+7e99f2f8d7af	7e99f2f8d7af	zk test 10
+56eea3425636	56eea3425636	zk test 9: its alive
+20d80b04138c	20d80b04138c	zk test 9: its alive
+ca2932c8b6c5	ca2932c8b6c5	zk test 8: its alive
+ee4610c3a2c7	ee4610c3a2c7	zk test 7
+423477cc013a	423477cc013a	zk test 6
+399f0c2032fa	399f0c2032fa	zk test 5
+cdf896dcb9b7	cdf896dcb9b7	zk test 4
+0b9fd6b372ab	0b9fd6b372ab	zk test 4
+d9ff32025c1c	d9ff32025c1c	zk test 3
+0e84f4acbf5b	0e84f4acbf5b	zk test 2
+846c3d0486c2	846c3d0486c2	zk test 1
+60a3857a4dde	60a3857a4dde	remains zk test
+7c10dbb44541	7c10dbb44541	remains zk test
+41a32e6abdd2	41a32e6abdd2	daemon compiles with netlink
+e5113ef6553b	e5113ef6553b	wg compiles and checks
+61eb7686d558	61eb7686d558	wg compiles
+9443f1d1b334	9443f1d1b334	daemon compiles
+17275d08b4cb	17275d08b4cb	initial commit for zk entegration - seems mostly ok - to be continued
+f05c75f9b68d	f05c75f9b68d	initial commit for zk - to be continued
+61d5479c4727	61d5479c4727	initial commit before zk
