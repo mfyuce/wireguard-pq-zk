@@ -1,0 +1,151 @@
+
+$ [gateway] install -m 755 /vagrant/bench/acceptance/wgzk_probe.py /usr/local/bin/wgzk_probe.py; mkdir -p /etc/systemd/journald.conf.d; printf '[Journal]\nRateLimitIntervalSec=0\n' > /etc/systemd/journald.conf.d/wgzk.conf; systemctl restart systemd-journald; rm -rf /etc/systemd/system/wgzk.service.d /etc/wgzk-test.env; pkill tcpdump; bash /vagrant/vagrant/02-load-module.sh && WGZK_VARIANT=zk-pq1024 bash /vagrant/vagrant/03-gateway.sh
+==> Kernel: 6.8.0-59-generic
+==> insmod OK
+==> lsmod:
+wireguard             135168  0
+curve25519_x86_64      36864  1 wireguard
+libcurve25519_generic    45056  2 curve25519_x86_64,wireguard
+ip6_udp_tunnel         16384  1 wireguard
+udp_tunnel             32768  1 wireguard
+libchacha20poly1305    20480  1 wireguard
+==> wireguard.ko loaded OK — wgzk genl registered
+active
+==> wgzk daemon running (gateway, zk-pq1024, epoch 1)
+interface: wg1r
+  public key: E8q11PfQu1qQCPZZRqk57zoySRSahMpZnU6Vlo2HLjc=
+  private key: (hidden)
+  listening port: 51921
+[exit 0]
+
+$ [gateway] iptables -D INPUT -p udp --dport 51921 -j DROP 2>/dev/null; true
+[exit 0]
+
+$ [client] install -m 755 /vagrant/bench/acceptance/wgzk_probe.py /usr/local/bin/wgzk_probe.py; mkdir -p /etc/systemd/journald.conf.d; printf '[Journal]\nRateLimitIntervalSec=0\n' > /etc/systemd/journald.conf.d/wgzk.conf; systemctl restart systemd-journald; rm -rf /etc/systemd/system/wgzk.service.d /etc/wgzk-test.env; bash /vagrant/vagrant/02-load-module.sh && PEER_IP=192.168.100.1 WGZK_VARIANT=zk-pq1024 bash /vagrant/vagrant/03-client.sh
+==> Kernel: 6.8.0-59-generic
+==> insmod OK
+==> lsmod:
+wireguard             135168  0
+curve25519_x86_64      36864  1 wireguard
+libcurve25519_generic    45056  2 curve25519_x86_64,wireguard
+ip6_udp_tunnel         16384  1 wireguard
+udp_tunnel             32768  1 wireguard
+libchacha20poly1305    20480  1 wireguard
+==> wireguard.ko loaded OK — wgzk genl registered
+public_key=TayKpcr91JtmHDi2f0KBn5epNkzQr0Akj0njOwL7rnc=
+address=fd57:475a:4b00:0:a821:48d6:9f4d:78af
+active
+==> wgzk daemon running (client, zk-pq1024, epoch 1)
+interface: wg1l
+  public key: TayKpcr91JtmHDi2f0KBn5epNkzQr0Akj0njOwL7rnc=
+  private key: (hidden)
+  listening port: 58653
+
+peer: E8q11PfQu1qQCPZZRqk57zoySRSahMpZnU6Vlo2HLjc=
+  endpoint: 192.168.100.1:51921
+  allowed ips: fd57:475a:4b00::/64
+[exit 0]
+
+$ [client] mkdir -p /opt/wgzk-test/bin; printf '#!/bin/sh\nexit 1\n' > /opt/wgzk-test/bin/wg; chmod +x /opt/wgzk-test/bin/wg
+[exit 0]
+
+$ [client] mkdir -p /etc/systemd/system/wgzk.service.d; umask 077; printf '%s\n' 'WGZK_INSTALLER=tool
+PATH=/opt/wgzk-test/bin:/usr/sbin:/usr/bin:/sbin:/bin' > /etc/wgzk-test.env; printf '%s' '[Service]
+EnvironmentFile=/etc/wgzk-test.env
+' > /etc/systemd/system/wgzk.service.d/test.conf; systemctl daemon-reload; systemctl restart wgzk; sleep 1; systemctl is-active wgzk
+active
+[exit 0]
+
+$ [gateway] cat /sys/kernel/debug/wgzk/stats
+pending 0
+proof_requests 0
+proofs_set 0
+deferred 0
+refused_full 0
+undecryptable 0
+accepted 0
+refused_handshake 0
+rejected 0
+expired 0
+late_verdict 0
+legacy_dropped 0
+[exit 0]
+
+$ [client] cat /sys/kernel/debug/wgzk/stats
+pending 0
+proof_requests 0
+proofs_set 0
+deferred 0
+refused_full 0
+undecryptable 0
+accepted 0
+refused_handshake 0
+rejected 0
+expired 0
+late_verdict 0
+legacy_dropped 0
+[exit 0]
+
+$ [gateway] wg show wg1r allowed-ips
+[exit 0]
+
+$ [client] journalctl -u wgzk -n 1 --show-cursor -o cat --no-pager | tail -1
+-- cursor: s=7cbe228f039e4264852b3fa46e8a8cce;i=18c9;b=d0e99aaf4511488d8b601275a6dbfcc4;m=1ff79f2e1;t=661b7a5e76911;x=99508f244f3ca825
+[exit 0]
+
+$ [client] wg-zk-daemon new-connection --iface wg1l >/dev/null
+[exit 0]
+
+$ [client] wg show wg1l public-key
+SIZA8vTH25QgaLbEhrKINGQcyEko8RrSo3kJ0bcmBU8=
+[exit 0]
+
+$ [client] ping -6 -c 1 -W 3 fd57:475a:4b00::1
+PING fd57:475a:4b00::1(fd57:475a:4b00::1) 56 data bytes
+
+--- fd57:475a:4b00::1 ping statistics ---
+1 packets transmitted, 0 received, 100% packet loss, time 0ms
+
+[exit 1]
+
+$ [gateway] cat /sys/kernel/debug/wgzk/stats
+pending 0
+proof_requests 0
+proofs_set 0
+deferred 0
+refused_full 0
+undecryptable 0
+accepted 0
+refused_handshake 0
+rejected 0
+expired 0
+late_verdict 0
+legacy_dropped 0
+[exit 0]
+
+$ [client] cat /sys/kernel/debug/wgzk/stats
+pending 0
+proof_requests 1
+proofs_set 0
+deferred 0
+refused_full 0
+undecryptable 0
+accepted 0
+refused_handshake 0
+rejected 0
+expired 0
+late_verdict 0
+legacy_dropped 0
+[exit 0]
+
+$ [gateway] wg show wg1r allowed-ips
+[exit 0]
+
+$ [client] journalctl -u wgzk -o cat --no-pager --after-cursor='s=7cbe228f039e4264852b3fa46e8a8cce;i=18c9;b=d0e99aaf4511488d8b601275a6dbfcc4;m=1ff79f2e1;t=661b7a5e76911;x=99508f244f3ca825'
+[client] PSK installation failed: wg set failed (exit status: 1):
+[timing] side=client token=2080280598 nonce_prefix=eb6fbb92 result=fail reason=psk zk_us=177 encap_us=220 tls_us=2455 write_us=32 psk_us=0 tail_us=0 total_us=4112
+[exit 0]
+
+$ [client] wg show wg1l latest-handshakes
+E8q11PfQu1qQCPZZRqk57zoySRSahMpZnU6Vlo2HLjc=	0
+[exit 0]

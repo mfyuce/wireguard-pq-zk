@@ -1,0 +1,74 @@
+
+$ [gateway] install -m 755 /vagrant/bench/acceptance/wgzk_probe.py /usr/local/bin/wgzk_probe.py; mkdir -p /etc/systemd/journald.conf.d; printf '[Journal]\nRateLimitIntervalSec=0\n' > /etc/systemd/journald.conf.d/wgzk.conf; systemctl restart systemd-journald; rm -rf /etc/systemd/system/wgzk.service.d /etc/wgzk-test.env; pkill tcpdump; bash /vagrant/vagrant/02-load-module.sh && WGZK_VARIANT=zk-pq1024 bash /vagrant/vagrant/03-gateway.sh
+==> Kernel: 6.8.0-59-generic
+==> insmod OK
+==> lsmod:
+wireguard             135168  0
+curve25519_x86_64      36864  1 wireguard
+libcurve25519_generic    45056  2 curve25519_x86_64,wireguard
+ip6_udp_tunnel         16384  1 wireguard
+udp_tunnel             32768  1 wireguard
+libchacha20poly1305    20480  1 wireguard
+==> wireguard.ko loaded OK — wgzk genl registered
+active
+==> wgzk daemon running (gateway, zk-pq1024, epoch 1)
+interface: wg1r
+  public key: E8q11PfQu1qQCPZZRqk57zoySRSahMpZnU6Vlo2HLjc=
+  private key: (hidden)
+  listening port: 51921
+
+peer: HRHypJAWQObLNzyYifEKPrJ/YwwxZ8Gtm3VIvGF88lY=
+  preshared key: (hidden)
+  endpoint: 192.168.100.2:60205
+  allowed ips: fd57:475a:4b00:0:3038:4af4:d87f:3b6c/128
+  transfer: 244 B received, 92 B sent
+[exit 0]
+
+$ [gateway] iptables -D INPUT -p udp --dport 51921 -j DROP 2>/dev/null; true
+[exit 0]
+
+$ [client] install -m 755 /vagrant/bench/acceptance/wgzk_probe.py /usr/local/bin/wgzk_probe.py; mkdir -p /etc/systemd/journald.conf.d; printf '[Journal]\nRateLimitIntervalSec=0\n' > /etc/systemd/journald.conf.d/wgzk.conf; systemctl restart systemd-journald; rm -rf /etc/systemd/system/wgzk.service.d /etc/wgzk-test.env; bash /vagrant/vagrant/02-load-module.sh && PEER_IP=192.168.100.1 WGZK_VARIANT=zk-pq1024 bash /vagrant/vagrant/03-client.sh
+==> Kernel: 6.8.0-59-generic
+==> insmod OK
+==> lsmod:
+wireguard             135168  0
+curve25519_x86_64      36864  1 wireguard
+libcurve25519_generic    45056  2 curve25519_x86_64,wireguard
+ip6_udp_tunnel         16384  1 wireguard
+udp_tunnel             32768  1 wireguard
+libchacha20poly1305    20480  1 wireguard
+==> wireguard.ko loaded OK — wgzk genl registered
+public_key=Yei6CIC93jyqsGsSG4N+G2NwHZh8L1Gcup7TL8JV/jk=
+address=fd57:475a:4b00:0:4071:e75:f12e:5b11
+active
+==> wgzk daemon running (client, zk-pq1024, epoch 1)
+interface: wg1l
+  public key: Yei6CIC93jyqsGsSG4N+G2NwHZh8L1Gcup7TL8JV/jk=
+  private key: (hidden)
+  listening port: 47355
+
+peer: E8q11PfQu1qQCPZZRqk57zoySRSahMpZnU6Vlo2HLjc=
+  endpoint: 192.168.100.1:51921
+  allowed ips: fd57:475a:4b00::/64
+[exit 0]
+
+$ [gateway] journalctl -u wgzk -n 1 --show-cursor -o cat --no-pager | tail -1
+-- cursor: s=409a867a63a4460ab83c0c9a7f903506;i=2182;b=a27444bf6d2c4989a08b00679012a4ad;m=207e0a5b7;t=661b7a77f252d;x=8fb873bffe2c052e
+[exit 0]
+
+$ [client] WGZK_CT_LEN=1568 python3 /usr/local/bin/wgzk_probe.py tls --dst 192.168.100.1:51821 --count 3 --tls12
+{"count": 3, "delivered": 0, "errors": {"SSLError": 3}, "event": "tls_done", "length": 1604, "refused": 3, "seconds": 0.026, "tls12": true}
+[exit 0]
+
+$ [client] WGZK_CT_LEN=1568 python3 /usr/local/bin/wgzk_probe.py tls --dst 192.168.100.1:51821 --count 3
+{"count": 3, "delivered": 3, "errors": {}, "event": "tls_done", "length": 1604, "refused": 0, "seconds": 0.013, "tls12": false}
+[exit 0]
+
+$ [gateway] journalctl -u wgzk -o cat --no-pager --after-cursor='s=409a867a63a4460ab83c0c9a7f903506;i=2182;b=a27444bf6d2c4989a08b00679012a4ad;m=207e0a5b7;t=661b7a77f252d;x=8fb873bffe2c052e'
+[mlkem_channel] connection dropped: TLS accept: peer is incompatible: SupportedVersionsExtensionRequired
+[mlkem_channel] connection dropped: TLS accept: peer is incompatible: SupportedVersionsExtensionRequired
+[mlkem_channel] connection dropped: TLS accept: peer is incompatible: SupportedVersionsExtensionRequired
+[mlkem_channel] ciphertext buffered token=2705530673 nonce_prefix=6f7cbb97
+[mlkem_channel] ciphertext buffered token=4166996072 nonce_prefix=362af6d5
+[mlkem_channel] ciphertext buffered token=1928617569 nonce_prefix=d9331622
+[exit 0]

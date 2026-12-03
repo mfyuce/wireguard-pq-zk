@@ -1,0 +1,741 @@
+{
+  "blocks": [
+    {
+      "block": 1,
+      "commit": "bae01981c4f283bb89bad3ef612d9e3f3a3ee806",
+      "cpu": {
+        "client": {
+          "idle_per_s": {
+            "busy_s": 0.0037406068554806386,
+            "irq_ticks_s": 0.0,
+            "ticks_s": 0.001880725562481147
+          },
+          "used": {
+            "busy_s": 1.4227788379999993,
+            "irq_ticks_s": 0.009999999999999995,
+            "ticks_s": 1.1999999999999993
+          },
+          "window_s": 113.54194617271423
+        },
+        "gateway": {
+          "idle_per_s": {
+            "busy_s": 0.003647496164030297,
+            "irq_ticks_s": 0.0,
+            "ticks_s": 0.0025088996224869706
+          },
+          "used": {
+            "busy_s": 0.387804255999999,
+            "irq_ticks_s": 0.01999999999999999,
+            "ticks_s": 0.23999999999999844
+          },
+          "window_s": 113.59968757629395
+        }
+      },
+      "dirty_files": 2,
+      "host": {
+        "loadavg_after": [
+          0.12,
+          0.36,
+          0.32
+        ],
+        "loadavg_before": [
+          0.27,
+          0.62,
+          0.38
+        ],
+        "name": "redacted-host",
+        "threads": 8
+      },
+      "machines": {
+        "client": {
+          "daemon_sha256": "2a4506042286554535c4c52e094ac0db13496e6c0acb0e3871b644caedad3b9a",
+          "kernel": "6.8.0-59-generic",
+          "module_srcversion": "9BD2B2AF854D86752147554",
+          "module_version": "1.0.0"
+        },
+        "gateway": {
+          "daemon_sha256": "2a4506042286554535c4c52e094ac0db13496e6c0acb0e3871b644caedad3b9a",
+          "kernel": "6.8.0-59-generic",
+          "module_srcversion": "9BD2B2AF854D86752147554",
+          "module_version": "1.0.0"
+        }
+      },
+      "seconds": 113.6,
+      "started": "2026-12-03T07:27:56Z",
+      "succeeded": 100,
+      "test_bed": "ist-mlkem",
+      "trials": 100
+    },
+    {
+      "block": 2,
+      "commit": "bae01981c4f283bb89bad3ef612d9e3f3a3ee806",
+      "cpu": {
+        "client": {
+          "idle_per_s": {
+            "busy_s": 0.004537470826023739,
+            "irq_ticks_s": 0.0,
+            "ticks_s": 0.003138853988237155
+          },
+          "used": {
+            "busy_s": 1.4459636939999996,
+            "irq_ticks_s": 0.010000000000000009,
+            "ticks_s": 1.2299999999999969
+          },
+          "window_s": 114.03254795074463
+        },
+        "gateway": {
+          "idle_per_s": {
+            "busy_s": 0.00557090535315759,
+            "irq_ticks_s": 0.0,
+            "ticks_s": 0.003774512586743784
+          },
+          "used": {
+            "busy_s": 0.31357980299999966,
+            "irq_ticks_s": 0.01999999999999999,
+            "ticks_s": 0.16999999999999815
+          },
+          "window_s": 114.08006119728088
+        }
+      },
+      "dirty_files": 2,
+      "host": {
+        "loadavg_after": [
+          0.07,
+          0.12,
+          0.21
+        ],
+        "loadavg_before": [
+          0.06,
+          0.2,
+          0.25
+        ],
+        "name": "redacted-host",
+        "threads": 8
+      },
+      "machines": {
+        "client": {
+          "daemon_sha256": "e03736c4e9c1475069e7f9b9a5a53102d866ae01b19abc5bf28074ab351d931b",
+          "kernel": "6.8.0-59-generic",
+          "module_srcversion": "9BD2B2AF854D86752147554",
+          "module_version": "1.0.0"
+        },
+        "gateway": {
+          "daemon_sha256": "e03736c4e9c1475069e7f9b9a5a53102d866ae01b19abc5bf28074ab351d931b",
+          "kernel": "6.8.0-59-generic",
+          "module_srcversion": "9BD2B2AF854D86752147554",
+          "module_version": "1.0.0"
+        }
+      },
+      "seconds": 114.0,
+      "started": "2026-12-03T07:38:29Z",
+      "succeeded": 100,
+      "test_bed": "ist-mlkem",
+      "trials": 100
+    },
+    {
+      "block": 3,
+      "commit": "bae01981c4f283bb89bad3ef612d9e3f3a3ee806",
+      "cpu": {
+        "client": {
+          "idle_per_s": {
+            "busy_s": 0.003803391326117198,
+            "irq_ticks_s": 0.0,
+            "ticks_s": 0.002479819521954485
+          },
+          "used": {
+            "busy_s": 1.4371134949999984,
+            "irq_ticks_s": 0.01999999999999999,
+            "ticks_s": 1.220000000000006
+          },
+          "window_s": 113.96145462989807
+        },
+        "gateway": {
+          "idle_per_s": {
+            "busy_s": 0.0037206065888867918,
+            "irq_ticks_s": 0.0,
+            "ticks_s": 0.0018694963558235644
+          },
+          "used": {
+            "busy_s": 0.3194194330000002,
+            "irq_ticks_s": 0.009999999999999981,
+            "ticks_s": 0.14999999999999858
+          },
+          "window_s": 114.04120373725891
+        }
+      },
+      "dirty_files": 2,
+      "host": {
+        "loadavg_after": [
+          0.07,
+          0.04,
+          0.1
+        ],
+        "loadavg_before": [
+          0.0,
+          0.04,
+          0.13
+        ],
+        "name": "redacted-host",
+        "threads": 8
+      },
+      "machines": {
+        "client": {
+          "daemon_sha256": "e03736c4e9c1475069e7f9b9a5a53102d866ae01b19abc5bf28074ab351d931b",
+          "kernel": "6.8.0-59-generic",
+          "module_srcversion": "9BD2B2AF854D86752147554",
+          "module_version": "1.0.0"
+        },
+        "gateway": {
+          "daemon_sha256": "e03736c4e9c1475069e7f9b9a5a53102d866ae01b19abc5bf28074ab351d931b",
+          "kernel": "6.8.0-59-generic",
+          "module_srcversion": "9BD2B2AF854D86752147554",
+          "module_version": "1.0.0"
+        }
+      },
+      "seconds": 114.0,
+      "started": "2026-12-03T07:48:59Z",
+      "succeeded": 100,
+      "test_bed": "ist-mlkem",
+      "trials": 100
+    },
+    {
+      "block": 4,
+      "commit": "2d3d6b1d3868171cb917a74073e0533ecbd8c853",
+      "cpu": {
+        "client": {
+          "idle_per_s": {
+            "busy_s": 0.004258864082130959,
+            "irq_ticks_s": 0.0,
+            "ticks_s": 0.002502040254307283
+          },
+          "used": {
+            "busy_s": 1.414529010999999,
+            "irq_ticks_s": 0.010000000000000009,
+            "ticks_s": 1.1899999999999977
+          },
+          "window_s": 113.69929766654968
+        },
+        "gateway": {
+          "idle_per_s": {
+            "busy_s": 0.004985831750188834,
+            "irq_ticks_s": 0.0,
+            "ticks_s": 0.0037550058079449953
+          },
+          "used": {
+            "busy_s": 0.3075919650000003,
+            "irq_ticks_s": 0.020000000000000018,
+            "ticks_s": 0.17999999999999972
+          },
+          "window_s": 113.66472244262695
+        }
+      },
+      "dirty_files": 8,
+      "host": {
+        "loadavg_after": [
+          0.15,
+          0.11,
+          0.03
+        ],
+        "loadavg_before": [
+          0.09,
+          0.06,
+          0.01
+        ],
+        "name": "redacted-host",
+        "threads": 8
+      },
+      "machines": {
+        "client": {
+          "daemon_sha256": "e03736c4e9c1475069e7f9b9a5a53102d866ae01b19abc5bf28074ab351d931b",
+          "kernel": "6.8.0-59-generic",
+          "module_srcversion": "9BD2B2AF854D86752147554",
+          "module_version": "1.0.0"
+        },
+        "gateway": {
+          "daemon_sha256": "e03736c4e9c1475069e7f9b9a5a53102d866ae01b19abc5bf28074ab351d931b",
+          "kernel": "6.8.0-59-generic",
+          "module_srcversion": "9BD2B2AF854D86752147554",
+          "module_version": "1.0.0"
+        }
+      },
+      "seconds": 113.7,
+      "started": "2026-12-03T08:26:50Z",
+      "succeeded": 100,
+      "test_bed": "ist-mlkem",
+      "trials": 100
+    },
+    {
+      "block": 5,
+      "commit": "2d3d6b1d3868171cb917a74073e0533ecbd8c853",
+      "cpu": {
+        "client": {
+          "idle_per_s": {
+            "busy_s": 0.003859046990003377,
+            "irq_ticks_s": 0.0,
+            "ticks_s": 0.003137942372730727
+          },
+          "used": {
+            "busy_s": 1.418623851999996,
+            "irq_ticks_s": 0.010000000000000009,
+            "ticks_s": 1.1999999999999957
+          },
+          "window_s": 113.53932237625122
+        },
+        "gateway": {
+          "idle_per_s": {
+            "busy_s": 0.0038159010184862464,
+            "irq_ticks_s": 0.0,
+            "ticks_s": 0.0025094200759551042
+          },
+          "used": {
+            "busy_s": 0.31923379799999907,
+            "irq_ticks_s": 0.02999999999999997,
+            "ticks_s": 0.1599999999999966
+          },
+          "window_s": 113.51151418685913
+        }
+      },
+      "dirty_files": 10,
+      "host": {
+        "loadavg_after": [
+          0.06,
+          0.08,
+          0.03
+        ],
+        "loadavg_before": [
+          0.1,
+          0.08,
+          0.03
+        ],
+        "name": "redacted-host",
+        "threads": 8
+      },
+      "machines": {
+        "client": {
+          "daemon_sha256": "e03736c4e9c1475069e7f9b9a5a53102d866ae01b19abc5bf28074ab351d931b",
+          "kernel": "6.8.0-59-generic",
+          "module_srcversion": "9BD2B2AF854D86752147554",
+          "module_version": "1.0.0"
+        },
+        "gateway": {
+          "daemon_sha256": "e03736c4e9c1475069e7f9b9a5a53102d866ae01b19abc5bf28074ab351d931b",
+          "kernel": "6.8.0-59-generic",
+          "module_srcversion": "9BD2B2AF854D86752147554",
+          "module_version": "1.0.0"
+        }
+      },
+      "seconds": 113.5,
+      "started": "2026-12-03T08:37:22Z",
+      "succeeded": 100,
+      "test_bed": "ist-mlkem",
+      "trials": 100
+    },
+    {
+      "block": 6,
+      "commit": "2d3d6b1d3868171cb917a74073e0533ecbd8c853",
+      "cpu": {
+        "client": {
+          "idle_per_s": {
+            "busy_s": 0.003804542257819306,
+            "irq_ticks_s": 0.0,
+            "ticks_s": 0.0018751569223594776
+          },
+          "used": {
+            "busy_s": 1.426353370000001,
+            "irq_ticks_s": 0.010000000000000009,
+            "ticks_s": 1.240000000000009
+          },
+          "window_s": 113.76106905937195
+        },
+        "gateway": {
+          "idle_per_s": {
+            "busy_s": 0.004352340561519793,
+            "irq_ticks_s": 0.0,
+            "ticks_s": 0.003124088175369756
+          },
+          "used": {
+            "busy_s": 0.3137699749999996,
+            "irq_ticks_s": 0.030000000000000027,
+            "ticks_s": 0.17999999999999972
+          },
+          "window_s": 113.69719791412354
+        }
+      },
+      "dirty_files": 10,
+      "host": {
+        "loadavg_after": [
+          0.03,
+          0.09,
+          0.06
+        ],
+        "loadavg_before": [
+          0.12,
+          0.11,
+          0.06
+        ],
+        "name": "redacted-host",
+        "threads": 8
+      },
+      "machines": {
+        "client": {
+          "daemon_sha256": "e03736c4e9c1475069e7f9b9a5a53102d866ae01b19abc5bf28074ab351d931b",
+          "kernel": "6.8.0-59-generic",
+          "module_srcversion": "9BD2B2AF854D86752147554",
+          "module_version": "1.0.0"
+        },
+        "gateway": {
+          "daemon_sha256": "e03736c4e9c1475069e7f9b9a5a53102d866ae01b19abc5bf28074ab351d931b",
+          "kernel": "6.8.0-59-generic",
+          "module_srcversion": "9BD2B2AF854D86752147554",
+          "module_version": "1.0.0"
+        }
+      },
+      "seconds": 113.8,
+      "started": "2026-12-03T08:47:54Z",
+      "succeeded": 100,
+      "test_bed": "ist-mlkem",
+      "trials": 100
+    },
+    {
+      "block": 7,
+      "commit": "2d3d6b1d3868171cb917a74073e0533ecbd8c853",
+      "cpu": {
+        "client": {
+          "idle_per_s": {
+            "busy_s": 0.0037993068883488954,
+            "irq_ticks_s": 0.0,
+            "ticks_s": 0.0025084616692415056
+          },
+          "used": {
+            "busy_s": 1.4103306850000052,
+            "irq_ticks_s": 0.019999999999999907,
+            "ticks_s": 1.240000000000009
+          },
+          "window_s": 113.55479884147644
+        },
+        "gateway": {
+          "idle_per_s": {
+            "busy_s": 0.0038549196528809147,
+            "irq_ticks_s": 0.0,
+            "ticks_s": 0.001878544072925892
+          },
+          "used": {
+            "busy_s": 0.31124972499999615,
+            "irq_ticks_s": 0.029999999999999916,
+            "ticks_s": 0.14999999999999858
+          },
+          "window_s": 113.53089880943298
+        }
+      },
+      "dirty_files": 10,
+      "host": {
+        "loadavg_after": [
+          0.03,
+          0.06,
+          0.07
+        ],
+        "loadavg_before": [
+          0.14,
+          0.1,
+          0.08
+        ],
+        "name": "redacted-host",
+        "threads": 8
+      },
+      "machines": {
+        "client": {
+          "daemon_sha256": "e03736c4e9c1475069e7f9b9a5a53102d866ae01b19abc5bf28074ab351d931b",
+          "kernel": "6.8.0-59-generic",
+          "module_srcversion": "9BD2B2AF854D86752147554",
+          "module_version": "1.0.0"
+        },
+        "gateway": {
+          "daemon_sha256": "e03736c4e9c1475069e7f9b9a5a53102d866ae01b19abc5bf28074ab351d931b",
+          "kernel": "6.8.0-59-generic",
+          "module_srcversion": "9BD2B2AF854D86752147554",
+          "module_version": "1.0.0"
+        }
+      },
+      "seconds": 113.6,
+      "started": "2026-12-03T08:58:27Z",
+      "succeeded": 100,
+      "test_bed": "ist-mlkem",
+      "trials": 100
+    },
+    {
+      "block": 8,
+      "commit": "2d3d6b1d3868171cb917a74073e0533ecbd8c853",
+      "cpu": {
+        "client": {
+          "idle_per_s": {
+            "busy_s": 0.0039627914655326855,
+            "irq_ticks_s": 0.0,
+            "ticks_s": 0.0024791602202241755
+          },
+          "used": {
+            "busy_s": 1.3978415760000047,
+            "irq_ticks_s": 0.010000000000000009,
+            "ticks_s": 1.1899999999999977
+          },
+          "window_s": 113.69534087181091
+        },
+        "gateway": {
+          "idle_per_s": {
+            "busy_s": 0.003972575666259904,
+            "irq_ticks_s": 0.0,
+            "ticks_s": 0.003097295649868737
+          },
+          "used": {
+            "busy_s": 0.31320367300000385,
+            "irq_ticks_s": 0.010000000000000009,
+            "ticks_s": 0.14999999999999858
+          },
+          "window_s": 113.70500254631042
+        }
+      },
+      "dirty_files": 10,
+      "host": {
+        "loadavg_after": [
+          0.02,
+          0.04,
+          0.06
+        ],
+        "loadavg_before": [
+          0.08,
+          0.06,
+          0.06
+        ],
+        "name": "redacted-host",
+        "threads": 8
+      },
+      "machines": {
+        "client": {
+          "daemon_sha256": "e03736c4e9c1475069e7f9b9a5a53102d866ae01b19abc5bf28074ab351d931b",
+          "kernel": "6.8.0-59-generic",
+          "module_srcversion": "9BD2B2AF854D86752147554",
+          "module_version": "1.0.0"
+        },
+        "gateway": {
+          "daemon_sha256": "e03736c4e9c1475069e7f9b9a5a53102d866ae01b19abc5bf28074ab351d931b",
+          "kernel": "6.8.0-59-generic",
+          "module_srcversion": "9BD2B2AF854D86752147554",
+          "module_version": "1.0.0"
+        }
+      },
+      "seconds": 113.7,
+      "started": "2026-12-03T09:08:58Z",
+      "succeeded": 100,
+      "test_bed": "ist-mlkem",
+      "trials": 100
+    },
+    {
+      "block": 9,
+      "commit": "2d3d6b1d3868171cb917a74073e0533ecbd8c853",
+      "cpu": {
+        "client": {
+          "idle_per_s": {
+            "busy_s": 0.0037432787020004817,
+            "irq_ticks_s": 0.0,
+            "ticks_s": 0.002510953758172692
+          },
+          "used": {
+            "busy_s": 1.3803717850000083,
+            "irq_ticks_s": 0.0,
+            "ticks_s": 1.230000000000004
+          },
+          "window_s": 114.0007529258728
+        },
+        "gateway": {
+          "idle_per_s": {
+            "busy_s": 0.003785299395908496,
+            "irq_ticks_s": 0.0,
+            "ticks_s": 0.003135123241851694
+          },
+          "used": {
+            "busy_s": 0.30076736699999884,
+            "irq_ticks_s": 0.030000000000000027,
+            "ticks_s": 0.1700000000000017
+          },
+          "window_s": 114.00474405288696
+        }
+      },
+      "dirty_files": 10,
+      "host": {
+        "loadavg_after": [
+          0.02,
+          0.05,
+          0.04
+        ],
+        "loadavg_before": [
+          0.13,
+          0.06,
+          0.04
+        ],
+        "name": "redacted-host",
+        "threads": 8
+      },
+      "machines": {
+        "client": {
+          "daemon_sha256": "e03736c4e9c1475069e7f9b9a5a53102d866ae01b19abc5bf28074ab351d931b",
+          "kernel": "6.8.0-59-generic",
+          "module_srcversion": "9BD2B2AF854D86752147554",
+          "module_version": "1.0.0"
+        },
+        "gateway": {
+          "daemon_sha256": "e03736c4e9c1475069e7f9b9a5a53102d866ae01b19abc5bf28074ab351d931b",
+          "kernel": "6.8.0-59-generic",
+          "module_srcversion": "9BD2B2AF854D86752147554",
+          "module_version": "1.0.0"
+        }
+      },
+      "seconds": 113.9,
+      "started": "2026-12-03T09:19:30Z",
+      "succeeded": 100,
+      "test_bed": "ist-mlkem",
+      "trials": 100
+    },
+    {
+      "block": 10,
+      "commit": "2d3d6b1d3868171cb917a74073e0533ecbd8c853",
+      "cpu": {
+        "client": {
+          "idle_per_s": {
+            "busy_s": 0.004295756133914788,
+            "irq_ticks_s": 0.0,
+            "ticks_s": 0.0031369335909928048
+          },
+          "used": {
+            "busy_s": 1.4593907709999883,
+            "irq_ticks_s": 0.010000000000000009,
+            "ticks_s": 1.2199999999999989
+          },
+          "window_s": 114.02648758888245
+        },
+        "gateway": {
+          "idle_per_s": {
+            "busy_s": 0.0039980471334556174,
+            "irq_ticks_s": 0.0,
+            "ticks_s": 0.003137921854561114
+          },
+          "used": {
+            "busy_s": 0.3146313939999885,
+            "irq_ticks_s": 0.029999999999999916,
+            "ticks_s": 0.1599999999999966
+          },
+          "window_s": 114.01318144798279
+        }
+      },
+      "dirty_files": 10,
+      "host": {
+        "loadavg_after": [
+          0.0,
+          0.04,
+          0.05
+        ],
+        "loadavg_before": [
+          0.03,
+          0.08,
+          0.06
+        ],
+        "name": "redacted-host",
+        "threads": 8
+      },
+      "machines": {
+        "client": {
+          "daemon_sha256": "e03736c4e9c1475069e7f9b9a5a53102d866ae01b19abc5bf28074ab351d931b",
+          "kernel": "6.8.0-59-generic",
+          "module_srcversion": "9BD2B2AF854D86752147554",
+          "module_version": "1.0.0"
+        },
+        "gateway": {
+          "daemon_sha256": "e03736c4e9c1475069e7f9b9a5a53102d866ae01b19abc5bf28074ab351d931b",
+          "kernel": "6.8.0-59-generic",
+          "module_srcversion": "9BD2B2AF854D86752147554",
+          "module_version": "1.0.0"
+        }
+      },
+      "seconds": 114.0,
+      "started": "2026-12-03T09:30:02Z",
+      "succeeded": 100,
+      "test_bed": "ist-mlkem",
+      "trials": 100
+    }
+  ],
+  "cpu": {
+    "client": {
+      "daemon_ms_per_handshake": null,
+      "handshakes": 1000,
+      "interrupt_ticks_idle_share": 0.0,
+      "interrupt_ticks_ms_per_handshake": 0.10999999999999995,
+      "machine_idle_share": 0.31866739891065565,
+      "machine_ms_per_handshake": 9.683982667527985,
+      "machine_ticks_idle_share": 0.24003433302899937,
+      "machine_ticks_ms_per_handshake": 9.241182510367379,
+      "window_s": 1137.8
+    },
+    "gateway": {
+      "daemon_ms_per_handshake": null,
+      "handshakes": 1000,
+      "interrupt_ticks_idle_share": 0.0,
+      "interrupt_ticks_ms_per_handshake": 0.22999999999999982,
+      "machine_idle_share": 1.482427562794024,
+      "machine_ms_per_handshake": -1.5443719054862468,
+      "machine_ticks_idle_share": 1.915965190270711,
+      "machine_ticks_ms_per_handshake": -1.5663004753629037,
+      "window_s": 1137.8
+    }
+  },
+  "failed": 0,
+  "first_rtt_ms": {
+    "max": 3.62,
+    "mean": 1.9629079999999999,
+    "median": 1.92,
+    "min": 0.938,
+    "n": 1000,
+    "p25": 1.61,
+    "p75": 2.27,
+    "p95": 2.8305,
+    "p99": 3.2802
+  },
+  "handshake_ms": {
+    "max": 2.393,
+    "mean": 0.847174,
+    "median": 0.8300000000000002,
+    "min": -0.4009999999999999,
+    "n": 1000,
+    "p25": 0.52,
+    "p75": 1.1265,
+    "p95": 1.6304999999999996,
+    "p99": 2.04
+  },
+  "host_load": {
+    "max": 0.27,
+    "min": 0.0,
+    "threads": 8
+  },
+  "reset_ms": {
+    "max": 5.211,
+    "mean": 3.596447,
+    "median": 3.545,
+    "min": 3.187,
+    "n": 1000,
+    "p25": 3.49675,
+    "p75": 3.614,
+    "p95": 3.8692,
+    "p99": 4.87728
+  },
+  "steady_rtt_ms": {
+    "max": 1.71,
+    "mean": 1.115734,
+    "median": 1.12,
+    "min": 0.505,
+    "n": 1000,
+    "p25": 0.98875,
+    "p75": 1.25,
+    "p95": 1.4204999999999994,
+    "p99": 1.5401
+  },
+  "succeeded": 1000,
+  "system": "wireguard",
+  "trials": 1000
+}

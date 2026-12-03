@@ -1,0 +1,1000 @@
+
+$ [gateway] mkdir -p /etc/systemd/journald.conf.d; printf '[Journal]\nRateLimitIntervalSec=0\n' > /etc/systemd/journald.conf.d/wgzk.conf; systemctl restart systemd-journald; GW_IP=192.168.100.1 bash /vagrant/vagrant/10-stock.sh gateway 
+==> stock wireguard loaded, srcversion 9BD2B2AF854D86752147554
+interface: wg0
+  public key: E8q11PfQu1qQCPZZRqk57zoySRSahMpZnU6Vlo2HLjc=
+  private key: (hidden)
+  listening port: 51921
+
+peer: Vp7dCVRRWTuqxiLvyryIt6GvaOjtWP3hHcXX6FJAa0E=
+  allowed ips: fd57:475a:4b00::2/128
+[exit 0]
+
+$ [client] mkdir -p /etc/systemd/journald.conf.d; printf '[Journal]\nRateLimitIntervalSec=0\n' > /etc/systemd/journald.conf.d/wgzk.conf; systemctl restart systemd-journald; GW_IP=192.168.100.1 bash /vagrant/vagrant/10-stock.sh client 
+==> stock wireguard loaded, srcversion 9BD2B2AF854D86752147554
+interface: wg0
+  public key: Vp7dCVRRWTuqxiLvyryIt6GvaOjtWP3hHcXX6FJAa0E=
+  private key: (hidden)
+  listening port: 32959
+
+peer: E8q11PfQu1qQCPZZRqk57zoySRSahMpZnU6Vlo2HLjc=
+  endpoint: 192.168.100.1:51921
+  allowed ips: fd57:475a:4b00::/64
+[exit 0]
+
+$ [gateway] uname -r
+6.8.0-59-generic
+[exit 0]
+
+$ [gateway] cat /sys/module/wireguard/srcversion
+9BD2B2AF854D86752147554
+[exit 0]
+
+$ [gateway] cat /sys/module/wireguard/version 2>/dev/null || true
+1.0.0
+[exit 0]
+
+$ [gateway] sha256sum /usr/local/bin/wg-zk-daemon 2>/dev/null | cut -d' ' -f1
+2a4506042286554535c4c52e094ac0db13496e6c0acb0e3871b644caedad3b9a
+[exit 0]
+
+$ [client] uname -r
+6.8.0-59-generic
+[exit 0]
+
+$ [client] cat /sys/module/wireguard/srcversion
+9BD2B2AF854D86752147554
+[exit 0]
+
+$ [client] cat /sys/module/wireguard/version 2>/dev/null || true
+1.0.0
+[exit 0]
+
+$ [client] sha256sum /usr/local/bin/wg-zk-daemon 2>/dev/null | cut -d' ' -f1
+2a4506042286554535c4c52e094ac0db13496e6c0acb0e3871b644caedad3b9a
+[exit 0]
+
+$ [client] ping -n -c 3 -W 2 192.168.100.1 >/dev/null; ping -6 -n -c 3 -W 5 fd57:475a:4b00::1 >/dev/null || true
+[exit 0]
+
+$ [gateway] head -1 /proc/stat; getconf CLK_TCK; date +%s.%N; awk '/^cpu/ {s += $8} END {print s}' /proc/schedstat
+cpu  819 0 1104 27942 341 0 7 0 0 0
+100
+1796282859.772687574
+21229359121
+[exit 0]
+
+$ [client] head -1 /proc/stat; getconf CLK_TCK; date +%s.%N; awk '/^cpu/ {s += $8} END {print s}' /proc/schedstat
+cpu  888 0 1156 16499 336 0 8 0 0 0
+100
+1796282860.204652226
+21970019928
+[exit 0]
+
+$ [gateway] head -1 /proc/stat; getconf CLK_TCK; date +%s.%N; awk '/^cpu/ {s += $8} END {print s}' /proc/schedstat
+cpu  821 0 1106 29530 341 0 7 0 0 0
+100
+1796282875.715932021
+21287512044
+[exit 0]
+
+$ [client] head -1 /proc/stat; getconf CLK_TCK; date +%s.%N; awk '/^cpu/ {s += $8} END {print s}' /proc/schedstat
+cpu  890 0 1157 18088 336 0 8 0 0 0
+100
+1796282876.155942824
+22029687435
+[exit 0]
+
+$ [gateway] head -1 /proc/stat; getconf CLK_TCK; date +%s.%N; awk '/^cpu/ {s += $8} END {print s}' /proc/schedstat
+cpu  831 0 1118 40836 347 0 9 0 0 0
+100
+1796282989.315619782
+21675316300
+[exit 0]
+
+$ [client] head -1 /proc/stat; getconf CLK_TCK; date +%s.%N; awk '/^cpu/ {s += $8} END {print s}' /proc/schedstat
+cpu  956 0 1210 29288 337 0 9 0 0 0
+100
+1796282989.697889061
+23452466273
+[exit 0]
+
+$ [gateway] mkdir -p /etc/systemd/journald.conf.d; printf '[Journal]\nRateLimitIntervalSec=0\n' > /etc/systemd/journald.conf.d/wgzk.conf; systemctl restart systemd-journald; GW_IP=192.168.100.1 bash /vagrant/vagrant/10-stock.sh gateway 
+==> stock wireguard loaded, srcversion 9BD2B2AF854D86752147554
+interface: wg0
+  public key: E8q11PfQu1qQCPZZRqk57zoySRSahMpZnU6Vlo2HLjc=
+  private key: (hidden)
+  listening port: 51921
+
+peer: Vp7dCVRRWTuqxiLvyryIt6GvaOjtWP3hHcXX6FJAa0E=
+  allowed ips: fd57:475a:4b00::2/128
+[exit 0]
+
+$ [client] mkdir -p /etc/systemd/journald.conf.d; printf '[Journal]\nRateLimitIntervalSec=0\n' > /etc/systemd/journald.conf.d/wgzk.conf; systemctl restart systemd-journald; GW_IP=192.168.100.1 bash /vagrant/vagrant/10-stock.sh client 
+==> stock wireguard loaded, srcversion 9BD2B2AF854D86752147554
+interface: wg0
+  public key: Vp7dCVRRWTuqxiLvyryIt6GvaOjtWP3hHcXX6FJAa0E=
+  private key: (hidden)
+  listening port: 41392
+
+peer: E8q11PfQu1qQCPZZRqk57zoySRSahMpZnU6Vlo2HLjc=
+  endpoint: 192.168.100.1:51921
+  allowed ips: fd57:475a:4b00::/64
+[exit 0]
+
+$ [gateway] uname -r
+6.8.0-59-generic
+[exit 0]
+
+$ [gateway] cat /sys/module/wireguard/srcversion
+9BD2B2AF854D86752147554
+[exit 0]
+
+$ [gateway] cat /sys/module/wireguard/version 2>/dev/null || true
+1.0.0
+[exit 0]
+
+$ [gateway] sha256sum /usr/local/bin/wg-zk-daemon 2>/dev/null | cut -d' ' -f1
+e03736c4e9c1475069e7f9b9a5a53102d866ae01b19abc5bf28074ab351d931b
+[exit 0]
+
+$ [client] uname -r
+6.8.0-59-generic
+[exit 0]
+
+$ [client] cat /sys/module/wireguard/srcversion
+9BD2B2AF854D86752147554
+[exit 0]
+
+$ [client] cat /sys/module/wireguard/version 2>/dev/null || true
+1.0.0
+[exit 0]
+
+$ [client] sha256sum /usr/local/bin/wg-zk-daemon 2>/dev/null | cut -d' ' -f1
+e03736c4e9c1475069e7f9b9a5a53102d866ae01b19abc5bf28074ab351d931b
+[exit 0]
+
+$ [client] ping -n -c 3 -W 2 192.168.100.1 >/dev/null; ping -6 -n -c 3 -W 5 fd57:475a:4b00::1 >/dev/null || true
+[exit 0]
+
+$ [gateway] head -1 /proc/stat; getconf CLK_TCK; date +%s.%N; awk '/^cpu/ {s += $8} END {print s}' /proc/schedstat
+cpu  1006 0 1267 90539 520 0 16 1 0 0
+100
+1796283492.668000403
+25830503373
+[exit 0]
+
+$ [client] head -1 /proc/stat; getconf CLK_TCK; date +%s.%N; awk '/^cpu/ {s += $8} END {print s}' /proc/schedstat
+cpu  1337 0 1527 78626 479 0 15 1 0 0
+100
+1796283493.067280871
+31527257938
+[exit 0]
+
+$ [gateway] head -1 /proc/stat; getconf CLK_TCK; date +%s.%N; awk '/^cpu/ {s += $8} END {print s}' /proc/schedstat
+cpu  1010 0 1269 92119 521 0 16 1 0 0
+100
+1796283508.564092618
+25919058998
+[exit 0]
+
+$ [client] head -1 /proc/stat; getconf CLK_TCK; date +%s.%N; awk '/^cpu/ {s += $8} END {print s}' /proc/schedstat
+cpu  1340 0 1529 80210 479 0 15 1 0 0
+100
+1796283508.996661422
+31599537038
+[exit 0]
+
+$ [gateway] head -1 /proc/stat; getconf CLK_TCK; date +%s.%N; awk '/^cpu/ {s += $8} END {print s}' /proc/schedstat
+cpu  1014 0 1280 103485 522 0 18 1 0 0
+100
+1796283622.644153919
+26232638801
+[exit 0]
+
+$ [client] head -1 /proc/stat; getconf CLK_TCK; date +%s.%N; awk '/^cpu/ {s += $8} END {print s}' /proc/schedstat
+cpu  1404 0 1587 91434 502 0 16 1 0 0
+100
+1796283623.029209476
+33045500732
+[exit 0]
+
+$ [gateway] mkdir -p /etc/systemd/journald.conf.d; printf '[Journal]\nRateLimitIntervalSec=0\n' > /etc/systemd/journald.conf.d/wgzk.conf; systemctl restart systemd-journald; GW_IP=192.168.100.1 bash /vagrant/vagrant/10-stock.sh gateway 
+==> stock wireguard loaded, srcversion 9BD2B2AF854D86752147554
+interface: wg0
+  public key: E8q11PfQu1qQCPZZRqk57zoySRSahMpZnU6Vlo2HLjc=
+  private key: (hidden)
+  listening port: 51921
+
+peer: Vp7dCVRRWTuqxiLvyryIt6GvaOjtWP3hHcXX6FJAa0E=
+  allowed ips: fd57:475a:4b00::2/128
+[exit 0]
+
+$ [client] mkdir -p /etc/systemd/journald.conf.d; printf '[Journal]\nRateLimitIntervalSec=0\n' > /etc/systemd/journald.conf.d/wgzk.conf; systemctl restart systemd-journald; GW_IP=192.168.100.1 bash /vagrant/vagrant/10-stock.sh client 
+==> stock wireguard loaded, srcversion 9BD2B2AF854D86752147554
+interface: wg0
+  public key: Vp7dCVRRWTuqxiLvyryIt6GvaOjtWP3hHcXX6FJAa0E=
+  private key: (hidden)
+  listening port: 46026
+
+peer: E8q11PfQu1qQCPZZRqk57zoySRSahMpZnU6Vlo2HLjc=
+  endpoint: 192.168.100.1:51921
+  allowed ips: fd57:475a:4b00::/64
+[exit 0]
+
+$ [gateway] uname -r
+6.8.0-59-generic
+[exit 0]
+
+$ [gateway] cat /sys/module/wireguard/srcversion
+9BD2B2AF854D86752147554
+[exit 0]
+
+$ [gateway] cat /sys/module/wireguard/version 2>/dev/null || true
+1.0.0
+[exit 0]
+
+$ [gateway] sha256sum /usr/local/bin/wg-zk-daemon 2>/dev/null | cut -d' ' -f1
+e03736c4e9c1475069e7f9b9a5a53102d866ae01b19abc5bf28074ab351d931b
+[exit 0]
+
+$ [client] uname -r
+6.8.0-59-generic
+[exit 0]
+
+$ [client] cat /sys/module/wireguard/srcversion
+9BD2B2AF854D86752147554
+[exit 0]
+
+$ [client] cat /sys/module/wireguard/version 2>/dev/null || true
+1.0.0
+[exit 0]
+
+$ [client] sha256sum /usr/local/bin/wg-zk-daemon 2>/dev/null | cut -d' ' -f1
+e03736c4e9c1475069e7f9b9a5a53102d866ae01b19abc5bf28074ab351d931b
+[exit 0]
+
+$ [client] ping -n -c 3 -W 2 192.168.100.1 >/dev/null; ping -6 -n -c 3 -W 5 fd57:475a:4b00::1 >/dev/null || true
+[exit 0]
+
+$ [gateway] head -1 /proc/stat; getconf CLK_TCK; date +%s.%N; awk '/^cpu/ {s += $8} END {print s}' /proc/schedstat
+cpu  1194 0 1425 152957 652 0 23 1 0 0
+100
+1796284123.287143926
+30429772798
+[exit 0]
+
+$ [client] head -1 /proc/stat; getconf CLK_TCK; date +%s.%N; awk '/^cpu/ {s += $8} END {print s}' /proc/schedstat
+cpu  1775 0 1902 140545 610 0 23 1 0 0
+100
+1796284123.698487210
+41032611974
+[exit 0]
+
+$ [gateway] head -1 /proc/stat; getconf CLK_TCK; date +%s.%N; awk '/^cpu/ {s += $8} END {print s}' /proc/schedstat
+cpu  1196 0 1426 154555 652 0 23 1 0 0
+100
+1796284139.334246660
+30489477754
+[exit 0]
+
+$ [client] head -1 /proc/stat; getconf CLK_TCK; date +%s.%N; awk '/^cpu/ {s += $8} END {print s}' /proc/schedstat
+cpu  1778 0 1903 142151 610 0 23 1 0 0
+100
+1796284139.828693371
+41093961460
+[exit 0]
+
+$ [gateway] head -1 /proc/stat; getconf CLK_TCK; date +%s.%N; awk '/^cpu/ {s += $8} END {print s}' /proc/schedstat
+cpu  1199 0 1437 165918 652 0 24 1 0 0
+100
+1796284253.375450400
+30808897187
+[exit 0]
+
+$ [client] head -1 /proc/stat; getconf CLK_TCK; date +%s.%N; awk '/^cpu/ {s += $8} END {print s}' /proc/schedstat
+cpu  1842 0 1959 153392 610 0 25 1 0 0
+100
+1796284253.790148093
+42531074955
+[exit 0]
+
+$ [gateway] mkdir -p /etc/systemd/journald.conf.d; printf '[Journal]\nRateLimitIntervalSec=0\n' > /etc/systemd/journald.conf.d/wgzk.conf; systemctl restart systemd-journald; GW_IP=192.168.100.1 bash /vagrant/vagrant/10-stock.sh gateway 
+==> stock wireguard loaded, srcversion 9BD2B2AF854D86752147554
+interface: wg0
+  public key: E8q11PfQu1qQCPZZRqk57zoySRSahMpZnU6Vlo2HLjc=
+  private key: (hidden)
+  listening port: 51921
+
+peer: Vp7dCVRRWTuqxiLvyryIt6GvaOjtWP3hHcXX6FJAa0E=
+  allowed ips: fd57:475a:4b00::2/128
+[exit 0]
+
+$ [client] mkdir -p /etc/systemd/journald.conf.d; printf '[Journal]\nRateLimitIntervalSec=0\n' > /etc/systemd/journald.conf.d/wgzk.conf; systemctl restart systemd-journald; GW_IP=192.168.100.1 bash /vagrant/vagrant/10-stock.sh client 
+==> stock wireguard loaded, srcversion 9BD2B2AF854D86752147554
+interface: wg0
+  public key: Vp7dCVRRWTuqxiLvyryIt6GvaOjtWP3hHcXX6FJAa0E=
+  private key: (hidden)
+  listening port: 43074
+
+peer: E8q11PfQu1qQCPZZRqk57zoySRSahMpZnU6Vlo2HLjc=
+  endpoint: 192.168.100.1:51921
+  allowed ips: fd57:475a:4b00::/64
+[exit 0]
+
+$ [gateway] uname -r
+6.8.0-59-generic
+[exit 0]
+
+$ [gateway] cat /sys/module/wireguard/srcversion
+9BD2B2AF854D86752147554
+[exit 0]
+
+$ [gateway] cat /sys/module/wireguard/version 2>/dev/null || true
+1.0.0
+[exit 0]
+
+$ [gateway] sha256sum /usr/local/bin/wg-zk-daemon 2>/dev/null | cut -d' ' -f1
+e03736c4e9c1475069e7f9b9a5a53102d866ae01b19abc5bf28074ab351d931b
+[exit 0]
+
+$ [client] uname -r
+6.8.0-59-generic
+[exit 0]
+
+$ [client] cat /sys/module/wireguard/srcversion
+9BD2B2AF854D86752147554
+[exit 0]
+
+$ [client] cat /sys/module/wireguard/version 2>/dev/null || true
+1.0.0
+[exit 0]
+
+$ [client] sha256sum /usr/local/bin/wg-zk-daemon 2>/dev/null | cut -d' ' -f1
+e03736c4e9c1475069e7f9b9a5a53102d866ae01b19abc5bf28074ab351d931b
+[exit 0]
+
+$ [client] ping -n -c 3 -W 2 192.168.100.1 >/dev/null; ping -6 -n -c 3 -W 5 fd57:475a:4b00::1 >/dev/null || true
+[exit 0]
+
+$ [gateway] head -1 /proc/stat; getconf CLK_TCK; date +%s.%N; awk '/^cpu/ {s += $8} END {print s}' /proc/schedstat
+cpu  1468 0 1689 378762 879 0 32 2 0 0
+100
+1796286393.718595170
+39098207891
+[exit 0]
+
+$ [client] head -1 /proc/stat; getconf CLK_TCK; date +%s.%N; awk '/^cpu/ {s += $8} END {print s}' /proc/schedstat
+cpu  2390 0 2422 365727 808 0 35 2 0 0
+100
+1796286394.129962695
+56115396749
+[exit 0]
+
+$ [gateway] head -1 /proc/stat; getconf CLK_TCK; date +%s.%N; awk '/^cpu/ {s += $8} END {print s}' /proc/schedstat
+cpu  1472 0 1691 380351 879 0 32 2 0 0
+100
+1796286409.697265650
+39177874853
+[exit 0]
+
+$ [client] head -1 /proc/stat; getconf CLK_TCK; date +%s.%N; awk '/^cpu/ {s += $8} END {print s}' /proc/schedstat
+cpu  2392 0 2424 367318 808 0 35 2 0 0
+100
+1796286410.116915746
+56183483009
+[exit 0]
+
+$ [gateway] head -1 /proc/stat; getconf CLK_TCK; date +%s.%N; awk '/^cpu/ {s += $8} END {print s}' /proc/schedstat
+cpu  1476 0 1703 391678 879 0 34 2 0 0
+100
+1796286523.361988029
+39485466818
+[exit 0]
+
+$ [client] head -1 /proc/stat; getconf CLK_TCK; date +%s.%N; awk '/^cpu/ {s += $8} END {print s}' /proc/schedstat
+cpu  2455 0 2479 378536 808 0 36 2 0 0
+100
+1796286523.816213273
+57598012020
+[exit 0]
+
+$ [gateway] mkdir -p /etc/systemd/journald.conf.d; printf '[Journal]\nRateLimitIntervalSec=0\n' > /etc/systemd/journald.conf.d/wgzk.conf; systemctl restart systemd-journald; GW_IP=192.168.100.1 bash /vagrant/vagrant/10-stock.sh gateway 
+==> stock wireguard loaded, srcversion 9BD2B2AF854D86752147554
+interface: wg0
+  public key: E8q11PfQu1qQCPZZRqk57zoySRSahMpZnU6Vlo2HLjc=
+  private key: (hidden)
+  listening port: 51921
+
+peer: Vp7dCVRRWTuqxiLvyryIt6GvaOjtWP3hHcXX6FJAa0E=
+  allowed ips: fd57:475a:4b00::2/128
+[exit 0]
+
+$ [client] mkdir -p /etc/systemd/journald.conf.d; printf '[Journal]\nRateLimitIntervalSec=0\n' > /etc/systemd/journald.conf.d/wgzk.conf; systemctl restart systemd-journald; GW_IP=192.168.100.1 bash /vagrant/vagrant/10-stock.sh client 
+==> stock wireguard loaded, srcversion 9BD2B2AF854D86752147554
+interface: wg0
+  public key: Vp7dCVRRWTuqxiLvyryIt6GvaOjtWP3hHcXX6FJAa0E=
+  private key: (hidden)
+  listening port: 40758
+
+peer: E8q11PfQu1qQCPZZRqk57zoySRSahMpZnU6Vlo2HLjc=
+  endpoint: 192.168.100.1:51921
+  allowed ips: fd57:475a:4b00::/64
+[exit 0]
+
+$ [gateway] uname -r
+6.8.0-59-generic
+[exit 0]
+
+$ [gateway] cat /sys/module/wireguard/srcversion
+9BD2B2AF854D86752147554
+[exit 0]
+
+$ [gateway] cat /sys/module/wireguard/version 2>/dev/null || true
+1.0.0
+[exit 0]
+
+$ [gateway] sha256sum /usr/local/bin/wg-zk-daemon 2>/dev/null | cut -d' ' -f1
+e03736c4e9c1475069e7f9b9a5a53102d866ae01b19abc5bf28074ab351d931b
+[exit 0]
+
+$ [client] uname -r
+6.8.0-59-generic
+[exit 0]
+
+$ [client] cat /sys/module/wireguard/srcversion
+9BD2B2AF854D86752147554
+[exit 0]
+
+$ [client] cat /sys/module/wireguard/version 2>/dev/null || true
+1.0.0
+[exit 0]
+
+$ [client] sha256sum /usr/local/bin/wg-zk-daemon 2>/dev/null | cut -d' ' -f1
+e03736c4e9c1475069e7f9b9a5a53102d866ae01b19abc5bf28074ab351d931b
+[exit 0]
+
+$ [client] ping -n -c 3 -W 2 192.168.100.1 >/dev/null; ping -6 -n -c 3 -W 5 fd57:475a:4b00::1 >/dev/null || true
+[exit 0]
+
+$ [gateway] head -1 /proc/stat; getconf CLK_TCK; date +%s.%N; awk '/^cpu/ {s += $8} END {print s}' /proc/schedstat
+cpu  1660 0 1847 441392 1012 0 39 2 0 0
+100
+1796287026.488307628
+43708310666
+[exit 0]
+
+$ [client] head -1 /proc/stat; getconf CLK_TCK; date +%s.%N; awk '/^cpu/ {s += $8} END {print s}' /proc/schedstat
+cpu  2829 0 2784 427886 923 0 43 2 0 0
+100
+1796287026.894076658
+65528183764
+[exit 0]
+
+$ [gateway] head -1 /proc/stat; getconf CLK_TCK; date +%s.%N; awk '/^cpu/ {s += $8} END {print s}' /proc/schedstat
+cpu  1662 0 1849 442979 1012 0 39 2 0 0
+100
+1796287042.428245576
+43769135891
+[exit 0]
+
+$ [client] head -1 /proc/stat; getconf CLK_TCK; date +%s.%N; awk '/^cpu/ {s += $8} END {print s}' /proc/schedstat
+cpu  2832 0 2786 429472 923 0 43 2 0 0
+100
+1796287042.828084884
+65589673851
+[exit 0]
+
+$ [gateway] head -1 /proc/stat; getconf CLK_TCK; date +%s.%N; awk '/^cpu/ {s += $8} END {print s}' /proc/schedstat
+cpu  1665 0 1859 454290 1012 0 42 2 0 0
+100
+1796287155.939759811
+44088369689
+[exit 0]
+
+$ [client] head -1 /proc/stat; getconf CLK_TCK; date +%s.%N; awk '/^cpu/ {s += $8} END {print s}' /proc/schedstat
+cpu  2897 0 2840 440673 923 0 44 2 0 0
+100
+1796287156.367407374
+67008297703
+[exit 0]
+
+$ [gateway] mkdir -p /etc/systemd/journald.conf.d; printf '[Journal]\nRateLimitIntervalSec=0\n' > /etc/systemd/journald.conf.d/wgzk.conf; systemctl restart systemd-journald; GW_IP=192.168.100.1 bash /vagrant/vagrant/10-stock.sh gateway 
+==> stock wireguard loaded, srcversion 9BD2B2AF854D86752147554
+interface: wg0
+  public key: E8q11PfQu1qQCPZZRqk57zoySRSahMpZnU6Vlo2HLjc=
+  private key: (hidden)
+  listening port: 51921
+
+peer: Vp7dCVRRWTuqxiLvyryIt6GvaOjtWP3hHcXX6FJAa0E=
+  allowed ips: fd57:475a:4b00::2/128
+[exit 0]
+
+$ [client] mkdir -p /etc/systemd/journald.conf.d; printf '[Journal]\nRateLimitIntervalSec=0\n' > /etc/systemd/journald.conf.d/wgzk.conf; systemctl restart systemd-journald; GW_IP=192.168.100.1 bash /vagrant/vagrant/10-stock.sh client 
+==> stock wireguard loaded, srcversion 9BD2B2AF854D86752147554
+interface: wg0
+  public key: Vp7dCVRRWTuqxiLvyryIt6GvaOjtWP3hHcXX6FJAa0E=
+  private key: (hidden)
+  listening port: 56127
+
+peer: E8q11PfQu1qQCPZZRqk57zoySRSahMpZnU6Vlo2HLjc=
+  endpoint: 192.168.100.1:51921
+  allowed ips: fd57:475a:4b00::/64
+[exit 0]
+
+$ [gateway] uname -r
+6.8.0-59-generic
+[exit 0]
+
+$ [gateway] cat /sys/module/wireguard/srcversion
+9BD2B2AF854D86752147554
+[exit 0]
+
+$ [gateway] cat /sys/module/wireguard/version 2>/dev/null || true
+1.0.0
+[exit 0]
+
+$ [gateway] sha256sum /usr/local/bin/wg-zk-daemon 2>/dev/null | cut -d' ' -f1
+e03736c4e9c1475069e7f9b9a5a53102d866ae01b19abc5bf28074ab351d931b
+[exit 0]
+
+$ [client] uname -r
+6.8.0-59-generic
+[exit 0]
+
+$ [client] cat /sys/module/wireguard/srcversion
+9BD2B2AF854D86752147554
+[exit 0]
+
+$ [client] cat /sys/module/wireguard/version 2>/dev/null || true
+1.0.0
+[exit 0]
+
+$ [client] sha256sum /usr/local/bin/wg-zk-daemon 2>/dev/null | cut -d' ' -f1
+e03736c4e9c1475069e7f9b9a5a53102d866ae01b19abc5bf28074ab351d931b
+[exit 0]
+
+$ [client] ping -n -c 3 -W 2 192.168.100.1 >/dev/null; ping -6 -n -c 3 -W 5 fd57:475a:4b00::1 >/dev/null || true
+[exit 0]
+
+$ [gateway] head -1 /proc/stat; getconf CLK_TCK; date +%s.%N; awk '/^cpu/ {s += $8} END {print s}' /proc/schedstat
+cpu  1839 0 1997 503939 1125 0 47 2 0 0
+100
+1796287658.093269753
+48186865371
+[exit 0]
+
+$ [client] head -1 /proc/stat; getconf CLK_TCK; date +%s.%N; awk '/^cpu/ {s += $8} END {print s}' /proc/schedstat
+cpu  3276 0 3145 489929 1039 0 50 3 0 0
+100
+1796287658.505278652
+74936135182
+[exit 0]
+
+$ [gateway] head -1 /proc/stat; getconf CLK_TCK; date +%s.%N; awk '/^cpu/ {s += $8} END {print s}' /proc/schedstat
+cpu  1842 0 1999 505531 1125 0 47 2 0 0
+100
+1796287674.097939738
+48256523145
+[exit 0]
+
+$ [client] head -1 /proc/stat; getconf CLK_TCK; date +%s.%N; awk '/^cpu/ {s += $8} END {print s}' /proc/schedstat
+cpu  3278 0 3146 491522 1039 0 50 3 0 0
+100
+1796287674.503939640
+74997002764
+[exit 0]
+
+$ [gateway] head -1 /proc/stat; getconf CLK_TCK; date +%s.%N; awk '/^cpu/ {s += $8} END {print s}' /proc/schedstat
+cpu  1845 0 2011 516861 1125 0 50 2 0 0
+100
+1796287787.795137572
+48570293120
+[exit 0]
+
+$ [client] head -1 /proc/stat; getconf CLK_TCK; date +%s.%N; awk '/^cpu/ {s += $8} END {print s}' /proc/schedstat
+cpu  3339 0 3208 502744 1039 0 51 3 0 0
+100
+1796287788.265008610
+76423356134
+[exit 0]
+
+$ [gateway] mkdir -p /etc/systemd/journald.conf.d; printf '[Journal]\nRateLimitIntervalSec=0\n' > /etc/systemd/journald.conf.d/wgzk.conf; systemctl restart systemd-journald; GW_IP=192.168.100.1 bash /vagrant/vagrant/10-stock.sh gateway 
+==> stock wireguard loaded, srcversion 9BD2B2AF854D86752147554
+interface: wg0
+  public key: E8q11PfQu1qQCPZZRqk57zoySRSahMpZnU6Vlo2HLjc=
+  private key: (hidden)
+  listening port: 51921
+
+peer: Vp7dCVRRWTuqxiLvyryIt6GvaOjtWP3hHcXX6FJAa0E=
+  allowed ips: fd57:475a:4b00::2/128
+[exit 0]
+
+$ [client] mkdir -p /etc/systemd/journald.conf.d; printf '[Journal]\nRateLimitIntervalSec=0\n' > /etc/systemd/journald.conf.d/wgzk.conf; systemctl restart systemd-journald; GW_IP=192.168.100.1 bash /vagrant/vagrant/10-stock.sh client 
+==> stock wireguard loaded, srcversion 9BD2B2AF854D86752147554
+interface: wg0
+  public key: Vp7dCVRRWTuqxiLvyryIt6GvaOjtWP3hHcXX6FJAa0E=
+  private key: (hidden)
+  listening port: 53595
+
+peer: E8q11PfQu1qQCPZZRqk57zoySRSahMpZnU6Vlo2HLjc=
+  endpoint: 192.168.100.1:51921
+  allowed ips: fd57:475a:4b00::/64
+[exit 0]
+
+$ [gateway] uname -r
+6.8.0-59-generic
+[exit 0]
+
+$ [gateway] cat /sys/module/wireguard/srcversion
+9BD2B2AF854D86752147554
+[exit 0]
+
+$ [gateway] cat /sys/module/wireguard/version 2>/dev/null || true
+1.0.0
+[exit 0]
+
+$ [gateway] sha256sum /usr/local/bin/wg-zk-daemon 2>/dev/null | cut -d' ' -f1
+e03736c4e9c1475069e7f9b9a5a53102d866ae01b19abc5bf28074ab351d931b
+[exit 0]
+
+$ [client] uname -r
+6.8.0-59-generic
+[exit 0]
+
+$ [client] cat /sys/module/wireguard/srcversion
+9BD2B2AF854D86752147554
+[exit 0]
+
+$ [client] cat /sys/module/wireguard/version 2>/dev/null || true
+1.0.0
+[exit 0]
+
+$ [client] sha256sum /usr/local/bin/wg-zk-daemon 2>/dev/null | cut -d' ' -f1
+e03736c4e9c1475069e7f9b9a5a53102d866ae01b19abc5bf28074ab351d931b
+[exit 0]
+
+$ [client] ping -n -c 3 -W 2 192.168.100.1 >/dev/null; ping -6 -n -c 3 -W 5 fd57:475a:4b00::1 >/dev/null || true
+[exit 0]
+
+$ [gateway] head -1 /proc/stat; getconf CLK_TCK; date +%s.%N; awk '/^cpu/ {s += $8} END {print s}' /proc/schedstat
+cpu  2027 0 2165 566634 1249 0 56 3 0 0
+100
+1796288291.447555483
+52813960049
+[exit 0]
+
+$ [client] head -1 /proc/stat; getconf CLK_TCK; date +%s.%N; awk '/^cpu/ {s += $8} END {print s}' /proc/schedstat
+cpu  3709 0 3519 552126 1172 0 56 3 0 0
+100
+1796288291.869583994
+84389523313
+[exit 0]
+
+$ [gateway] head -1 /proc/stat; getconf CLK_TCK; date +%s.%N; awk '/^cpu/ {s += $8} END {print s}' /proc/schedstat
+cpu  2029 0 2166 568224 1249 0 56 3 0 0
+100
+1796288307.417369805
+52875522400
+[exit 0]
+
+$ [client] head -1 /proc/stat; getconf CLK_TCK; date +%s.%N; awk '/^cpu/ {s += $8} END {print s}' /proc/schedstat
+cpu  3712 0 3520 553714 1172 0 56 3 0 0
+100
+1796288307.815612124
+84450107167
+[exit 0]
+
+$ [gateway] head -1 /proc/stat; getconf CLK_TCK; date +%s.%N; awk '/^cpu/ {s += $8} END {print s}' /proc/schedstat
+cpu  2032 0 2175 579538 1249 0 59 3 0 0
+100
+1796288420.948268750
+53186772125
+[exit 0]
+
+$ [client] head -1 /proc/stat; getconf CLK_TCK; date +%s.%N; awk '/^cpu/ {s += $8} END {print s}' /proc/schedstat
+cpu  3774 0 3580 564917 1172 0 58 3 0 0
+100
+1796288421.370411002
+85860437852
+[exit 0]
+
+$ [gateway] mkdir -p /etc/systemd/journald.conf.d; printf '[Journal]\nRateLimitIntervalSec=0\n' > /etc/systemd/journald.conf.d/wgzk.conf; systemctl restart systemd-journald; GW_IP=192.168.100.1 bash /vagrant/vagrant/10-stock.sh gateway 
+==> stock wireguard loaded, srcversion 9BD2B2AF854D86752147554
+interface: wg0
+  public key: E8q11PfQu1qQCPZZRqk57zoySRSahMpZnU6Vlo2HLjc=
+  private key: (hidden)
+  listening port: 51921
+
+peer: Vp7dCVRRWTuqxiLvyryIt6GvaOjtWP3hHcXX6FJAa0E=
+  allowed ips: fd57:475a:4b00::2/128
+[exit 0]
+
+$ [client] mkdir -p /etc/systemd/journald.conf.d; printf '[Journal]\nRateLimitIntervalSec=0\n' > /etc/systemd/journald.conf.d/wgzk.conf; systemctl restart systemd-journald; GW_IP=192.168.100.1 bash /vagrant/vagrant/10-stock.sh client 
+==> stock wireguard loaded, srcversion 9BD2B2AF854D86752147554
+interface: wg0
+  public key: Vp7dCVRRWTuqxiLvyryIt6GvaOjtWP3hHcXX6FJAa0E=
+  private key: (hidden)
+  listening port: 59078
+
+peer: E8q11PfQu1qQCPZZRqk57zoySRSahMpZnU6Vlo2HLjc=
+  endpoint: 192.168.100.1:51921
+  allowed ips: fd57:475a:4b00::/64
+[exit 0]
+
+$ [gateway] uname -r
+6.8.0-59-generic
+[exit 0]
+
+$ [gateway] cat /sys/module/wireguard/srcversion
+9BD2B2AF854D86752147554
+[exit 0]
+
+$ [gateway] cat /sys/module/wireguard/version 2>/dev/null || true
+1.0.0
+[exit 0]
+
+$ [gateway] sha256sum /usr/local/bin/wg-zk-daemon 2>/dev/null | cut -d' ' -f1
+e03736c4e9c1475069e7f9b9a5a53102d866ae01b19abc5bf28074ab351d931b
+[exit 0]
+
+$ [client] uname -r
+6.8.0-59-generic
+[exit 0]
+
+$ [client] cat /sys/module/wireguard/srcversion
+9BD2B2AF854D86752147554
+[exit 0]
+
+$ [client] cat /sys/module/wireguard/version 2>/dev/null || true
+1.0.0
+[exit 0]
+
+$ [client] sha256sum /usr/local/bin/wg-zk-daemon 2>/dev/null | cut -d' ' -f1
+e03736c4e9c1475069e7f9b9a5a53102d866ae01b19abc5bf28074ab351d931b
+[exit 0]
+
+$ [client] ping -n -c 3 -W 2 192.168.100.1 >/dev/null; ping -6 -n -c 3 -W 5 fd57:475a:4b00::1 >/dev/null || true
+[exit 0]
+
+$ [gateway] head -1 /proc/stat; getconf CLK_TCK; date +%s.%N; awk '/^cpu/ {s += $8} END {print s}' /proc/schedstat
+cpu  2207 0 2317 629050 1371 0 65 3 0 0
+100
+1796288921.877307080
+57335677155
+[exit 0]
+
+$ [client] head -1 /proc/stat; getconf CLK_TCK; date +%s.%N; awk '/^cpu/ {s += $8} END {print s}' /proc/schedstat
+cpu  4152 0 3891 614039 1286 0 64 3 0 0
+100
+1796288922.287990850
+93908748801
+[exit 0]
+
+$ [gateway] head -1 /proc/stat; getconf CLK_TCK; date +%s.%N; awk '/^cpu/ {s += $8} END {print s}' /proc/schedstat
+cpu  2210 0 2319 630657 1371 0 65 3 0 0
+100
+1796288938.020422125
+57399806901
+[exit 0]
+
+$ [client] head -1 /proc/stat; getconf CLK_TCK; date +%s.%N; awk '/^cpu/ {s += $8} END {print s}' /proc/schedstat
+cpu  4154 0 3893 615645 1286 0 64 3 0 0
+100
+1796288938.422486595
+93972686443
+[exit 0]
+
+$ [gateway] head -1 /proc/stat; getconf CLK_TCK; date +%s.%N; awk '/^cpu/ {s += $8} END {print s}' /proc/schedstat
+cpu  2214 0 2329 641988 1371 0 66 3 0 0
+100
+1796289051.725424664
+57713010574
+[exit 0]
+
+$ [client] head -1 /proc/stat; getconf CLK_TCK; date +%s.%N; awk '/^cpu/ {s += $8} END {print s}' /proc/schedstat
+cpu  4215 0 3950 626864 1286 0 65 3 0 0
+100
+1796289052.117827404
+95370528019
+[exit 0]
+
+$ [gateway] mkdir -p /etc/systemd/journald.conf.d; printf '[Journal]\nRateLimitIntervalSec=0\n' > /etc/systemd/journald.conf.d/wgzk.conf; systemctl restart systemd-journald; GW_IP=192.168.100.1 bash /vagrant/vagrant/10-stock.sh gateway 
+==> stock wireguard loaded, srcversion 9BD2B2AF854D86752147554
+interface: wg0
+  public key: E8q11PfQu1qQCPZZRqk57zoySRSahMpZnU6Vlo2HLjc=
+  private key: (hidden)
+  listening port: 51921
+
+peer: Vp7dCVRRWTuqxiLvyryIt6GvaOjtWP3hHcXX6FJAa0E=
+  allowed ips: fd57:475a:4b00::2/128
+[exit 0]
+
+$ [client] mkdir -p /etc/systemd/journald.conf.d; printf '[Journal]\nRateLimitIntervalSec=0\n' > /etc/systemd/journald.conf.d/wgzk.conf; systemctl restart systemd-journald; GW_IP=192.168.100.1 bash /vagrant/vagrant/10-stock.sh client 
+==> stock wireguard loaded, srcversion 9BD2B2AF854D86752147554
+interface: wg0
+  public key: Vp7dCVRRWTuqxiLvyryIt6GvaOjtWP3hHcXX6FJAa0E=
+  private key: (hidden)
+  listening port: 34169
+
+peer: E8q11PfQu1qQCPZZRqk57zoySRSahMpZnU6Vlo2HLjc=
+  endpoint: 192.168.100.1:51921
+  allowed ips: fd57:475a:4b00::/64
+[exit 0]
+
+$ [gateway] uname -r
+6.8.0-59-generic
+[exit 0]
+
+$ [gateway] cat /sys/module/wireguard/srcversion
+9BD2B2AF854D86752147554
+[exit 0]
+
+$ [gateway] cat /sys/module/wireguard/version 2>/dev/null || true
+1.0.0
+[exit 0]
+
+$ [gateway] sha256sum /usr/local/bin/wg-zk-daemon 2>/dev/null | cut -d' ' -f1
+e03736c4e9c1475069e7f9b9a5a53102d866ae01b19abc5bf28074ab351d931b
+[exit 0]
+
+$ [client] uname -r
+6.8.0-59-generic
+[exit 0]
+
+$ [client] cat /sys/module/wireguard/srcversion
+9BD2B2AF854D86752147554
+[exit 0]
+
+$ [client] cat /sys/module/wireguard/version 2>/dev/null || true
+1.0.0
+[exit 0]
+
+$ [client] sha256sum /usr/local/bin/wg-zk-daemon 2>/dev/null | cut -d' ' -f1
+e03736c4e9c1475069e7f9b9a5a53102d866ae01b19abc5bf28074ab351d931b
+[exit 0]
+
+$ [client] ping -n -c 3 -W 2 192.168.100.1 >/dev/null; ping -6 -n -c 3 -W 5 fd57:475a:4b00::1 >/dev/null || true
+[exit 0]
+
+$ [gateway] head -1 /proc/stat; getconf CLK_TCK; date +%s.%N; awk '/^cpu/ {s += $8} END {print s}' /proc/schedstat
+cpu  2392 0 2474 691603 1514 0 72 3 0 0
+100
+1796289553.941236662
+61906363825
+[exit 0]
+
+$ [client] head -1 /proc/stat; getconf CLK_TCK; date +%s.%N; awk '/^cpu/ {s += $8} END {print s}' /proc/schedstat
+cpu  4597 0 4255 676114 1414 0 71 4 0 0
+100
+1796289554.359823751
+103336611959
+[exit 0]
+
+$ [gateway] head -1 /proc/stat; getconf CLK_TCK; date +%s.%N; awk '/^cpu/ {s += $8} END {print s}' /proc/schedstat
+cpu  2395 0 2476 693192 1514 0 72 3 0 0
+100
+1796289569.889573195
+61966733053
+[exit 0]
+
+$ [client] head -1 /proc/stat; getconf CLK_TCK; date +%s.%N; awk '/^cpu/ {s += $8} END {print s}' /proc/schedstat
+cpu  4600 0 4256 677700 1414 0 71 4 0 0
+100
+1796289570.290025365
+103396243144
+[exit 0]
+
+$ [gateway] head -1 /proc/stat; getconf CLK_TCK; date +%s.%N; awk '/^cpu/ {s += $8} END {print s}' /proc/schedstat
+cpu  2398 0 2487 704553 1514 0 75 3 0 0
+100
+1796289683.894317215
+62267500420
+[exit 0]
+
+$ [client] head -1 /proc/stat; getconf CLK_TCK; date +%s.%N; awk '/^cpu/ {s += $8} END {print s}' /proc/schedstat
+cpu  4662 0 4317 688952 1414 0 71 4 0 0
+100
+1796289684.290778452
+104776614929
+[exit 0]
+
+$ [gateway] mkdir -p /etc/systemd/journald.conf.d; printf '[Journal]\nRateLimitIntervalSec=0\n' > /etc/systemd/journald.conf.d/wgzk.conf; systemctl restart systemd-journald; GW_IP=192.168.100.1 bash /vagrant/vagrant/10-stock.sh gateway 
+==> stock wireguard loaded, srcversion 9BD2B2AF854D86752147554
+interface: wg0
+  public key: E8q11PfQu1qQCPZZRqk57zoySRSahMpZnU6Vlo2HLjc=
+  private key: (hidden)
+  listening port: 51921
+
+peer: Vp7dCVRRWTuqxiLvyryIt6GvaOjtWP3hHcXX6FJAa0E=
+  allowed ips: fd57:475a:4b00::2/128
+[exit 0]
+
+$ [client] mkdir -p /etc/systemd/journald.conf.d; printf '[Journal]\nRateLimitIntervalSec=0\n' > /etc/systemd/journald.conf.d/wgzk.conf; systemctl restart systemd-journald; GW_IP=192.168.100.1 bash /vagrant/vagrant/10-stock.sh client 
+==> stock wireguard loaded, srcversion 9BD2B2AF854D86752147554
+interface: wg0
+  public key: Vp7dCVRRWTuqxiLvyryIt6GvaOjtWP3hHcXX6FJAa0E=
+  private key: (hidden)
+  listening port: 46761
+
+peer: E8q11PfQu1qQCPZZRqk57zoySRSahMpZnU6Vlo2HLjc=
+  endpoint: 192.168.100.1:51921
+  allowed ips: fd57:475a:4b00::/64
+[exit 0]
+
+$ [gateway] uname -r
+6.8.0-59-generic
+[exit 0]
+
+$ [gateway] cat /sys/module/wireguard/srcversion
+9BD2B2AF854D86752147554
+[exit 0]
+
+$ [gateway] cat /sys/module/wireguard/version 2>/dev/null || true
+1.0.0
+[exit 0]
+
+$ [gateway] sha256sum /usr/local/bin/wg-zk-daemon 2>/dev/null | cut -d' ' -f1
+e03736c4e9c1475069e7f9b9a5a53102d866ae01b19abc5bf28074ab351d931b
+[exit 0]
+
+$ [client] uname -r
+6.8.0-59-generic
+[exit 0]
+
+$ [client] cat /sys/module/wireguard/srcversion
+9BD2B2AF854D86752147554
+[exit 0]
+
+$ [client] cat /sys/module/wireguard/version 2>/dev/null || true
+1.0.0
+[exit 0]
+
+$ [client] sha256sum /usr/local/bin/wg-zk-daemon 2>/dev/null | cut -d' ' -f1
+e03736c4e9c1475069e7f9b9a5a53102d866ae01b19abc5bf28074ab351d931b
+[exit 0]
+
+$ [client] ping -n -c 3 -W 2 192.168.100.1 >/dev/null; ping -6 -n -c 3 -W 5 fd57:475a:4b00::1 >/dev/null || true
+[exit 0]
+
+$ [gateway] head -1 /proc/stat; getconf CLK_TCK; date +%s.%N; awk '/^cpu/ {s += $8} END {print s}' /proc/schedstat
+cpu  2579 0 2624 754135 1660 0 81 3 0 0
+100
+1796290185.738026186
+66413305257
+[exit 0]
+
+$ [client] head -1 /proc/stat; getconf CLK_TCK; date +%s.%N; awk '/^cpu/ {s += $8} END {print s}' /proc/schedstat
+cpu  5024 0 4628 738156 1568 0 77 4 0 0
+100
+1796290186.132017501
+112550617585
+[exit 0]
+
+$ [gateway] head -1 /proc/stat; getconf CLK_TCK; date +%s.%N; awk '/^cpu/ {s += $8} END {print s}' /proc/schedstat
+cpu  2582 0 2626 755721 1660 0 81 3 0 0
+100
+1796290201.672138684
+66477010590
+[exit 0]
+
+$ [client] head -1 /proc/stat; getconf CLK_TCK; date +%s.%N; awk '/^cpu/ {s += $8} END {print s}' /proc/schedstat
+cpu  5027 0 4630 739742 1568 0 77 4 0 0
+100
+1796290202.071149957
+112619088211
+[exit 0]
+
+$ [gateway] head -1 /proc/stat; getconf CLK_TCK; date +%s.%N; awk '/^cpu/ {s += $8} END {print s}' /proc/schedstat
+cpu  2585 0 2635 767083 1660 0 84 4 0 0
+100
+1796290315.685320258
+66791641984
+[exit 0]
+
+$ [client] head -1 /proc/stat; getconf CLK_TCK; date +%s.%N; awk '/^cpu/ {s += $8} END {print s}' /proc/schedstat
+cpu  5095 0 4683 750987 1568 0 78 4 0 0
+100
+1796290316.097637685
+114078478982
+[exit 0]

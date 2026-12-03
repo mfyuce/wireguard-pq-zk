@@ -1,0 +1,148 @@
+
+$ [gateway] install -m 755 /vagrant/bench/acceptance/wgzk_probe.py /usr/local/bin/wgzk_probe.py; mkdir -p /etc/systemd/journald.conf.d; printf '[Journal]\nRateLimitIntervalSec=0\n' > /etc/systemd/journald.conf.d/wgzk.conf; systemctl restart systemd-journald; rm -rf /etc/systemd/system/wgzk.service.d /etc/wgzk-test.env; pkill tcpdump; bash /vagrant/vagrant/02-load-module.sh && WGZK_VARIANT=zk-pq1024 bash /vagrant/vagrant/03-gateway.sh
+==> Kernel: 6.8.0-59-generic
+==> insmod OK
+==> lsmod:
+wireguard             135168  0
+curve25519_x86_64      36864  1 wireguard
+libcurve25519_generic    45056  2 curve25519_x86_64,wireguard
+ip6_udp_tunnel         16384  1 wireguard
+udp_tunnel             32768  1 wireguard
+libchacha20poly1305    20480  1 wireguard
+==> wireguard.ko loaded OK — wgzk genl registered
+active
+==> wgzk daemon running (gateway, zk-pq1024, epoch 1)
+interface: wg1r
+  public key: E8q11PfQu1qQCPZZRqk57zoySRSahMpZnU6Vlo2HLjc=
+  private key: (hidden)
+  listening port: 51921
+[exit 0]
+
+$ [gateway] iptables -D INPUT -p udp --dport 51921 -j DROP 2>/dev/null; true
+[exit 0]
+
+$ [client] install -m 755 /vagrant/bench/acceptance/wgzk_probe.py /usr/local/bin/wgzk_probe.py; mkdir -p /etc/systemd/journald.conf.d; printf '[Journal]\nRateLimitIntervalSec=0\n' > /etc/systemd/journald.conf.d/wgzk.conf; systemctl restart systemd-journald; rm -rf /etc/systemd/system/wgzk.service.d /etc/wgzk-test.env; bash /vagrant/vagrant/02-load-module.sh && PEER_IP=192.168.100.1 WGZK_VARIANT=zk-pq1024 bash /vagrant/vagrant/03-client.sh
+==> Kernel: 6.8.0-59-generic
+==> insmod OK
+==> lsmod:
+wireguard             135168  0
+curve25519_x86_64      36864  1 wireguard
+libcurve25519_generic    45056  2 curve25519_x86_64,wireguard
+ip6_udp_tunnel         16384  1 wireguard
+udp_tunnel             32768  1 wireguard
+libchacha20poly1305    20480  1 wireguard
+==> wireguard.ko loaded OK — wgzk genl registered
+public_key=xlgZT+4JRrBKicizhLOnScqLYcjzbnM2Kvyrx5qVSCs=
+address=fd57:475a:4b00:0:b5e1:df4a:88da:1e40
+active
+==> wgzk daemon running (client, zk-pq1024, epoch 1)
+interface: wg1l
+  public key: xlgZT+4JRrBKicizhLOnScqLYcjzbnM2Kvyrx5qVSCs=
+  private key: (hidden)
+  listening port: 55626
+
+peer: E8q11PfQu1qQCPZZRqk57zoySRSahMpZnU6Vlo2HLjc=
+  endpoint: 192.168.100.1:51921
+  allowed ips: fd57:475a:4b00::/64
+[exit 0]
+
+$ [gateway] cat /sys/kernel/debug/wgzk/stats
+pending 0
+proof_requests 0
+proofs_set 0
+deferred 0
+refused_full 0
+undecryptable 0
+accepted 0
+refused_handshake 0
+rejected 0
+expired 0
+late_verdict 0
+legacy_dropped 0
+[exit 0]
+
+$ [client] cat /sys/kernel/debug/wgzk/stats
+pending 0
+proof_requests 0
+proofs_set 0
+deferred 0
+refused_full 0
+undecryptable 0
+accepted 0
+refused_handshake 0
+rejected 0
+expired 0
+late_verdict 0
+legacy_dropped 0
+[exit 0]
+
+$ [gateway] wg show wg1r allowed-ips
+[exit 0]
+
+$ [gateway] journalctl -u wgzk -n 1 --show-cursor -o cat --no-pager | tail -1
+-- cursor: s=409a867a63a4460ab83c0c9a7f903506;i=1f81;b=a27444bf6d2c4989a08b00679012a4ad;m=1f0ecd3d7;t=661b7908b534e;x=32a50cbf23bb42a4
+[exit 0]
+
+$ [client] journalctl -u wgzk -n 1 --show-cursor -o cat --no-pager | tail -1
+-- cursor: s=7cbe228f039e4264852b3fa46e8a8cce;i=16f3;b=d0e99aaf4511488d8b601275a6dbfcc4;m=1ea687146;t=661b790d5e776;x=7818aa2179503495
+[exit 0]
+
+$ [client] wg show wg1l public-key
+xlgZT+4JRrBKicizhLOnScqLYcjzbnM2Kvyrx5qVSCs=
+[exit 0]
+
+$ [client] ping -6 -c 1 -W 2 fd57:475a:4b00::1
+PING fd57:475a:4b00::1(fd57:475a:4b00::1) 56 data bytes
+64 bytes from fd57:475a:4b00::1: icmp_seq=1 ttl=64 time=4.13 ms
+
+--- fd57:475a:4b00::1 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 4.128/4.128/4.128/0.000 ms
+[exit 0]
+
+$ [gateway] cat /sys/kernel/debug/wgzk/stats
+pending 0
+proof_requests 0
+proofs_set 0
+deferred 1
+refused_full 0
+undecryptable 0
+accepted 1
+refused_handshake 0
+rejected 0
+expired 0
+late_verdict 0
+legacy_dropped 0
+[exit 0]
+
+$ [client] cat /sys/kernel/debug/wgzk/stats
+pending 0
+proof_requests 1
+proofs_set 1
+deferred 0
+refused_full 0
+undecryptable 0
+accepted 0
+refused_handshake 0
+rejected 0
+expired 0
+late_verdict 0
+legacy_dropped 0
+[exit 0]
+
+$ [gateway] wg show wg1r allowed-ips
+xlgZT+4JRrBKicizhLOnScqLYcjzbnM2Kvyrx5qVSCs=	fd57:475a:4b00:0:b5e1:df4a:88da:1e40/128
+[exit 0]
+
+$ [gateway] journalctl -u wgzk -o cat --no-pager --after-cursor='s=409a867a63a4460ab83c0c9a7f903506;i=1f81;b=a27444bf6d2c4989a08b00679012a4ad;m=1f0ecd3d7;t=661b7908b534e;x=32a50cbf23bb42a4'
+[mlkem_channel] ciphertext buffered token=1499544051 nonce_prefix=a229ede2
+[timing] side=gateway pending_id=1 token=1499544051 nonce_prefix=a229ede2 result=ok wait_ct_us=1 verify_us=173 decap_us=143 peer_us=140 total_us=570
+[exit 0]
+
+$ [client] journalctl -u wgzk -o cat --no-pager --after-cursor='s=7cbe228f039e4264852b3fa46e8a8cce;i=16f3;b=d0e99aaf4511488d8b601275a6dbfcc4;m=1ea687146;t=661b790d5e776;x=7818aa2179503495'
+[timing] side=client token=1499544051 nonce_prefix=a229ede2 result=ok zk_us=105 encap_us=135 tls_us=1680 write_us=30 psk_us=195 tail_us=1 total_us=2243
+[exit 0]
+
+$ [gateway] wg show wg1r preshared-keys | grep -c -v '(none)'
+1
+[exit 0]

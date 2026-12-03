@@ -1,0 +1,111 @@
+
+$ [gateway] install -m 755 /vagrant/bench/acceptance/wgzk_probe.py /usr/local/bin/wgzk_probe.py; mkdir -p /etc/systemd/journald.conf.d; printf '[Journal]\nRateLimitIntervalSec=0\n' > /etc/systemd/journald.conf.d/wgzk.conf; systemctl restart systemd-journald; rm -rf /etc/systemd/system/wgzk.service.d /etc/wgzk-test.env; pkill tcpdump; bash /vagrant/vagrant/02-load-module.sh && WGZK_VARIANT=zk-pq1024 bash /vagrant/vagrant/03-gateway.sh
+==> Kernel: 6.8.0-59-generic
+==> insmod OK
+==> lsmod:
+wireguard             135168  0
+curve25519_x86_64      36864  1 wireguard
+libcurve25519_generic    45056  2 curve25519_x86_64,wireguard
+ip6_udp_tunnel         16384  1 wireguard
+udp_tunnel             32768  1 wireguard
+libchacha20poly1305    20480  1 wireguard
+==> wireguard.ko loaded OK — wgzk genl registered
+active
+==> wgzk daemon running (gateway, zk-pq1024, epoch 1)
+interface: wg1r
+  public key: E8q11PfQu1qQCPZZRqk57zoySRSahMpZnU6Vlo2HLjc=
+  private key: (hidden)
+  listening port: 51921
+[exit 0]
+
+$ [gateway] iptables -D INPUT -p udp --dport 51921 -j DROP 2>/dev/null; true
+[exit 0]
+
+$ [client] install -m 755 /vagrant/bench/acceptance/wgzk_probe.py /usr/local/bin/wgzk_probe.py; mkdir -p /etc/systemd/journald.conf.d; printf '[Journal]\nRateLimitIntervalSec=0\n' > /etc/systemd/journald.conf.d/wgzk.conf; systemctl restart systemd-journald; rm -rf /etc/systemd/system/wgzk.service.d /etc/wgzk-test.env; bash /vagrant/vagrant/02-load-module.sh && PEER_IP=192.168.100.1 WGZK_VARIANT=zk-pq1024 bash /vagrant/vagrant/03-client.sh
+==> Kernel: 6.8.0-59-generic
+==> insmod OK
+==> lsmod:
+wireguard             135168  0
+curve25519_x86_64      36864  1 wireguard
+libcurve25519_generic    45056  2 curve25519_x86_64,wireguard
+ip6_udp_tunnel         16384  1 wireguard
+udp_tunnel             32768  1 wireguard
+libchacha20poly1305    20480  1 wireguard
+==> wireguard.ko loaded OK — wgzk genl registered
+public_key=69Jo4cFXIhYlnJ24oSy0CPYt36o6UVAtlvBC2rcZUBw=
+address=fd57:475a:4b00:0:62da:7430:b70b:6c8b
+active
+==> wgzk daemon running (client, zk-pq1024, epoch 1)
+interface: wg1l
+  public key: 69Jo4cFXIhYlnJ24oSy0CPYt36o6UVAtlvBC2rcZUBw=
+  private key: (hidden)
+  listening port: 46112
+
+peer: E8q11PfQu1qQCPZZRqk57zoySRSahMpZnU6Vlo2HLjc=
+  endpoint: 192.168.100.1:51921
+  allowed ips: fd57:475a:4b00::/64
+[exit 0]
+
+$ [gateway] journalctl -u wgzk -n 1 --show-cursor -o cat --no-pager | tail -1
+-- cursor: s=409a867a63a4460ab83c0c9a7f903506;i=1fd2;b=a27444bf6d2c4989a08b00679012a4ad;m=1f2c9d672;t=661b7926855e9;x=646e17cf7ed57905
+[exit 0]
+
+$ [gateway] (timeout 12 tcpdump -ni wgtest0 -w /tmp/tls.pcap 'tcp port 51821' >/dev/null 2>&1 </dev/null &) ; sleep 1
+[exit 0]
+
+$ [client] wg show wg1l public-key
+69Jo4cFXIhYlnJ24oSy0CPYt36o6UVAtlvBC2rcZUBw=
+[exit 0]
+
+$ [client] ping -6 -c 1 -W 2 fd57:475a:4b00::1
+PING fd57:475a:4b00::1(fd57:475a:4b00::1) 56 data bytes
+64 bytes from fd57:475a:4b00::1: icmp_seq=1 ttl=64 time=5.60 ms
+
+--- fd57:475a:4b00::1 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 5.600/5.600/5.600/0.000 ms
+[exit 0]
+
+$ [client] wg-zk-daemon new-connection --iface wg1l >/dev/null
+[exit 0]
+
+$ [client] wg show wg1l public-key
+gN8cDW1foXPYbds4zIIu3m1pVtXOlESKeDOLmLvu0QU=
+[exit 0]
+
+$ [client] ping -6 -c 1 -W 2 fd57:475a:4b00::1
+PING fd57:475a:4b00::1(fd57:475a:4b00::1) 56 data bytes
+64 bytes from fd57:475a:4b00::1: icmp_seq=1 ttl=64 time=4.50 ms
+
+--- fd57:475a:4b00::1 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 4.502/4.502/4.502/0.000 ms
+[exit 0]
+
+$ [gateway] pkill tcpdump; sleep 0.5; true
+[exit 0]
+
+$ [gateway] wg show wg1r allowed-ips
+69Jo4cFXIhYlnJ24oSy0CPYt36o6UVAtlvBC2rcZUBw=	fd57:475a:4b00:0:62da:7430:b70b:6c8b/128
+gN8cDW1foXPYbds4zIIu3m1pVtXOlESKeDOLmLvu0QU=	fd57:475a:4b00:0:d886:1da9:5b10:1a8f/128
+[exit 0]
+
+$ [gateway] wg show wg1r preshared-keys | awk '{print $2}' | sort -u | wc -l
+2
+[exit 0]
+
+$ [gateway] wg show wg1r endpoints | awk '{print $2}'
+192.168.100.2:46112
+192.168.100.2:57940
+[exit 0]
+
+$ [gateway] tcpdump -nr /tmp/tls.pcap 'tcp[tcpflags] & (tcp-syn|tcp-ack) == tcp-syn' 2>/dev/null | awk '{print $3}' | sort -u | wc -l
+2
+[exit 0]
+
+$ [gateway] journalctl -u wgzk -o cat --no-pager --after-cursor='s=409a867a63a4460ab83c0c9a7f903506;i=1fd2;b=a27444bf6d2c4989a08b00679012a4ad;m=1f2c9d672;t=661b7926855e9;x=646e17cf7ed57905'
+[mlkem_channel] ciphertext buffered token=1056227815 nonce_prefix=b6998e79
+[timing] side=gateway pending_id=1 token=1056227815 nonce_prefix=b6998e79 result=ok wait_ct_us=2 verify_us=463 decap_us=246 peer_us=133 total_us=882
+[mlkem_channel] ciphertext buffered token=3707628209 nonce_prefix=f892a798
+[timing] side=gateway pending_id=2 token=3707628209 nonce_prefix=f892a798 result=ok wait_ct_us=2 verify_us=87 decap_us=130 peer_us=77 total_us=393
+[exit 0]
