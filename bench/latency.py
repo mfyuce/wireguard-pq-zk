@@ -10,6 +10,8 @@ Systems:
     wireguard-psk     the same with a preshared key on both sides
     wgzk-zk           this design, authorization only, new connection per trial
     wgzk-zkpq         this design with ML-KEM, new connection per trial
+    wgzk-zkpq1024     as wgzk-zkpq with ML-KEM-1024 in place of ML-KEM-768 (daemon
+                      built with the feature mlkem1024)
     wgzk-zk-rekey     as wgzk-zk, but every trial is a handshake inside one connection
     wgzk-zkpq-rekey   as wgzk-zkpq, likewise
     rosenpass         Rosenpass (official release) on WireGuard as shipped; every trial is a
@@ -67,6 +69,7 @@ SYSTEMS = {
     "wireguard-psk":   {"kind": "wireguard", "iface": "wg0", "psk": True},
     "wgzk-zk":         {"kind": "wgzk", "iface": "wg1l", "variant": "zk-only"},
     "wgzk-zkpq":       {"kind": "wgzk", "iface": "wg1l", "variant": "zk-pq"},
+    "wgzk-zkpq1024":   {"kind": "wgzk", "iface": "wg1l", "variant": "zk-pq1024"},
     "wgzk-zk-rekey":   {"kind": "wgzk-rekey", "iface": "wg1l", "variant": "zk-only"},
     "wgzk-zkpq-rekey": {"kind": "wgzk-rekey", "iface": "wg1l", "variant": "zk-pq"},
     "rosenpass":       {"kind": "rosenpass", "iface": "rosenpass0"},

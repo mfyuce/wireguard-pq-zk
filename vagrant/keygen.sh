@@ -6,6 +6,7 @@ set -euo pipefail
 KEYS_DIR="$(dirname "$0")/keys"
 GENPK="$(dirname "$0")/artifacts/gen-pk"
 GENMLKEM="$(dirname "$0")/artifacts/gen-mlkem"
+GENMLKEM1024="$(dirname "$0")/artifacts/gen-mlkem-1024"
 
 mkdir -p "$KEYS_DIR"
 
@@ -13,6 +14,10 @@ mkdir -p "$KEYS_DIR"
 if [ -f "$KEYS_DIR/public_right" ] && [ -f "$KEYS_DIR/public_left" ] && \
    [ -f "$KEYS_DIR/zk.env" ] && [ -f "$KEYS_DIR/mlkem.env" ]; then
     echo "==> Keys already exist, skipping keygen."
+    if [ -x "$GENMLKEM1024" ] && [ ! -f "$KEYS_DIR/mlkem1024.env" ]; then
+        (umask 077; "$GENMLKEM1024" > "$KEYS_DIR/mlkem1024.env")
+        echo "==> ML-KEM-1024 keypair + TLS cert added (mlkem1024.env)"
+    fi
     exit 0
 fi
 
@@ -44,4 +49,8 @@ MLKEM_EK_PREVIEW=$(grep "^MLKEM_EK=" "$KEYS_DIR/mlkem.env" | cut -d= -f2 | head 
 MLKEM_FP=$(grep "^MLKEM_CERT_FP=" "$KEYS_DIR/mlkem.env" | cut -d= -f2)
 echo "    ML-KEM EK (first 16 bytes): ${MLKEM_EK_PREVIEW}..."
 echo "    TLS cert fingerprint: $MLKEM_FP"
+if [ -x "$GENMLKEM1024" ]; then
+    echo "==> Generating ML-KEM-1024 keypair + TLS cert (variant zk-pq1024)..."
+    "$GENMLKEM1024" > "$KEYS_DIR/mlkem1024.env"
+fi
 echo "==> Keys ready in $KEYS_DIR"

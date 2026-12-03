@@ -14,6 +14,9 @@ per test. The exit status is 0 only if no test failed.
 
 A test that needs the daemon built with the feature "fault-injection" is
 reported as skipped when that build is not installed in the client machine.
+
+With --pq-variant zk-pq1024 every test of the variant zk-pq runs with ML-KEM-1024
+(daemon and fault build with the feature mlkem1024, keys of mlkem1024.env).
 """
 
 import argparse
@@ -41,6 +44,7 @@ TUNNEL_NET = "fd57:475a:4b00::/64"
 IF_GW = "wg1r"
 IF_CL = "wg1l"
 PROBE = "python3 /usr/local/bin/wgzk_probe.py"
+PQ_VARIANT = "zk-pq"
 # Test tools and logging of a machine: the probe where every user can read it,
 # and a journal that drops no line of a flood.
 TOOLS = ("install -m 755 /vagrant/bench/acceptance/wgzk_probe.py /usr/local/bin/wgzk_probe.py; "
@@ -93,6 +97,8 @@ class Rig:
 
     # ── state ────────────────────────────────────────────────────────────────
     def provision(self, variant):
+        if variant == "zk-pq":
+            variant = PQ_VARIANT
         self.must("gateway", TOOLS + "rm -rf /etc/systemd/system/wgzk.service.d /etc/wgzk-test.env; "
                   "pkill tcpdump; bash /vagrant/vagrant/02-load-module.sh && "
                   f"WGZK_VARIANT={variant} bash /vagrant/vagrant/03-gateway.sh")
@@ -793,7 +799,13 @@ def main():
     ap.add_argument("tests", nargs="*", help="test ids; default: all")
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--skip-slow", action="store_true")
+    ap.add_argument("--pq-variant", default="zk-pq", choices=["zk-pq", "zk-pq1024"],
+                    help="what the tests of the variant zk-pq run: ML-KEM-768 or ML-KEM-1024")
     a = ap.parse_args()
+    global PQ_VARIANT, PROBE
+    PQ_VARIANT = a.pq_variant
+    if PQ_VARIANT == "zk-pq1024":
+        PROBE = "WGZK_CT_LEN=1568 " + PROBE
     if a.list:
         for x in TESTS:
             print(f"{x['id']:22} {x['variant']:8} {x['area']:16} {x['claim']}")
@@ -826,7 +838,7 @@ def main():
             except Exception as e:  # a broken test is a failed test
                 error = f"{type(e).__name__}: {e}"
             rig.log = None
-        r = {"id": x["id"], "area": x["area"], "variant": x["variant"], "claim": x["claim"], "status": status,
+        r = {"id": x["id"], "area": x["area"], "variant": PQ_VARIANT if x["variant"] == "zk-pq" else x["variant"], "claim": x["claim"], "status": status,
              "error": error, "seconds": round(time.time() - started, 1), "checks": t.checks}
         results.append(r)
         failed = [c["check"] for c in t.checks if not c["ok"]]

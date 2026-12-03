@@ -36,7 +36,8 @@ OFF_S = 148
 OFF_NONCE = 180
 OFF_MAC1 = 212
 OFF_MAC2 = 228
-SIDE_MSG_LEN = 4 + 32 + 1088
+# Ciphertext length: 1088 (ML-KEM-768) unless WGZK_CT_LEN says otherwise (1568 for ML-KEM-1024).
+SIDE_MSG_LEN = 4 + 32 + int(os.environ.get("WGZK_CT_LEN", "1088"))
 
 # Generic netlink
 NETLINK_GENERIC = 16

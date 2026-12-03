@@ -10,3 +10,8 @@ sha2      = "0.10.9"
 hex       = "0.4.3"
 rcgen     = "0.13"
 anyhow    = "1.0.99"
+
+[features]
+default = []
+# ML-KEM-1024 keys instead of ML-KEM-768 (pair with wg-zk-daemon built with the same feature).
+mlkem1024 = []

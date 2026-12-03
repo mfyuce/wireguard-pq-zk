@@ -44,7 +44,7 @@ pub const H_CT_NONE: [u8; 32] = [0u8; 32];
 pub enum Mode {
     /// `0x01`: proof only.
     ZkOnly,
-    /// `0x02`: proof plus ML-KEM-768 pre-shared key.
+    /// `0x02`: proof plus ML-KEM pre-shared key (ML-KEM-768 by default).
     ZkPq,
 }
 

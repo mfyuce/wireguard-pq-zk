@@ -42,3 +42,5 @@ tokio = { version = "1.47.1", features = ["full", "test-util"] }
 default = []
 # Test builds only: a client that misbehaves in the way WGZK_FAULT selects (src/fault.rs).
 fault-injection = []
+# ML-KEM-1024 instead of the default ML-KEM-768 (src/mlkem.rs); both ends built alike.
+mlkem1024 = []

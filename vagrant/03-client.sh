@@ -8,7 +8,8 @@
 #
 # Environment:
 #   PEER_IP       address of the gateway on the test network
-#   WGZK_VARIANT  zk-pq (default) or zk-only
+#   WGZK_VARIANT  zk-pq (default), zk-only, or zk-pq1024 (ML-KEM-1024: the daemon
+#                 built with the feature mlkem1024 and the keys of mlkem1024.env)
 #   WGZK_EPOCH    credential epoch, default 1; must match the gateway
 set -euo pipefail
 
@@ -24,20 +25,23 @@ for f in public_right zk.env mlkem.env; do
     [ -f "$KEYS/$f" ] || { echo "ERROR: $KEYS/$f not found. Run: bash vagrant/keygen.sh"; exit 1; }
 done
 case "$VARIANT" in
-    zk-pq|zk-only) ;;
-    *) echo "ERROR: WGZK_VARIANT=$VARIANT, expected zk-pq or zk-only"; exit 1 ;;
+    zk-pq|zk-only) MLKEM_ENV="$KEYS/mlkem.env"; DAEMON_BIN=wg-zk-daemon; FAULT_BIN=wg-zk-daemon-fault ;;
+    zk-pq1024) MLKEM_ENV="$KEYS/mlkem1024.env"; DAEMON_BIN=wg-zk-daemon-1024; FAULT_BIN=wg-zk-daemon-fault-1024 ;;
+    *) echo "ERROR: WGZK_VARIANT=$VARIANT, expected zk-pq, zk-only or zk-pq1024"; exit 1 ;;
 esac
+[ -f "$MLKEM_ENV" ] || { echo "ERROR: $MLKEM_ENV not found. Run: bash vagrant/keygen.sh"; exit 1; }
 
 WGZK_SK_HEX=$(grep '^WGZK_SK_HEX=' "$KEYS/zk.env" | cut -d= -f2)
-MLKEM_EK=$(grep '^MLKEM_EK=' "$KEYS/mlkem.env" | cut -d= -f2)
-MLKEM_CERT_FP=$(grep '^MLKEM_CERT_FP=' "$KEYS/mlkem.env" | cut -d= -f2)
+MLKEM_EK=$(grep '^MLKEM_EK=' "$MLKEM_ENV" | cut -d= -f2)
+MLKEM_CERT_FP=$(grep '^MLKEM_CERT_FP=' "$MLKEM_ENV" | cut -d= -f2)
 
 systemctl stop wgzk 2>/dev/null || true
 ART="/vagrant/vagrant/artifacts"
-[ -f "$ART/wg-zk-daemon" ] || { echo "ERROR: $ART/wg-zk-daemon not found. Run: bash vagrant/build-artifacts.sh"; exit 1; }
-install -m 755 "$ART/wg-zk-daemon" /usr/local/bin/wg-zk-daemon
-if [ -f "$ART/wg-zk-daemon-fault" ]; then
-    install -m 755 "$ART/wg-zk-daemon-fault" /usr/local/bin/wg-zk-daemon-fault
+[ -f "$ART/$DAEMON_BIN" ] || { echo "ERROR: $ART/$DAEMON_BIN not found. Run: bash vagrant/build-artifacts.sh"; exit 1; }
+install -m 755 "$ART/$DAEMON_BIN" /usr/local/bin/wg-zk-daemon
+rm -f /usr/local/bin/wg-zk-daemon-fault
+if [ -f "$ART/$FAULT_BIN" ]; then
+    install -m 755 "$ART/$FAULT_BIN" /usr/local/bin/wg-zk-daemon-fault
 fi
 
 # ── WireGuard interface ───────────────────────────────────────────────────────

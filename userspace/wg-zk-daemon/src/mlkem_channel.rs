@@ -1,10 +1,10 @@
 //! Side channel of mode `0x02` (`docs/protocol-r1.md`, Sections 3.2 and 6.1): TLS 1.3 over
-//! TCP (default port 51821), client to gateway, one 1124-byte message per connection:
+//! TCP (default port 51821), client to gateway, one message of MSG_LEN bytes per connection (1124 with ML-KEM-768, 1604 with ML-KEM-1024):
 //!
 //! ```text
 //! [0..4]     token (u32 LE), correlation only
 //! [4..36]    session nonce, the key of the gateway's ciphertext buffer
-//! [36..1124] ML-KEM-768 ciphertext
+//! [36..MSG_LEN] ML-KEM ciphertext (CT_LEN bytes)
 //! ```
 //!
 //! The gateway sends nothing back. Both sides allow TLS 1.3 only; no client certificate, no
@@ -40,7 +40,7 @@ use tokio_rustls::{TlsAcceptor, TlsConnector};
 use crate::ctbuf::CtBuffer;
 use crate::mlkem::CT_LEN;
 
-pub const MSG_LEN: usize = 4 + 32 + CT_LEN; // 1124 bytes
+pub const MSG_LEN: usize = 4 + 32 + CT_LEN; // 1124 bytes (768), 1604 (1024)
 pub const DEFAULT_PORT: u16 = 51821;
 /// Fixed TLS server name (SNI) of every gateway.
 pub const SERVER_NAME: &str = "wgzk-gateway";

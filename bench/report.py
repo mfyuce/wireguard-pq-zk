@@ -18,7 +18,7 @@ import os
 import statistics
 import sys
 
-ORDER = ["wireguard", "wireguard-psk", "rosenpass", "pq-wireguard", "wgzk-zk", "wgzk-zkpq",
+ORDER = ["wireguard", "wireguard-psk", "rosenpass", "pq-wireguard", "wgzk-zk", "wgzk-zkpq", "wgzk-zkpq1024",
          "wgzk-zk-rekey", "wgzk-zkpq-rekey"]
 
 
@@ -111,7 +111,11 @@ def main():
         s = runs[n][0]
         h = s["host_load"]
         # What ran, not what the repository looked like: module and daemon of every block.
-        under_test = {json.dumps(b["machines"], sort_keys=True) for b in s["blocks"]}
+        # Stock WireGuard and PQ-WireGuard run no daemon: the binary that a wgzk block left
+        # installed is recorded but not used, so it does not count for them.
+        no_daemon = s["system"] in ("wireguard", "wireguard-psk", "pq-wireguard")
+        under_test = {json.dumps({vm: {k: v for k, v in m.items() if not (no_daemon and k == "daemon_sha256")}
+                                  for vm, m in b["machines"].items()}, sort_keys=True) for b in s["blocks"]}
         print(f"| {n} | {s['system']} | {len(s['blocks'])} | {s['trials']} | {s['succeeded']} | "
               f"{s['failed']} | {h['min']} to {h['max']} | {h['threads']} |")
         if len(under_test) > 1:

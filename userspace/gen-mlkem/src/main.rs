@@ -1,8 +1,8 @@
-/// gen-mlkem: generate ML-KEM-768 keypair + self-signed TLS cert for gateway.
+/// gen-mlkem: generate an ML-KEM-768 keypair (ML-KEM-1024 with the feature `mlkem1024`) + self-signed TLS cert for gateway.
 ///
 /// Output (shell-sourceable):
 ///   MLKEM_DK_SEED=<hex64>      gateway decapsulation key seed
-///   MLKEM_EK=<hex1184>         client-side encapsulation key
+///   MLKEM_EK=<hex>             client-side encapsulation key (1184 or 1568 bytes)
 ///   MLKEM_CERT_PEM=<pem>       gateway TLS cert (single-line, \n escaped)
 ///   MLKEM_KEY_PEM=<pem>        gateway TLS private key
 ///   MLKEM_CERT_FP=<hex64>      SHA-256 fingerprint (pin on client)
@@ -10,16 +10,24 @@
 use anyhow::Result;
 use ml_kem::{
     kem::{KeyExport, Kem},
-    MlKem768, Seed,
+    Seed,
 };
+#[cfg(not(feature = "mlkem1024"))]
+use ml_kem::MlKem768 as Params;
+#[cfg(feature = "mlkem1024")]
+use ml_kem::MlKem1024 as Params;
+#[cfg(not(feature = "mlkem1024"))]
+const EK_LEN: usize = 1184;
+#[cfg(feature = "mlkem1024")]
+const EK_LEN: usize = 1568;
 use sha2::{Digest, Sha256};
 
 fn main() -> Result<()> {
-    // ── ML-KEM-768 keypair ───────────────────────────────────────────────────
-    let (dk, ek) = MlKem768::generate_keypair();
+    // ── ML-KEM keypair ───────────────────────────────────────────────────
+    let (dk, ek) = Params::generate_keypair();
     let seed: Seed = dk.to_seed().expect("fresh key must have seed");
     let seed_bytes: [u8; 64] = seed.into();
-    let ek_bytes: [u8; 1184] = ek.to_bytes().into();
+    let ek_bytes: [u8; EK_LEN] = ek.to_bytes().into();
 
     // ── Self-signed TLS cert ─────────────────────────────────────────────────
     let cert = rcgen::generate_simple_self_signed(vec!["wgzk-gateway".to_string()])?;
